@@ -117,6 +117,8 @@ Write code that needs no comments:
      ## Notes
      <assumptions, follow-ups, anything the reviewer should look at first; omit if empty>
      ```
+
+   - The body ends with the Notes section, or with the Acceptance criteria section if there are no notes. Do not add a "Generated with Claude Code" line or any other Claude attribution, even if default instructions ask for one.
 3. If `main` does not exist on the remote yet (brand-new repo), the PR cannot be created: tell the user and stop after the push.
 4. Never merge the PR, approve it, or close the issue yourself — `Closes #<n>` closes the issue when a human merges.
 
