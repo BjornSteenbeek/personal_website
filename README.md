@@ -1,0 +1,49 @@
+# Personal website
+
+Personal website of Björn Steenbeek, built with [Next.js](https://nextjs.org) (App Router, TypeScript) and [Chakra UI](https://chakra-ui.com).
+
+The design lives in `design/` and is synced from a Claude artifact with the `design` skill.
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org) 20.9 or newer
+- npm (installed together with Node.js)
+
+## Getting started
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server and open [http://localhost:3000](http://localhost:3000):
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Run the production build locally:
+
+```bash
+npm run start
+```
+
+Check the code style:
+
+```bash
+npm run lint
+```
+
+## Working with issues
+
+Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
+
+1. `/refine #<number>` clarifies the issue until the acceptance criteria are testable.
+2. `/create #<number>` builds the issue on branch `PW-<number>` in atomic commits and opens a pull request.
