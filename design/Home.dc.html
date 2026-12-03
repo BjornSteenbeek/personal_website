@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home — one-pager</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090B}
+a{color:#FF5A36}a:hover{color:#FF8A6E}
+</style>
+</helmet>
+<div id="top" style="background: #09090B; color: #F6F5F7; font-family: Inter, system-ui, sans-serif">
+
+  <dc-import name="Hero" hint-size="100%,860px"></dc-import>
+
+  <section id="devlog" style="padding: 112px clamp(20px, 5vw, 80px); border-top: 1px solid #17171B">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px">
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36">Devlog</p>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Notes from the build</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 28px; color: #ABA8AF">Short posts on what I'm making, what broke, and what I learned fixing it.</p>
+        </div>
+        <a href="#" style="height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #E8A317; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; text-decoration: none">All posts<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+
+      <div role="group" aria-label="Filter posts" style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid #FF5A36; background: rgba(255, 90, 54, 0.14); color: #FF8A6E; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">All</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid #2E2E35; background: transparent; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">#gamedev</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid #2E2E35; background: transparent; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">#shaders</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid #2E2E35; background: transparent; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">#physics</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid #2E2E35; background: transparent; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">#web</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px">
+        <article style="display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #0F0F12; border: 1px solid #3A0E06">
+          <div style="position: relative; aspect-ratio: 2 / 1; background: #050506; border-bottom: 1px solid #3A0E06; display: flex; align-items: center; justify-content: center; overflow: hidden">
+            <span aria-hidden="true" style="position: absolute; left: 18%; top: 26%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.6"></span>
+            <span aria-hidden="true" style="position: absolute; left: 72%; top: 18%; width: 3px; height: 3px; background: #F6F5F7; opacity: 0.4"></span>
+            <span aria-hidden="true" style="position: absolute; left: 84%; top: 70%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.5"></span>
+            <span aria-hidden="true" style="position: absolute; left: 30%; top: 78%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.35"></span>
+            <div aria-hidden="true" style="position: absolute; left: 10px; top: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; top: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; left: 10px; bottom: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; bottom: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8B8890">[COVER IMAGE · 1200×600]</span>
+          </div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px 28px">
+          <div style="display: flex; justify-content: space-between; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36; display: inline-flex; align-items: center; gap: 8px">Devlog · #03 <span style="height: 20px; padding: 0 8px; border-radius: 999px; background: rgba(255, 90, 54, 0.16); color: #FF8A6E; font-size: 11px; letter-spacing: 0.1em; display: inline-flex; align-items: center">New</span></span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">[DATE]</span>
+          </div>
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">A 30-second score attack on my homepage</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; color: #ABA8AF">Turning the hero into a tiny game: a timer, combos for quick hits, and a leaderboard that will move to the backend later.</p>
+          <div style="height: 1px; background: #212126; margin-top: auto"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1px solid #2E2E35; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px">#gamedev</span><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1px solid #2E2E35; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px">#web</span></div>
+            <span style="font-size: 13px; font-weight: 500; color: #8B8890">[X] min read</span>
+          </div>
+          <a href="Post.dc.html" style="align-self: flex-start; height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #E8A317; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; text-decoration: none">Read post<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                  </div>
+        </article>
+
+        <article style="display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #0F0F12; border: 1px solid #212126">
+          <div style="position: relative; aspect-ratio: 2 / 1; background: #050506; border-bottom: 1px solid #212126; display: flex; align-items: center; justify-content: center; overflow: hidden">
+            <span aria-hidden="true" style="position: absolute; left: 22%; top: 30%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.5"></span>
+            <span aria-hidden="true" style="position: absolute; left: 66%; top: 22%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.4"></span>
+            <span aria-hidden="true" style="position: absolute; left: 80%; top: 74%; width: 3px; height: 3px; background: #F6F5F7; opacity: 0.35"></span>
+            <div aria-hidden="true" style="position: absolute; left: 10px; top: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; top: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; left: 10px; bottom: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; bottom: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8B8890">[COVER IMAGE · 1200×600]</span>
+          </div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px 28px">
+          <div style="display: flex; justify-content: space-between; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36">Devlog · #02</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">[DATE]</span>
+          </div>
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Pixel asteroids, lit like a shader</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; color: #ABA8AF">Baking normals into each rock, lighting them with the accretion disk, and dithering the result down to a handful of colours.</p>
+          <div style="height: 1px; background: #212126; margin-top: auto"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1px solid #2E2E35; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px">#shaders</span></div>
+            <span style="font-size: 13px; font-weight: 500; color: #8B8890">[X] min read</span>
+          </div>
+          <a href="Post.dc.html" style="align-self: flex-start; height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #E8A317; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; text-decoration: none">Read post<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                  </div>
+        </article>
+
+        <article style="display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #0F0F12; border: 1px solid #212126">
+          <div style="position: relative; aspect-ratio: 2 / 1; background: #050506; border-bottom: 1px solid #212126; display: flex; align-items: center; justify-content: center; overflow: hidden">
+            <span aria-hidden="true" style="position: absolute; left: 22%; top: 30%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.5"></span>
+            <span aria-hidden="true" style="position: absolute; left: 66%; top: 22%; width: 2px; height: 2px; background: #F6F5F7; opacity: 0.4"></span>
+            <span aria-hidden="true" style="position: absolute; left: 80%; top: 74%; width: 3px; height: 3px; background: #F6F5F7; opacity: 0.35"></span>
+            <div aria-hidden="true" style="position: absolute; left: 10px; top: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; top: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; left: 10px; bottom: 10px; width: 14px; height: 14px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: 10px; bottom: 10px; width: 14px; height: 14px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8B8890">[COVER IMAGE · 1200×600]</span>
+          </div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px 28px">
+          <div style="display: flex; justify-content: space-between; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36">Devlog · #01</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">[DATE]</span>
+          </div>
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Making the black hole pull</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 24px; color: #ABA8AF">How the gravity well works, and why asteroids spiral in instead of dropping straight into the event horizon.</p>
+          <div style="height: 1px; background: #212126; margin-top: auto"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1px solid #2E2E35; color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px">#physics</span></div>
+            <span style="font-size: 13px; font-weight: 500; color: #8B8890">[X] min read</span>
+          </div>
+          <a href="Post.dc.html" style="align-self: flex-start; height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #E8A317; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; text-decoration: none">Read post<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                  </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" style="position: relative; overflow: hidden; padding: 112px clamp(20px, 5vw, 80px); background: #050506; border-top: 1px solid #17171B; border-bottom: 1px solid #17171B">
+    <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none">
+      <sc-for list="{{ stars }}" as="st" hint-placeholder-count="0">
+        <span style="position: absolute; background: #F6F5F7; left: {{st.x}}%; top: {{st.y}}%; width: {{st.s}}px; height: {{st.s}}px; opacity: {{st.o}}"></span>
+      </sc-for>
+    </div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+      <div style="flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36">Timeline</p>
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.01em">The road so far</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 28px; color: #ABA8AF">From the first line of code to fullstack by day and game dev by night.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px">
+          <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(90, 184, 255, 0.12); color: #5AB8FF; font-size: 13px; font-weight: 500"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5AB8FF"></span>Work</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(232, 163, 23, 0.12); color: #E8A317; font-size: 13px; font-weight: 500"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E8A317"></span>Game dev</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(61, 214, 140, 0.12); color: #3DD68C; font-size: 13px; font-weight: 500"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3DD68C"></span>Education</span>
+        </div>
+        <a href="https://www.linkedin.com/in/bj%C3%B6rn-steenbeek/" target="_blank" rel="noopener" style="align-self: flex-start; height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #E8A317; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; text-decoration: none">Full timeline on LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5H5V5h5"></path></svg></a>
+      </div>
+
+      <div style="flex: 999 1 560px; min-width: 0; position: relative; box-sizing: border-box; padding: 40px 40px 40px 32px; border: 1px solid #2E2E35; background: rgba(90, 184, 255, 0.07); backdrop-filter: blur(3px)">
+        <div aria-hidden="true" style="position: absolute; left: -1px; top: -1px; width: 28px; height: 28px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+        <div aria-hidden="true" style="position: absolute; right: -1px; top: -1px; width: 28px; height: 28px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+        <div aria-hidden="true" style="position: absolute; left: -1px; bottom: -1px; width: 28px; height: 28px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+        <div aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 28px; height: 28px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <li style="display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); gap: 16px; padding-bottom: 32px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 24px; color: #E8A317">NOW</span>
+          <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #E8A317; box-shadow: 0 0 12px rgba(232, 163, 23, 0.7); margin-top: 5px"></span><span style="flex-grow: 1; width: 2px; background: #5A1307; margin-top: 6px"></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #FF5A36">Building [GAME NAME]</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">A space horror game in 3D. Follow along in the devlog.</span>
+            <span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(232, 163, 23, 0.12); color: #E8A317; font-size: 12px; font-weight: 500">Game dev</span>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); gap: 16px; padding-bottom: 32px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 24px; color: #E8A317">NOW</span>
+          <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5AB8FF; margin-top: 5px"></span><span style="flex-grow: 1; width: 2px; background: #5A1307; margin-top: 6px"></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #FF5A36">Fullstack developer at Enrise</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">Building web applications with TypeScript and PHP. [One line on what you work on at Enrise.]</span>
+            <span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(90, 184, 255, 0.12); color: #5AB8FF; font-size: 12px; font-weight: 500">Work</span>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); gap: 16px; padding-bottom: 32px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 24px; color: #8B8890">[YEAR]</span>
+          <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C9280A; background: #0C0C0F; margin-top: 5px"></span><span style="flex-grow: 1; width: 2px; background: #5A1307; margin-top: 6px"></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #FF5A36">[First game or game jam]</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">[What you made, and what got you hooked on making games.]</span>
+            <span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(232, 163, 23, 0.12); color: #E8A317; font-size: 12px; font-weight: 500">Game dev</span>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); gap: 16px; padding-bottom: 32px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 24px; color: #8B8890">[YEAR]</span>
+          <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C9280A; background: #0C0C0F; margin-top: 5px"></span><span style="flex-grow: 1; width: 2px; background: #5A1307; margin-top: 6px"></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #FF5A36">[First developer job]</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">[Where, and the one thing you learned there that still sticks.]</span>
+            <span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(90, 184, 255, 0.12); color: #5AB8FF; font-size: 12px; font-weight: 500">Work</span>
+          </div>
+        </li>
+        <li style="display: grid; grid-template-columns: 96px 24px minmax(0, 1fr); gap: 16px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 24px; color: #8B8890">[YEAR]</span>
+          <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C9280A; background: #0C0C0F; margin-top: 5px"></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #FF5A36">[Where it started]</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">[Your study, a course, or the first thing you ever programmed.]</span>
+            <span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(61, 214, 140, 0.12); color: #3DD68C; font-size: 12px; font-weight: 500">Education</span>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding: 112px clamp(20px, 5vw, 80px)">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF5A36">About me</p>
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Hi, I'm Björn Steenbeek</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 4 / 5; position: relative; box-sizing: border-box; border-radius: 12px; background: #050506; border: 1px solid #212126; display: flex; align-items: center; justify-content: center">
+          <img src="/_blob/a23023b6b8a51e99b5603bf423fd9b30" alt="Portrait of Björn Steenbeek" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 11px">
+          <div aria-hidden="true" style="position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+          <div aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 18px; height: 18px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+          <div aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; width: 18px; height: 18px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+          <div aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; width: 18px; height: 18px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>        </div>
+
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+          <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
+            <p style="margin: 0; font-size: 18px; line-height: 30px; color: #F6F5F7">By day I'm a fullstack developer at Enrise, working in TypeScript and PHP. By night I swap the browser for Godot and work on a space horror game in 3D.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 26px; color: #ABA8AF">[One or two sentences on what drives you: the games that shaped you, what you love about making things move, what you want to build next.]</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">Loadout</span>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #E8A317"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8A317">Day job</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Fullstack web</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #2E2E35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890">Night job</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Game development</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #2E2E35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890">Graphics</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">OpenGL &amp; shaders</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #2E2E35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890">Language</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">TypeScript · PHP · GDScript</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #2E2E35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890">Framework</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Next.js · Laravel · Symfony</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: #0F0F12; border: 1px solid #2E2E35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890">Engine</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Godot</span></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a href="mailto:[EMAIL]" style="height: 48px; padding: 0 22px; border-radius: 8px; background: #E8A317; color: #09090B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Email me</a>
+            <a href="#" style="height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #45444C; color: #F6F5F7; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; text-decoration: none">GitHub</a>
+            <a href="https://www.linkedin.com/in/bj%C3%B6rn-steenbeek/" target="_blank" rel="noopener" style="height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #45444C; color: #F6F5F7; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; text-decoration: none">LinkedIn</a>
+          </div>
+        </div>
+
+        <aside aria-label="Currently" style="flex: 1 1 280px; max-width: 360px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 12px; background: #0F0F12; border: 1px solid #3A0E06">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5A36; box-shadow: 0 0 10px #FF5A36"></span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A6E">Currently</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid #212126">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">WORKING ON</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">A space horror game in 3D</span>
+            <span style="font-size: 14px; line-height: 22px; color: #ABA8AF">Made in Godot. Progress shows up in the devlog.</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">COMMITS</span>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 8px; background: #050506; border: 1px solid #212126">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 32px; color: #E8A317; font-variant-numeric: tabular-nums">[N]</span>
+                <span style="font-size: 13px; color: #8B8890">total</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 8px; background: #050506; border: 1px solid #212126">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 32px; color: #F6F5F7; font-variant-numeric: tabular-nums">[N]</span>
+                <span style="font-size: 13px; color: #8B8890">per day on average</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 36px clamp(20px, 5vw, 80px); border-top: 1px solid #17171B">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="5" stroke="#FF5A36" stroke-width="2"></ellipse><circle cx="16" cy="16" r="7" fill="#000" stroke="#E8A317" stroke-width="2"></circle></svg>
+        <span style="font-size: 14px; color: #8B8890">© 2026 Björn Steenbeek · Built with too many asteroids and one black hole.</span>
+      </div>
+      <a href="#top" style="height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #ABA8AF; font-size: 14px; text-decoration: none">Back to top<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    if (!this.stars) {
+      let seed = 23;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      this.stars = Array.from({ length: 110 }, () => ({
+        x: (rnd() * 100).toFixed(2),
+        y: (rnd() * 100).toFixed(2),
+        s: rnd() < 0.85 ? 2 : 3,
+        o: (0.15 + rnd() * 0.55).toFixed(2)
+      }));
+    }
+    return { stars: this.stars };
+  }
+}
+</script>
+</body>
+</html>

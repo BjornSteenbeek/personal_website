@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero component — interactive asteroids</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 860px; background: #050506; color: #F6F5F7; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <div ref="{{ setField }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden">
+    <sc-for list="{{ stars }}" as="st" hint-placeholder-count="0">
+      <span style="position: absolute; background: #F6F5F7; left: {{st.x}}%; top: {{st.y}}%; width: {{st.s}}px; height: {{st.s}}px; opacity: {{st.o}}"></span>
+    </sc-for>
+    <div style="position: absolute; left: 78%; top: 52%; width: 0; height: 0">
+      <div style="position: absolute; left: -360px; top: -360px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 40, 10, 0.16), rgba(142, 27, 6, 0.06) 55%, transparent)"></div>
+    </div>
+    <canvas ref="{{ setCanvas }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position: absolute; left: 0; top: 0; image-rendering: pixelated; cursor: crosshair; touch-action: manipulation"></canvas>
+  </div>
+
+  <div style="position: relative; z-index: 2; pointer-events: none; min-height: 860px; box-sizing: border-box; padding: 24px clamp(20px, 5vw, 80px) 28px; display: flex; flex-direction: column">
+    <nav aria-label="Main" style="pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px 12px 20px; border-radius: 12px; background: rgba(38, 7, 4, 0.88); border: 1px solid #5A1307; box-shadow: inset 0 -1px 0 rgba(255, 90, 54, 0.35), 0 10px 40px rgba(142, 27, 6, 0.30); backdrop-filter: blur(8px)">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFF1EC">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="5" stroke="#FF5A36" stroke-width="2"></ellipse><circle cx="16" cy="16" r="7" fill="#000" stroke="#E8A317" stroke-width="2"></circle></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em">Björn Steenbeek</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 2px; flex-wrap: wrap">
+        <a href="#work" style="padding: 12px 14px; font-size: 15px; font-weight: 500; color: #FFE1D9; text-decoration: none">Work</a>
+        <a href="#devlog" style="padding: 12px 14px; font-size: 15px; font-weight: 500; color: #FFE1D9; text-decoration: none">Devlog</a>
+        <a href="#timeline" style="padding: 12px 14px; font-size: 15px; font-weight: 500; color: #FFE1D9; text-decoration: none">Timeline</a>
+        <a href="#about" style="padding: 12px 14px; font-size: 15px; font-weight: 500; color: #FFE1D9; text-decoration: none">About</a>
+      </div>
+      <a href="#" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #C98A0A; color: #09090B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">[GAME NAME]<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5H5V5h5"></path></svg></a>
+    </nav>
+
+    <div style="flex-grow: 1; position: relative; display: flex; align-items: center">
+      <div aria-hidden="{{textHidden}}" style="max-width: 600px; display: flex; flex-direction: column; gap: 22px; padding: 56px 0; transform: translateX({{textX}}); opacity: {{textO}}; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A317">Fullstack developer by day · Game developer at night</p>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -0.02em">I build games that pull you in.</h1>
+        <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 28px; color: #ABA8AF">Hi, I'm Björn. I build web apps at Enrise, and at night I'm making [GAME NAME], a space horror game in 3D. Scroll for the devlog, the road so far and a bit about me.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 8px">
+          <a href="#devlog" tabindex="{{textTab}}" style="pointer-events: {{textPE}}; height: 52px; padding: 0 24px; border-radius: 8px; background: #E8A317; color: #09090B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none">Read the devlog<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a href="#about" tabindex="{{textTab}}" style="pointer-events: {{textPE}}; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #45444C; background: rgba(9, 9, 11, 0.6); color: #F6F5F7; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; text-decoration: none">About me</a>
+        </div>
+      </div>
+
+      <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 0; top: 28px; width: min(340px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 12px; background: rgba(15, 15, 18, 0.80); border: 1px solid #2E2E35; backdrop-filter: blur(6px)">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">Score</span>
+            <sc-if value="{{comboOn}}" hint-placeholder-val="{{ false }}">
+              <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 90, 54, 0.16); color: #FF8A6E; font-family: 'JetBrains Mono', monospace; font-size: 13px; display: inline-flex; align-items: center">Combo ×{{mult}}</span>
+            </sc-if>
+          </div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #F6F5F7">{{scoreStr}}</span>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890"><span>Time</span><span style="color: {{timeColor}}">{{secs}}s</span></div>
+            <div style="height: 8px; border-radius: 999px; background: #212126; overflow: hidden"><div style="height: 8px; width: {{timePct}}%; background: {{timeColor}}"></div></div>
+          </div>
+          <span style="font-size: 13px; line-height: 20px; color: #8B8890">Large 20 · Medium 50 · Small 100. Quick hits build a combo.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Round over" style="pointer-events: auto; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: min(440px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 12px; background: rgba(15, 15, 18, 0.94); border: 1px solid #5A1307; box-shadow: 0 0 40px rgba(142, 27, 6, 0.35)">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A6E">Time's up</span>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums">{{scoreStr}}</span>
+            <span style="font-size: 15px; line-height: 24px; color: #ABA8AF">{{rankText}}</span>
+          </div>
+          <sc-if value="{{canSave}}" hint-placeholder-val="{{ false }}">
+            <form onSubmit="{{saveScore}}" style="display: flex; flex-direction: column; gap: 8px">
+              <label for="eh-name" style="font-size: 14px; line-height: 20px; font-weight: 600">Your name <span style="font-weight: 400; color: #8B8890">· max 12 characters</span></label>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <input id="eh-name" type="text" maxlength="12" autocomplete="off" placeholder="Player name" value="{{nameInput}}" onChange="{{onName}}" style="flex: 1 1 200px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 4px; border: 1px solid #45444C; background: #17171B; color: #F6F5F7; font-family: 'JetBrains Mono', monospace; font-size: 16px">
+                <button type="submit" style="height: 48px; padding: 0 20px; border-radius: 8px; border: 0; background: #E8A317; color: #09090B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">Save score</button>
+              </div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">{{nameCount}}/12</span>
+            </form>
+          </sc-if>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid #212126">
+            <button type="button" onClick="{{playAgain}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #C98A0A; background: transparent; color: #F7C445; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Play again</button>
+            <button type="button" onClick="{{closeOver}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #45444C; background: transparent; color: #F6F5F7; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Back to the site</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{boardOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Leaderboard" style="pointer-events: auto; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: min(460px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 12px; background: rgba(15, 15, 18, 0.94); border: 1px solid #2E2E35">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A317">Asteroid score attack</span>
+              <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 38px">Leaderboard</h2>
+            </div>
+            <button type="button" aria-label="Close leaderboard" onClick="{{closeBoard}}" style="width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; border-radius: 8px; background: transparent; color: #ABA8AF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <sc-if value="{{hasRows}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column">
+              <div style="display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; padding: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B8890"><span>#</span><span>Name</span><span>Score</span></div>
+              <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+                  <li style="display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #212126; font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="color: {{r.color}}">{{r.rank}}</span><span style="color: #F6F5F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="color: {{r.color}}; font-variant-numeric: tabular-nums">{{r.score}}</span></li>
+                </sc-for>
+              </ol>
+            </div>
+          </sc-if>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 15px; line-height: 24px; color: #ABA8AF">No scores yet. Start a round and set the first one.</p>
+          </sc-if>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid #212126">
+            <span style="font-size: 12px; line-height: 18px; color: #8B8890; max-width: 220px">{{boardNote}}</span>
+            <button type="button" onClick="{{playAgain}}" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #C98A0A; background: rgba(201, 138, 10, 0.12); color: #F7C445; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>Start game</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center">
+        <span style="color: #8B8890">Rocks broken <span style="color: #E8A317; font-size: 16px">{{cleared}}</span></span>
+        <span style="color: #8B8890">Lost to the void <span style="color: #FF5A36; font-size: 16px">{{swallowed}}</span></span>
+        <span style="color: #8B8890">{{hint}}</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" aria-expanded="{{boardExpanded}}" disabled="{{playing}}" onClick="{{toggleBoard}}" style="pointer-events: auto; opacity: {{boardBtnO}}; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #2E2E35; background: rgba(9, 9, 11, 0.7); color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"></path></svg>Leaderboard</button>
+        <button type="button" onClick="{{startStop}}" style="pointer-events: auto; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #C98A0A; background: rgba(201, 138, 10, 0.12); color: #F7C445; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+          <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"></path></svg>
+          </sc-if>
+          <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>
+          </sc-if>
+          {{startLabel}}
+        </button>
+        <button type="button" aria-pressed="{{pressed}}" onClick="{{togglePause}}" style="pointer-events: auto; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #2E2E35; background: rgba(9, 9, 11, 0.7); color: #ABA8AF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+          <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>
+          </sc-if>
+          <sc-if value="{{running}}" hint-placeholder-val="{{ true }}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
+          </sc-if>
+          {{pauseLabel}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["idle","game","leaderboard"],"default":"idle","section":"Game"},"sampleScores":{"editor":"boolean","default":false,"section":"Game"},"asteroidCount":{"editor":"int","default":9,"min":3,"max":18,"section":"Game"},"gravity":{"editor":"range","default":1,"min":0,"max":2.5,"step":0.1,"section":"Game"},"pixelSize":{"editor":"int","default":3,"min":2,"max":8,"unit":"px","section":"Game"},"roundSeconds":{"editor":"int","default":30,"min":10,"max":120,"unit":"s","section":"Game"},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = {
+      cleared: 0, swallowed: 0, paused: false,
+      playing: false, finished: false, score: 0, mult: 1, timeLeft: 30,
+      nameInput: '', saved: false, boardOpen: false, board: this.loadBoard()
+    };
+    this.ast = [];
+    this.debris = [];
+    this.nid = 1;
+    this.W = 1440;
+    this.H = 860;
+    this.spawnT = 0;
+    this.t = 0;
+    this.hoverId = 0;
+    this.dirty = true;
+    this.cw = 0;
+    this.ch = 0;
+    this.curPX = 0;
+    this.combo = 0;
+    this.lastHitT = -10;
+    this.gameLeft = 0;
+    this.lastTenth = -1;
+    const u32 = (h) => {
+      const n = parseInt(h.slice(1), 16);
+      return ((255 << 24) | ((n & 255) << 16) | (((n >> 8) & 255) << 8) | ((n >> 16) & 255)) >>> 0;
+    };
+    this.BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => v / 16);
+    this.NEUTRAL = ['#111115', '#1C1B21', '#2B2930', '#3E3B45', '#5A5662', '#86818D'].map(u32);
+    this.WARM = ['#1E0C0A', '#3D130C', '#6E1F0F', '#A93616', '#E4642A', '#F2B04A'].map(u32);
+    this.HOLE = ['#000000', '#2A0804', '#4A0D05', '#8E1B06', '#C9280A', '#FF5A36', '#E8A317', '#FFDD85', '#FFF1CC'].map(u32);
+    this.DEBRIS = ['#8E1B06', '#FF5A36', '#E8A317', '#FFF1CC'].map(u32);
+    this.BLACK = u32('#000000');
+    this.SOLAR = u32('#E8A317');
+    this.SAMPLE = [
+      { name: 'VOIDRUNNER', score: 6420 }, { name: 'Nova', score: 5180 }, { name: 'PixelPilot', score: 4760 },
+      { name: 'stardust_77', score: 3990 }, { name: 'Orbit', score: 3240 }, { name: 'CometKid', score: 2810 },
+      { name: 'Helix', score: 2050 }, { name: 'Quasar', score: 1380 }
+    ];
+
+    this.setField = (el) => { this.field = el; };
+    this.setCanvas = (el) => {
+      this.canvas = el;
+      this.ctx = el ? el.getContext('2d') : null;
+      this.cw = 0;
+    };
+    this.togglePause = () => { this.last = undefined; this.dirty = true; this.setState({ paused: !this.state.paused }); };
+    this.onDown = (e) => {
+      const p = this.toWorld(e);
+      const a = p && this.pick(p, e.pointerType === 'touch' ? 14 : 4);
+      if (a) this.hit(a.id);
+    };
+    this.onMove = (e) => {
+      const p = this.toWorld(e);
+      const a = p && this.pick(p, 2);
+      const id = a ? a.id : 0;
+      if (id !== this.hoverId) { this.hoverId = id; this.dirty = true; }
+    };
+    this.onLeave = () => { if (this.hoverId) { this.hoverId = 0; this.dirty = true; } };
+
+    this.startStop = () => { if (this.state.playing) this.endRound(); else this.startRound(); };
+    this.playAgain = () => this.startRound();
+    this.closeOver = () => this.setState({ finished: false });
+    this.toggleBoard = () => {
+      if (this.state.playing) return;
+      this.setState({ boardOpen: !this.state.boardOpen, finished: false });
+    };
+    this.closeBoard = () => this.setState({ boardOpen: false });
+    this.onName = (e) => {
+      const v = String((e && e.target && e.target.value) || '').replace(/[^A-Za-z0-9 _.\-]/g, '').slice(0, 12);
+      this.setState({ nameInput: v });
+    };
+    this.saveScore = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (this.state.saved || this.state.score <= 0) return;
+      const name = this.state.nameInput.trim() || 'Anonymous';
+      const board = this.state.board.concat([{ name: name.slice(0, 12), score: this.state.score }]).sort((a, b) => b.score - a.score).slice(0, 10);
+      this.storeBoard(board);
+      this.setState({ board, saved: true, boardOpen: true, finished: false });
+    };
+
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    this.stars = Array.from({ length: 130 }, () => ({
+      x: (rnd() * 100).toFixed(2),
+      y: (rnd() * 100).toFixed(2),
+      s: rnd() < 0.85 ? 2 : 3,
+      o: (0.2 + rnd() * 0.6).toFixed(2)
+    }));
+  }
+
+  loadBoard() {
+    try {
+      const raw = window.localStorage.getItem('eh-asteroid-board');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr)
+        ? arr.filter((r) => r && typeof r.score === 'number' && typeof r.name === 'string').map((r) => ({ name: r.name.slice(0, 12), score: r.score })).slice(0, 10)
+        : [];
+    } catch (e) { return []; }
+  }
+
+  storeBoard(board) {
+    try { window.localStorage.setItem('eh-asteroid-board', JSON.stringify(board)); } catch (e) {}
+  }
+
+  roundLen() {
+    const v = Math.round(Number(this.props.roundSeconds ?? 30));
+    return Math.max(10, Math.min(120, v || 30));
+  }
+
+  startRound() {
+    const len = this.roundLen();
+    this.combo = 0;
+    this.lastHitT = -10;
+    this.gameLeft = len;
+    this.lastTenth = -1;
+    this.last = undefined;
+    this.dirty = true;
+    this.setState({ playing: true, finished: false, score: 0, mult: 1, timeLeft: len, nameInput: '', saved: false, boardOpen: false, paused: false });
+  }
+
+  endRound() {
+    this.combo = 0;
+    this.setState({ playing: false, finished: true, mult: 1 });
+  }
+
+  componentDidMount() {
+    this.measure();
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const n = this.target();
+    for (let i = 0; i < n; i++) this.ast.push(this.rock(3, 'inside'));
+    this.setState({ paused: reduce });
+    const mode = this.props.startMode ?? 'idle';
+    if (mode === 'game') this.startRound();
+    else if (mode === 'leaderboard') this.setState({ boardOpen: true });
+    this.step = (ts) => {
+      const last = this.last === undefined ? ts : this.last;
+      this.last = ts;
+      const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000));
+      this.measure();
+      if (!this.state.paused) {
+        this.t += dt;
+        const lost = this.update(dt);
+        const patch = {};
+        if (lost) patch.swallowed = this.state.swallowed + lost;
+        if (this.state.playing) {
+          this.gameLeft -= dt;
+          if (this.combo > 0 && this.t - this.lastHitT > 1.2) {
+            this.combo = 0;
+            if (this.state.mult !== 1) patch.mult = 1;
+          }
+          if (this.gameLeft <= 0) {
+            this.gameLeft = 0;
+            this.combo = 0;
+            patch.playing = false; patch.finished = true; patch.timeLeft = 0; patch.mult = 1;
+          } else {
+            const tenth = Math.ceil(this.gameLeft * 10);
+            if (tenth !== this.lastTenth) { this.lastTenth = tenth; patch.timeLeft = this.gameLeft; }
+          }
+        }
+        if (Object.keys(patch).length) this.setState(patch);
+        this.draw();
+      } else if (this.dirty) {
+        this.draw();
+      }
+      this.dirty = false;
+      this.raf = requestAnimationFrame(this.step);
+    };
+    this.raf = requestAnimationFrame(this.step);
+  }
+
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+
+  target() {
+    const n = Number(this.props.asteroidCount ?? 9);
+    const base = Math.max(2, Math.min(20, n || 9));
+    return this.state.playing ? Math.max(base, 14) : base;
+  }
+
+  px() {
+    const v = Math.round(Number(this.props.pixelSize ?? 3));
+    return Math.max(2, Math.min(8, v || 3));
+  }
+
+  measure() {
+    if (this.field) {
+      this.W = this.field.clientWidth || this.W;
+      this.H = this.field.clientHeight || this.H;
+    }
+    if (!this.canvas || !this.ctx) return;
+    const PX = this.px();
+    const cw = Math.ceil(this.W / PX), ch = Math.ceil(this.H / PX);
+    if (cw !== this.cw || ch !== this.ch || PX !== this.curPX) {
+      this.cw = cw; this.ch = ch; this.curPX = PX;
+      this.canvas.width = cw;
+      this.canvas.height = ch;
+      this.canvas.style.width = (cw * PX) + 'px';
+      this.canvas.style.height = (ch * PX) + 'px';
+      this.img = this.ctx.createImageData(cw, ch);
+      this.buf = new Uint32Array(this.img.data.buffer);
+      this.front = new Uint32Array(cw * ch);
+      this.dirty = true;
+    }
+  }
+
+  toWorld(e) {
+    if (!this.canvas || !this.cw) return null;
+    const r = this.canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (this.cw * this.curPX) / (r.width || 1),
+      y: (e.clientY - r.top) * (this.ch * this.curPX) / (r.height || 1)
+    };
+  }
+
+  pick(p, pad) {
+    let best = null, bd = 1e9;
+    for (const a of this.ast) {
+      const d = Math.hypot(a.x - p.x, a.y - p.y);
+      if (d < a.r * 0.92 * a.scale + pad && d < bd) { best = a; bd = d; }
+    }
+    return best;
+  }
+
+  hole() { return { x: this.W * 0.78, y: this.H * 0.52 }; }
+
+  edge(r) {
+    const W = this.W, H = this.H, side = Math.floor(Math.random() * 4);
+    let x, y;
+    if (side === 0) { x = -r * 2; y = Math.random() * H; }
+    else if (side === 1) { x = W + r * 2; y = Math.random() * H; }
+    else if (side === 2) { x = Math.random() * W; y = -r * 2; }
+    else { x = Math.random() * W; y = H + r * 2; }
+    const tx = W * (0.15 + Math.random() * 0.7), ty = H * (0.15 + Math.random() * 0.7);
+    const ang = Math.atan2(ty - y, tx - x), sp = 22 + Math.random() * 30;
+    return { x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp };
+  }
+
+  inside() {
+    const h = this.hole();
+    let x, y, t = 0;
+    do { x = Math.random() * this.W; y = Math.random() * this.H; t++; } while (Math.hypot(x - h.x, y - h.y) < 260 && t < 30);
+    const ang = Math.random() * Math.PI * 2, sp = 14 + Math.random() * 30;
+    return { x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp };
+  }
+
+  rock(tier, mode, at) {
+    const r = tier === 3 ? 36 + Math.random() * 18 : tier === 2 ? 22 + Math.random() * 8 : 12 + Math.random() * 5;
+    const p = mode === 'at' ? at : mode === 'edge' ? this.edge(r) : this.inside();
+    const nc = tier === 3 ? 3 + Math.floor(Math.random() * 2) : tier === 2 ? 1 + Math.floor(Math.random() * 2) : Math.floor(Math.random() * 2);
+    const craters = Array.from({ length: nc }, () => {
+      const ang = Math.random() * Math.PI * 2, rr = Math.random() * 0.5;
+      return { x: Math.cos(ang) * rr, y: Math.sin(ang) * rr, r: 0.16 + Math.random() * 0.16 };
+    });
+    return {
+      id: this.nid++, tier, r, x: p.x, y: p.y, vx: p.vx, vy: p.vy,
+      rot: Math.random() * 360, vr: (Math.random() - 0.5) * 50, scale: 1,
+      ph: [Math.random() * 6.283, Math.random() * 6.283, Math.random() * 6.283],
+      craters, seed: Math.random() * 1000, tex: null, texPX: 0
+    };
+  }
+
+  // Bake the rock's surface once, in its own space: silhouette, normals (sphere + craters), albedo grain.
+  makeTex(a, PX) {
+    const R = a.r / PX, S = Math.ceil(R * 2) + 3, c = S / 2, n = S * S;
+    const mask = new Uint8Array(n), edge = new Uint8Array(n);
+    const nx = new Float32Array(n), ny = new Float32Array(n), nz = new Float32Array(n), alb = new Float32Array(n);
+    const sd = a.seed;
+    const hash = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7 + sd) * 43758.5453; return v - Math.floor(v); };
+    for (let j = 0; j < S; j++) {
+      for (let i = 0; i < S; i++) {
+        const x = i + 0.5 - c, y = j + 0.5 - c, ang = Math.atan2(y, x);
+        const b = R * (0.84 + 0.08 * Math.sin(3 * ang + a.ph[0]) + 0.05 * Math.sin(5 * ang + a.ph[1]) + 0.03 * Math.sin(9 * ang + a.ph[2]));
+        if (Math.hypot(x, y) > b) continue;
+        const k = j * S + i;
+        mask[k] = 1;
+        let qx = x / (b * 1.04), qy = y / (b * 1.04);
+        let al = 0.76 + 0.14 * hash(i, j) + 0.16 * hash(Math.floor(i / 3) + 57, Math.floor(j / 3) + 91);
+        for (const cr of a.craters) {
+          const ex = x - cr.x * R, ey = y - cr.y * R, rr = Math.max(1.2, cr.r * R), e = Math.hypot(ex, ey) || 0.001;
+          if (e < rr) { qx -= (ex / rr) * 0.7; qy -= (ey / rr) * 0.7; al -= 0.1; }
+          else if (e < rr * 1.4) { const kk = 1 - (e - rr) / (rr * 0.4); qx += (ex / e) * 0.3 * kk; qy += (ey / e) * 0.3 * kk; al += 0.05 * kk; }
+        }
+        const qz = Math.sqrt(Math.max(0.04, 1 - Math.min(qx * qx + qy * qy, 0.96)));
+        const len = Math.hypot(qx, qy, qz);
+        nx[k] = qx / len; ny[k] = qy / len; nz[k] = qz / len; alb[k] = al;
+      }
+    }
+    for (let j = 0; j < S; j++) {
+      for (let i = 0; i < S; i++) {
+        const k = j * S + i;
+        if (!mask[k]) continue;
+        if (i === 0 || j === 0 || i === S - 1 || j === S - 1 || !mask[k - 1] || !mask[k + 1] || !mask[k - S] || !mask[k + S]) edge[k] = 1;
+      }
+    }
+    a.tex = { S, c, mask, edge, nx, ny, nz, alb };
+    a.texPX = PX;
+  }
+
+  update(dt) {
+    const h = this.hole(), g = Number(this.props.gravity ?? 1), G = 900000 * g, horizon = 46;
+    let lost = 0;
+    for (const a of this.ast) {
+      const dx = h.x - a.x, dy = h.y - a.y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1;
+      const acc = Math.min(G / d2, 650);
+      a.vx += (dx / d) * acc * dt;
+      a.vy += (dy / d) * acc * dt;
+      if (d < 260 && g > 0) {
+        const sw = 120 * g * (1 - d / 260);
+        a.vx += (-dy / d) * sw * dt;
+        a.vy += (dx / d) * sw * dt;
+      }
+      const sp = Math.hypot(a.vx, a.vy);
+      if (sp > 300) { a.vx *= 300 / sp; a.vy *= 300 / sp; }
+      a.x += a.vx * dt;
+      a.y += a.vy * dt;
+      a.rot += a.vr * dt;
+      a.scale = d < 170 ? Math.max(0.1, (d - horizon) / (170 - horizon)) : 1;
+      if (d < horizon + 6) { a.dead = true; lost++; continue; }
+      const m = a.r * 2.5;
+      if (a.x < -m) a.x = this.W + a.r * 2; else if (a.x > this.W + m) a.x = -a.r * 2;
+      if (a.y < -m) a.y = this.H + a.r * 2; else if (a.y > this.H + m) a.y = -a.r * 2;
+    }
+    if (lost) this.ast = this.ast.filter((a) => !a.dead);
+    this.spawnT -= dt;
+    if (this.ast.length < this.target() && this.spawnT <= 0) {
+      this.ast.push(this.rock(3, 'edge'));
+      this.spawnT = this.state.playing ? 0.35 : 0.9;
+    }
+    for (const p of this.debris) {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vx *= 0.97; p.vy *= 0.97;
+      p.life -= dt * 1.4;
+    }
+    this.debris = this.debris.filter((p) => p.life > 0);
+    return lost;
+  }
+
+  hit(id) {
+    const i = this.ast.findIndex((a) => a.id === id);
+    if (i < 0) return;
+    const a = this.ast[i];
+    this.ast.splice(i, 1);
+    if (this.hoverId === id) this.hoverId = 0;
+    if (!this.state.paused) {
+      for (let k = 0; k < 16; k++) {
+        const ang = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 170;
+        this.debris.push({ x: a.x, y: a.y, vx: Math.cos(ang) * sp + a.vx, vy: Math.sin(ang) * sp + a.vy, life: 0.7 + Math.random() * 0.3 });
+      }
+    }
+    if (a.tier > 1) {
+      const base = Math.atan2(a.vy, a.vx), sp = Math.hypot(a.vx, a.vy) + 45;
+      for (const k of [-1, 1]) {
+        const ang = base + k * (0.6 + Math.random() * 0.6);
+        this.ast.push(this.rock(a.tier - 1, 'at', {
+          x: a.x + Math.cos(ang) * a.r * 0.4, y: a.y + Math.sin(ang) * a.r * 0.4,
+          vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp
+        }));
+      }
+    }
+    this.dirty = true;
+    const patch = { cleared: this.state.cleared + 1 };
+    if (this.state.playing && !this.state.paused) {
+      this.combo = (this.t - this.lastHitT < 1.2) ? this.combo + 1 : 1;
+      this.lastHitT = this.t;
+      const mult = Math.min(4, 1 + Math.floor((this.combo - 1) / 3));
+      const pts = a.tier === 3 ? 20 : a.tier === 2 ? 50 : 100;
+      patch.score = this.state.score + pts * mult;
+      patch.mult = mult;
+    }
+    this.setState(patch);
+  }
+
+  draw() {
+    if (!this.buf || !this.ctx) return;
+    const PX = this.curPX, cw = this.cw, ch = this.ch, buf = this.buf, front = this.front;
+    buf.fill(0);
+    front.fill(0);
+    this.drawHole(PX);
+    for (const a of this.ast) this.drawRock(a, PX);
+    for (const p of this.debris) {
+      const x = Math.floor(p.x / PX), y = Math.floor(p.y / PX);
+      if (x < 0 || y < 0 || x >= cw || y >= ch) continue;
+      buf[y * cw + x] = this.DEBRIS[Math.max(0, Math.min(3, Math.floor(p.life * 4)))];
+    }
+    for (let i = 0; i < front.length; i++) if (front[i]) buf[i] = front[i];
+    this.ctx.putImageData(this.img, 0, 0);
+  }
+
+  // "Fragment shader" for the black hole: shadow, photon ring, lensed halo of the far disk,
+  // the near disk crossing in front, Doppler-brightened left side, Keplerian streaks, dithered glow.
+  drawHole(PX) {
+    const h = this.hole(), Rs = 44, Ri = Rs * 1.55, Ro = Rs * 4.6, k = 0.2, ringW = 3, G = Rs * 6.5, t = this.t;
+    const cw = this.cw, ch = this.ch, buf = this.buf, front = this.front, HP = this.HOLE, B = this.BAYER;
+    const x0 = Math.max(0, Math.floor((h.x - G) / PX)), x1 = Math.min(cw - 1, Math.ceil((h.x + G) / PX));
+    const y0 = Math.max(0, Math.floor((h.y - G) / PX)), y1 = Math.min(ch - 1, Math.ceil((h.y + G) / PX));
+    const disk = (rd, u, v) => {
+      const temp = 1 - (rd - Ri) / (Ro - Ri);
+      const ang = Math.atan2(v, u);
+      const w = 1.4 * Math.pow(Ri / rd, 1.5);
+      const streak = 0.7 + 0.3 * Math.sin(ang * 5 + rd * 0.12 - t * w * 2.2) * Math.cos(ang * 3 - rd * 0.05 + t * w);
+      const dop = 1 - 0.38 * (u / rd);
+      let I = Math.pow(temp, 1.15) * streak * dop;
+      if (temp < 0.18) I *= temp / 0.18;
+      return I;
+    };
+    const q = (I, x, y) => {
+      const idx = Math.floor(I * 8 + B[(y & 3) * 4 + (x & 3)]);
+      return idx < 1 ? 0 : (idx > 8 ? 8 : idx);
+    };
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const wx = (x + 0.5) * PX - h.x, wy = (y + 0.5) * PX - h.y, d = Math.hypot(wx, wy);
+        if (d > G) continue;
+        const i = y * cw + x;
+        const v = wy / k, rd = Math.hypot(wx, v);
+        if (wy >= 0 && rd > Ri && rd < Ro) {
+          const fi = q(disk(rd, wx, v) * 1.05, x, y);
+          if (fi) front[i] = HP[fi];
+        }
+        if (d < Rs) { buf[i] = this.BLACK; continue; }
+        let I;
+        if (d < Rs + ringW) {
+          I = 0.97;
+        } else {
+          const hin = Rs * 1.08, hw = Rs * (0.5 - 0.22 * wy / d);
+          let hI = 0;
+          if (d > hin && d < hin + hw) {
+            const f = 1 - (d - hin) / hw;
+            hI = Math.pow(f, 1.5) * (0.82 + 0.18 * Math.sin(Math.atan2(wy, wx) * 6 - t * 1.8)) * (1 - 0.3 * (wx / d));
+          }
+          let bI = 0;
+          if (wy < 0 && rd > Ri && rd < Ro) bI = disk(rd, wx, v) * 0.9;
+          const gI = Math.min(0.24, 0.22 * Math.pow(Rs / d, 1.4));
+          I = Math.max(hI, bI, gI);
+        }
+        const bi = q(I, x, y);
+        if (bi) buf[i] = HP[bi];
+      }
+    }
+  }
+
+  // "Fragment shader" for a rock: rotate the baked normals, light them with the accretion disk
+  // (warm key, stronger when close) plus faint cool starlight, then quantise to a ramp with Bayer dithering.
+  drawRock(a, PX) {
+    if (!a.tex || a.texPX !== PX) this.makeTex(a, PX);
+    const T = a.tex, S = T.S, c = T.c, cw = this.cw, ch = this.ch, buf = this.buf, B = this.BAYER, N = this.NEUTRAL, Wm = this.WARM;
+    const s = Math.max(0.1, a.scale), th = a.rot * Math.PI / 180, co = Math.cos(th), si = Math.sin(th);
+    const cx = a.x / PX, cy = a.y / PX, ext = (S / 2) * s * 1.42 + 1;
+    const h = this.hole();
+    let lx = h.x - a.x, ly = h.y - a.y;
+    const dd = Math.hypot(lx, ly) || 1;
+    lx /= dd; ly /= dd;
+    const L0 = lx * 0.82, L1 = ly * 0.82, L2 = 0.57;
+    const prox = Math.min(1, Math.max(0.22, 1.3 - dd / (this.W * 0.55)));
+    const F0 = -0.42, F1 = -0.78, F2 = 0.46;
+    const hov = a.id === this.hoverId;
+    const x0 = Math.max(0, Math.floor(cx - ext)), x1 = Math.min(cw - 1, Math.ceil(cx + ext));
+    const y0 = Math.max(0, Math.floor(cy - ext)), y1 = Math.min(ch - 1, Math.ceil(cy + ext));
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        const ux = (dx * co + dy * si) / s, uy = (-dx * si + dy * co) / s;
+        const ti = Math.floor(ux + c), tj = Math.floor(uy + c);
+        if (ti < 0 || tj < 0 || ti >= S || tj >= S) continue;
+        const k = tj * S + ti;
+        if (!T.mask[k]) continue;
+        const nx = T.nx[k], ny = T.ny[k], nz = T.nz[k];
+        const wx = nx * co - ny * si, wy = nx * si + ny * co;
+        const key = Math.max(0, wx * L0 + wy * L1 + nz * L2) * prox;
+        const fill = Math.max(0, wx * F0 + wy * F1 + nz * F2) * 0.38;
+        const I = T.alb[k] * (0.05 + fill + key * 0.95);
+        let col;
+        if (hov && T.edge[k]) {
+          col = this.SOLAR;
+        } else {
+          let idx = Math.floor(I * 5.2 + B[(y & 3) * 4 + (x & 3)]);
+          idx = idx < 0 ? 0 : (idx > 5 ? 5 : idx);
+          col = (key > fill * 1.25 && I > 0.2) ? Wm[idx] : N[idx];
+        }
+        buf[y * cw + x] = col;
+      }
+    }
+  }
+
+  renderVals() {
+    const st = this.state;
+    const paused = !!st.paused;
+    const away = !!(st.playing || st.finished || st.boardOpen);
+    const len = this.roundLen();
+    const left = Math.max(0, Number(st.timeLeft) || 0);
+    const real = st.board || [];
+    const useSample = real.length === 0 && !!(this.props.sampleScores ?? false);
+    const src = useSample ? this.SAMPLE : real;
+    const rankColor = (i) => i === 0 ? '#E8A317' : i === 1 ? '#FFDD85' : i === 2 ? '#FF8A6E' : '#ABA8AF';
+    const rows = src.map((r, i) => ({
+      rank: String(i + 1).padStart(2, '0'),
+      name: r.name,
+      score: r.score.toLocaleString('en-US'),
+      color: rankColor(i)
+    }));
+    const better = real.filter((r) => r.score > st.score).length;
+    let rankText = '';
+    if (st.score <= 0) rankText = 'No rocks this time. Give it another go?';
+    else if (better === 0) rankText = 'New best on this device!';
+    else if (better < 10) rankText = 'That puts you at #' + (better + 1) + ' on the leaderboard.';
+    else rankText = 'Just outside the top 10. One more round?';
+    return {
+      setField: this.setField,
+      setCanvas: this.setCanvas,
+      onDown: this.onDown,
+      onMove: this.onMove,
+      onLeave: this.onLeave,
+      stars: this.stars,
+      cleared: String(st.cleared).padStart(3, '0'),
+      swallowed: String(st.swallowed).padStart(3, '0'),
+      togglePause: this.togglePause,
+      paused,
+      running: !paused,
+      pressed: paused ? 'true' : 'false',
+      pauseLabel: paused ? 'Resume asteroids' : 'Pause asteroids',
+      textHidden: away ? 'true' : 'false',
+      textX: away ? '-115%' : '0',
+      textO: away ? '0' : '1',
+      textPE: away ? 'none' : 'auto',
+      textTab: away ? '-1' : '0',
+      playing: !!st.playing,
+      notPlaying: !st.playing,
+      finished: !!st.finished,
+      scoreStr: String(st.score).padStart(5, '0'),
+      comboOn: st.mult > 1,
+      mult: st.mult,
+      secs: Math.ceil(left),
+      timePct: (left / len * 100).toFixed(1),
+      timeColor: left <= 10 ? '#FF5A36' : '#E8A317',
+      rankText,
+      canSave: !!st.finished && !st.saved && st.score > 0,
+      nameInput: st.nameInput,
+      nameCount: st.nameInput.length,
+      onName: this.onName,
+      saveScore: this.saveScore,
+      playAgain: this.playAgain,
+      closeOver: this.closeOver,
+      startStop: this.startStop,
+      startLabel: st.playing ? 'Stop round' : 'Start game',
+      toggleBoard: this.toggleBoard,
+      closeBoard: this.closeBoard,
+      boardOpen: !!st.boardOpen,
+      boardExpanded: st.boardOpen ? 'true' : 'false',
+      boardBtnO: st.playing ? '0.45' : '1',
+      rows,
+      hasRows: rows.length > 0,
+      noRows: rows.length === 0,
+      boardNote: useSample ? 'Sample scores shown until someone plays. Saved on this device for now.' : 'Top 10, saved on this device for now. A global board comes with the backend.',
+      hint: st.playing ? 'Break as many rocks as you can' : 'Click a rock to break it'
+    };
+  }
+}
+</script>
+</body>
+</html>

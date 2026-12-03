@@ -1,0 +1,53 @@
+{
+  "artifact_title": "Portfolio — Event Horizon house style",
+  "artifact_slug": "698f19ff-7aa6-43de-b1b3-accbfe9956f3",
+  "artifact_url": "https://claude.ai/artifact/E32KNKeDcgixkXLLFe1NCr",
+  "artifact_version": "1796331613-35aa",
+  "synced_at": "2026-12-03T21:02:21+00:00",
+  "files": {
+    "BlackHole.dc.html": {
+      "artifact_path": "project/BlackHole.dc.html",
+      "sha256": "b79cf14e92ff0324a829e4f696a3af066bbf671ac23278d08b3fa248fa5a5093",
+      "title": "BlackHole component — pixel shader"
+    },
+    "Components.dc.html": {
+      "artifact_path": "project/Components.dc.html",
+      "sha256": "a8b9bd543cf9d074d105634dd49e4d1b226cc2fbe00cefc8309e19202a287148",
+      "title": "Components"
+    },
+    "Game.dc.html": {
+      "artifact_path": "project/Game.dc.html",
+      "sha256": "b1c06ad01b3978ce6db618d02148b0952d85a389cf0b385cddae46b130460264",
+      "title": "State — score attack running"
+    },
+    "Hero.dc.html": {
+      "artifact_path": "project/Hero.dc.html",
+      "sha256": "3aed2c77478b838aa014ffb102ee2d2e558b40445dae88e0ed9610bc2dde2509",
+      "title": "Hero component — interactive asteroids"
+    },
+    "Home.dc.html": {
+      "artifact_path": "project/Home.dc.html",
+      "sha256": "b202fe0e9fcf8744e96600bdae880bdb5be86ea97aa6f405dc1ce6d948ec0ac0",
+      "title": "Home — one-pager"
+    },
+    "Leaderboard.dc.html": {
+      "artifact_path": "project/Leaderboard.dc.html",
+      "sha256": "3c0baf1daa4c14240bde2acc4b6d4b640127c82282a2761b4f04de4003d2edbb",
+      "title": "State — leaderboard open"
+    },
+    "Main.dc.html": {
+      "artifact_path": "project/Main.dc.html",
+      "sha256": "5f9ddfc1366c4aef61477d31d7dcc2b1dd647840da246c9ad6a60074b6e5e53e",
+      "title": "Foundations — colour, type, spacing"
+    },
+    "Post.dc.html": {
+      "artifact_path": "project/Post.dc.html",
+      "sha256": "3f2399fc7207fff12fe1f576cb932df71f371f95d4340caea6861170363a4c7e",
+      "title": "Devlog post — reading page"
+    },
+    "canvas.json": {
+      "artifact_path": "project/canvas.json",
+      "sha256": "955c9e753b0f555dcf893f8d1e865912af9986911535f71c8740ccc18a5b9fe3"
+    }
+  }
+}
