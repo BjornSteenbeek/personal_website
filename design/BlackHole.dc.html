@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Black hole — pixel component</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Pixel-art black hole with a glowing accretion disk" style="position: relative; overflow: hidden; width: {{w}}px; height: {{h}}px; background: {{bg}}; color: #F6F5F7">
+  <canvas ref="{{ setCanvas }}" style="position: absolute; left: 0; top: 0; image-rendering: pixelated"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"width":{"editor":"int","default":440,"min":80,"max":1600,"unit":"px"},"height":{"editor":"int","default":300,"min":80,"max":1200,"unit":"px"},"pixelSize":{"editor":"int","default":3,"min":1,"max":8,"unit":"px"},"animate":{"editor":"boolean","default":true},"background":{"editor":"color","default":"#050506"},"$preview":{"width":440,"height":300}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.t = 0;
+    const u32 = (h) => {
+      const n = parseInt(h.slice(1), 16);
+      return ((255 << 24) | ((n & 255) << 16) | (((n >> 8) & 255) << 8) | ((n >> 16) & 255)) >>> 0;
+    };
+    this.BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => v / 16);
+    this.HOLE = ['#000000', '#2A0804', '#4A0D05', '#8E1B06', '#C9280A', '#FF5A36', '#E8A317', '#FFDD85', '#FFF1CC'].map(u32);
+    this.BLACK = u32('#000000');
+    this.setCanvas = (el) => { this.canvas = el; this.ctx = el ? el.getContext('2d') : null; this.cw = 0; };
+  }
+
+  dims() {
+    const w = Math.max(80, Math.min(1600, Math.round(Number(this.props.width ?? 440)) || 440));
+    const h = Math.max(80, Math.min(1200, Math.round(Number(this.props.height ?? 300)) || 300));
+    const px = Math.max(1, Math.min(8, Math.round(Number(this.props.pixelSize ?? 3)) || 3));
+    return { w, h, px };
+  }
+
+  componentDidMount() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.reduce = reduce;
+    const loop = (ts) => {
+      const last = this.last === undefined ? ts : this.last;
+      this.last = ts;
+      const anim = (this.props.animate ?? true) && !this.reduce;
+      if (anim) this.t += Math.min(0.05, Math.max(0, (ts - last) / 1000));
+      if (anim || this.needs !== false) { this.draw(); this.needs = false; }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentDidUpdate() { this.needs = true; }
+
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+
+  draw() {
+    if (!this.canvas || !this.ctx) return;
+    const { w, h, px: PX } = this.dims();
+    const cw = Math.ceil(w / PX), ch = Math.ceil(h / PX);
+    if (cw !== this.cw || ch !== this.ch || PX !== this.px) {
+      this.cw = cw; this.ch = ch; this.px = PX;
+      this.canvas.width = cw; this.canvas.height = ch;
+      this.canvas.style.width = (cw * PX) + 'px';
+      this.canvas.style.height = (ch * PX) + 'px';
+      this.img = this.ctx.createImageData(cw, ch);
+      this.buf = new Uint32Array(this.img.data.buffer);
+    }
+    const buf = this.buf, HP = this.HOLE, B = this.BAYER, t = this.t;
+    buf.fill(0);
+    const hx = w / 2, hy = h / 2;
+    const Rs = Math.min(w, h) * 0.15, Ri = Rs * 1.55, Ro = Rs * 4.6, k = 0.2, ringW = Math.max(2, Rs * 0.07), G = Rs * 6.5;
+    const disk = (rd, u, v) => {
+      const temp = 1 - (rd - Ri) / (Ro - Ri);
+      const ang = Math.atan2(v, u);
+      const sp = 1.4 * Math.pow(Ri / rd, 1.5);
+      const streak = 0.7 + 0.3 * Math.sin(ang * 5 + rd * (5.3 / Rs) - t * sp * 2.2) * Math.cos(ang * 3 - rd * (2.2 / Rs) + t * sp);
+      let I = Math.pow(temp, 1.15) * streak * (1 - 0.38 * (u / rd));
+      if (temp < 0.18) I *= temp / 0.18;
+      return I;
+    };
+    const q = (I, x, y) => {
+      const idx = Math.floor(I * 8 + B[(y & 3) * 4 + (x & 3)]);
+      return idx < 1 ? 0 : (idx > 8 ? 8 : idx);
+    };
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const wx = (x + 0.5) * PX - hx, wy = (y + 0.5) * PX - hy, d = Math.hypot(wx, wy);
+        if (d > G) continue;
+        const i = y * cw + x;
+        const v = wy / k, rd = Math.hypot(wx, v);
+        if (wy >= 0 && rd > Ri && rd < Ro) {
+          const fi = q(disk(rd, wx, v) * 1.05, x, y);
+          if (fi) { buf[i] = HP[fi]; continue; }
+        }
+        if (d < Rs) { buf[i] = this.BLACK; continue; }
+        let I;
+        if (d < Rs + ringW) I = 0.97;
+        else {
+          const hin = Rs * 1.08, hw = Rs * (0.5 - 0.22 * wy / d);
+          let hI = 0;
+          if (d > hin && d < hin + hw) {
+            const f = 1 - (d - hin) / hw;
+            hI = Math.pow(f, 1.5) * (0.82 + 0.18 * Math.sin(Math.atan2(wy, wx) * 6 - t * 1.8)) * (1 - 0.3 * (wx / d));
+          }
+          let bI = 0;
+          if (wy < 0 && rd > Ri && rd < Ro) bI = disk(rd, wx, v) * 0.9;
+          const gI = Math.min(0.24, 0.22 * Math.pow(Rs / d, 1.4));
+          I = Math.max(hI, bI, gI);
+        }
+        const bi = q(I, x, y);
+        if (bi) buf[i] = HP[bi];
+      }
+    }
+    this.ctx.putImageData(this.img, 0, 0);
+  }
+
+  renderVals() {
+    const { w, h } = this.dims();
+    return { setCanvas: this.setCanvas, w, h, bg: this.props.background ?? '#050506' };
+  }
+}
+</script>
+</body>
+</html>
