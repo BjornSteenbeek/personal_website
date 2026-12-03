@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations — colour, type, spacing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090B}
+a{color:#FF5A36}a:hover{color:#FF8A6E}
+</style>
+</helmet>
+<div style="width: 1440px; height: 3520px; box-sizing: border-box; padding: 80px; background: #09090B; color: #F6F5F7; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 80px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid #2E2E35">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A317">House style · v0.1</p>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 96px; line-height: 0.95; letter-spacing: -0.01em">Event Horizon</h1>
+      <p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 28px; color: #ABA8AF">Foundations for Björn Steenbeek's portfolio. Deep-space black for the ground, solar yellow for anything you can press, flare red for heat and highlights. Everything is a token, so it maps onto any standard design system (Tailwind, MUI, Figma variables).</p>
+    </div>
+    <div style="flex: none; width: 380px; height: 240px">
+      <dc-import name="BlackHole" width="{{ 380 }}" height="{{ 240 }}" background="#09090B" hint-size="380px,240px"></dc-import>
+    </div>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">01 — Colour</p>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 48px">Primitives &amp; semantic tokens</h2>
+      <p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 26px; color: #ABA8AF">Primitives are the raw ramps. Components only ever reference the semantic tokens, so a light theme later is a remap, not a redesign.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600; color: #F6F5F7">Void · neutrals</p>
+      <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ voidRamp }}" as="s" hint-placeholder-count="12">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="height: 88px; border-radius: 8px; border: 1px solid #2E2E35; background: {{s.hex}}"></div>
+            <div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">
+              <span style="color: #F6F5F7">{{s.name}}</span>
+              <span style="color: #8B8890">{{s.hex}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600; color: #F6F5F7">Solar · brand primary</p>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ solarRamp }}" as="s" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="height: 88px; border-radius: 8px; background: {{s.hex}}; box-shadow: {{s.ring}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">
+                <span style="color: #F6F5F7">{{s.name}}</span>
+                <span style="color: #8B8890">{{s.hex}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600; color: #F6F5F7">Flare · accent &amp; header</p>
+        <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ flareRamp }}" as="s" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="height: 88px; border-radius: 8px; background: {{s.hex}}; box-shadow: {{s.ring}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">
+                <span style="color: #F6F5F7">{{s.name}}</span>
+                <span style="color: #8B8890">{{s.hex}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600; color: #F6F5F7">Semantic tokens · what components use</p>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ semantic }}" as="t" hint-placeholder-count="16">
+          <div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+            <div style="flex: none; width: 44px; height: 44px; border-radius: 8px; border: 1px solid #45444C; background: {{t.hex}}"></div>
+            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 18px; color: #F6F5F7">{{t.name}}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #E8A317">→ {{t.ref}}</span>
+              <span style="font-size: 13px; line-height: 18px; color: #ABA8AF">{{t.use}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">02 — Typography</p>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 48px">Space Grotesk, Inter, JetBrains Mono</h2>
+      <p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 26px; color: #ABA8AF">A techy grotesk with quirky letterforms for headings, a calm sans for reading long devlogs, and a mono for labels, dates and code.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #212126">
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Display</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Space Grotesk 700 · 72/76 · −1%</span></div>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 76px; letter-spacing: -0.01em">Building worlds, one asteroid at a time.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Heading 1</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Space Grotesk 700 · 48/54</span></div>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 54px">Selected work</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Heading 2</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Space Grotesk 600 · 32/40</span></div>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; line-height: 40px">Devlog — teaching a black hole to eat</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Heading 3</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Space Grotesk 600 · 24/32</span></div>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 32px">How asteroids split into smaller pieces</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Body large</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Inter 400 · 18/28</span></div>
+        <p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 28px; color: #F6F5F7">Intro paragraphs and hero copy. Keep lines under roughly 70 characters so long devlog posts stay comfortable to read on a dark background.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Body</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Inter 400 · 16/26</span></div>
+        <p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 26px; color: #ABA8AF">Default reading size for posts, project descriptions and timeline entries. Secondary text uses text/secondary; never go lighter than text/muted for anything people need to read.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Small</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">Inter 500 · 14/22</span></div>
+        <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 500; color: #8B8890">Posted [DATE] · 6 min read</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Label</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">JetBrains Mono 500 · 12/16 · +14% · caps</span></div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A317">Now building · Build 0.4</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #212126">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Code</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">JetBrains Mono 400 · 14/22</span></div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px; color: #F6F5F7"><span style="color: #FF8A6E">velocity</span> += gravity * dt / distance²;</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">03 — Space, shape &amp; light</p>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 48px">Spacing, radius, glow</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Spacing · 4px base</p>
+        <sc-for list="{{ spacing }}" as="sp" hint-placeholder-count="9">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span style="width: 64px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B8890">space-{{sp.k}}</span>
+            <div style="height: 10px; border-radius: 2px; background: #E8A317; width: {{sp.w}}px"></div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">{{sp.v}}px</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Radius</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 4px; border: 2px solid #FF5A36; background: #17171B"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">radius-sm · 4 · tags, inputs</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; border: 2px solid #FF5A36; background: #17171B"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">radius-md · 8 · buttons</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 12px; border: 2px solid #FF5A36; background: #17171B"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">radius-lg · 12 · cards</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 999px; border: 2px solid #FF5A36; background: #17171B"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">radius-full · pills, avatars</span></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Glow · our elevation</p>
+        <p style="margin: 0; font-size: 13px; line-height: 20px; color: #ABA8AF">Shadows vanish on black, so raised and active things glow instead. Use sparingly: one glowing thing per view.</p>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; gap: 16px"><div style="width: 72px; height: 48px; border-radius: 8px; background: #17171B; box-shadow: 0 0 0 1px #E8A317, 0 0 24px rgba(232, 163, 23, 0.35)"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">glow-solar · focus, primary hover</span></div>
+          <div style="display: flex; align-items: center; gap: 16px"><div style="width: 72px; height: 48px; border-radius: 8px; background: #17171B; box-shadow: 0 0 0 1px #FF5A36, 0 0 24px rgba(255, 90, 54, 0.40)"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">glow-flare · featured, live</span></div>
+          <div style="display: flex; align-items: center; gap: 16px"><div style="width: 72px; height: 48px; border-radius: 8px; background: #17171B; border: 1px solid #2E2E35"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ABA8AF">flat · default cards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B8890">04 — Pixel art &amp; space</p>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 48px">Pixel shading, stars, surfaces</h2>
+      <p style="margin: 0; max-width: 820px; font-size: 16px; line-height: 26px; color: #ABA8AF">The hero draws the asteroids and the black hole pixel by pixel, like a fragment shader, then snaps every pixel to one of these ramps using 4×4 Bayer dithering. Default pixel size is 3px.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 32px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600">Rock · in shadow</p>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{ rockNeutral }}" as="s" hint-placeholder-count="6">
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; background: {{s}}; border: 1px solid #212126"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B8890">{{s}}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600">Rock · lit by the disk</p>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{ rockLit }}" as="s" hint-placeholder-count="6">
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; background: {{s}}; border: 1px solid #212126"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B8890">{{s}}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 14px; line-height: 22px; font-weight: 600">Accretion disk · glow to white-hot</p>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{ accretion }}" as="s" hint-placeholder-count="8">
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; background: {{s}}; border: 1px solid #212126"></div><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B8890">{{s}}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 12px; background: #050506; border: 1px solid #212126">
+        <dc-import name="BlackHole" width="{{ 558 }}" height="{{ 300 }}" hint-size="558px,300px"></dc-import>
+        <span style="font-size: 13px; line-height: 20px; color: #ABA8AF">Black hole: solid shadow, photon ring, far disk bent over the top and under the bottom, near disk passing in front, left side brighter.</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Starfield</p>
+        <div aria-hidden="true" style="position: relative; height: 140px; border-radius: 8px; background: #050506; overflow: hidden">
+          <sc-for list="{{ stars }}" as="st" hint-placeholder-count="0">
+            <span style="position: absolute; background: #F6F5F7; left: {{st.x}}%; top: {{st.y}}%; width: {{st.s}}px; height: {{st.s}}px; opacity: {{st.o}}"></span>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; line-height: 20px; color: #ABA8AF">2–3px squares, white at 15–80% opacity, on void-950-ish #050506. Never round.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Glass surface · timeline</p>
+        <div style="height: 140px; box-sizing: border-box; padding: 20px; border-radius: 8px; background: #050506; display: flex">
+          <div style="position: relative; flex-grow: 1; border: 1px solid #2E2E35; background: rgba(90, 184, 255, 0.07); display: flex; align-items: center; justify-content: center">
+            <div aria-hidden="true" style="position: absolute; left: -1px; top: -1px; width: 16px; height: 16px; border-left: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: -1px; top: -1px; width: 16px; height: 16px; border-right: 2px solid #FF5A36; border-top: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; left: -1px; bottom: -1px; width: 16px; height: 16px; border-left: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <div aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #FF5A36; border-bottom: 2px solid #FF5A36"></div>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; color: #FF5A36">Milestone title</span>
+          </div>
+        </div>
+        <span style="font-size: 13px; line-height: 20px; color: #ABA8AF">info-blue at 7% + 3px blur, 1px border/strong, flare HUD corners on top of the border. Headings flare-400 at 18px.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 12px; background: #0F0F12; border: 1px solid #212126">
+        <p style="margin: 0; font-size: 14px; font-weight: 600">Pixel rules</p>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 20px; color: #ABA8AF">
+          <li>Pixel size 3px by default; scale up by whole numbers only, with image-rendering: pixelated.</li>
+          <li>Light comes from the accretion disk: the side facing the hole uses the lit ramp, the rest the shadow ramp.</li>
+          <li>Ordered 4×4 Bayer dithering between ramp steps, no smooth gradients inside sprites.</li>
+          <li>Hover outline: solar-400 pixels on the rock's edge.</li>
+          <li>HUD corners (flare-400) frame images: covers, screenshots, photo, timeline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3520}}'>
+class Component extends DCLogic {
+  starData() {
+    if (!this.stars) {
+      let seed = 11;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      this.stars = Array.from({ length: 28 }, () => ({
+        x: (rnd() * 100).toFixed(2), y: (rnd() * 100).toFixed(2),
+        s: rnd() < 0.8 ? 2 : 3, o: (0.15 + rnd() * 0.65).toFixed(2)
+      }));
+    }
+    return this.stars;
+  }
+  renderVals() {
+    const ring = (on) => on ? '0 0 0 2px #09090B, 0 0 0 4px #F6F5F7' : 'none';
+    return {
+      voidRamp: [
+        { name: 'void-950', hex: '#09090B' }, { name: 'void-900', hex: '#0F0F12' },
+        { name: 'void-850', hex: '#17171B' }, { name: 'void-800', hex: '#212126' },
+        { name: 'void-700', hex: '#2E2E35' }, { name: 'void-600', hex: '#45444C' },
+        { name: 'void-500', hex: '#64626A' }, { name: 'void-400', hex: '#8B8890' },
+        { name: 'void-300', hex: '#ABA8AF' }, { name: 'void-200', hex: '#CFCCD2' },
+        { name: 'void-100', hex: '#E8E6EA' }, { name: 'void-50', hex: '#F6F5F7' }
+      ],
+      solarRamp: [
+        { name: '100', hex: '#FFF1CC', ring: ring(false) }, { name: '200', hex: '#FFDD85', ring: ring(false) },
+        { name: '300', hex: '#F7C445', ring: ring(false) }, { name: '400 ★', hex: '#E8A317', ring: ring(true) },
+        { name: '500', hex: '#C98A0A', ring: ring(false) }, { name: '600', hex: '#9C6A06', ring: ring(false) },
+        { name: '700', hex: '#6B4805', ring: ring(false) }
+      ],
+      flareRamp: [
+        { name: '100', hex: '#FFE1D9', ring: ring(false) }, { name: '200', hex: '#FFB8A6', ring: ring(false) },
+        { name: '300', hex: '#FF8A6E', ring: ring(false) }, { name: '400 ★', hex: '#FF5A36', ring: ring(true) },
+        { name: '500', hex: '#F03A12', ring: ring(false) }, { name: '600', hex: '#C9280A', ring: ring(false) },
+        { name: '700', hex: '#8E1B06', ring: ring(false) },
+        { name: '800', hex: '#5A1307', ring: ring(false) }, { name: '900', hex: '#260704', ring: ring(false) }
+      ],
+      semantic: [
+        { name: 'bg/canvas', ref: 'void-950', hex: '#09090B', use: 'Page background' },
+        { name: 'bg/surface', ref: 'void-900', hex: '#0F0F12', use: 'Sections, cards' },
+        { name: 'bg/raised', ref: 'void-850', hex: '#17171B', use: 'Hover, menus, inputs' },
+        { name: 'border/subtle', ref: 'void-800', hex: '#212126', use: 'Dividers, card edges' },
+        { name: 'border/strong', ref: 'void-700', hex: '#2E2E35', use: 'Input & outline borders' },
+        { name: 'text/primary', ref: 'void-50', hex: '#F6F5F7', use: 'Headings, body' },
+        { name: 'text/secondary', ref: 'void-300', hex: '#ABA8AF', use: 'Supporting copy' },
+        { name: 'text/muted', ref: 'void-400', hex: '#8B8890', use: 'Dates, meta (min. 4.5:1)' },
+        { name: 'action/primary', ref: 'solar-400', hex: '#E8A317', use: 'Primary buttons, CTAs' },
+        { name: 'action/primary-hover', ref: 'solar-300', hex: '#F7C445', use: 'Primary hover' },
+        { name: 'action/on-primary', ref: 'void-950', hex: '#09090B', use: 'Text on yellow' },
+        { name: 'accent', ref: 'flare-400', hex: '#FF5A36', use: 'Links, tags, highlights' },
+        { name: 'focus/ring', ref: 'solar-300', hex: '#F7C445', use: 'Keyboard focus outline' },
+        { name: 'status/danger', ref: 'flare-600', hex: '#C9280A', use: 'Destructive, errors' },
+        { name: 'status/success', ref: 'green-400', hex: '#3DD68C', use: 'Shipped, saved' },
+        { name: 'status/info', ref: 'blue-400', hex: '#5AB8FF', use: 'In progress, notes' },
+        { name: 'action/primary-pressed', ref: 'solar-500', hex: '#C98A0A', use: 'Primary pressed' },
+        { name: 'bg/header', ref: 'flare-900', hex: '#260704', use: 'Top menu, header bars' },
+        { name: 'border/header', ref: 'flare-800', hex: '#5A1307', use: 'Header edge, quiet chips' },
+        { name: 'text/on-header', ref: 'flare-100', hex: '#FFE1D9', use: 'Menu links on red' }
+      ],
+      spacing: [1, 2, 3, 4, 6, 8, 12, 16, 24].map((k) => ({ k, v: k * 4, w: Math.max(4, k * 4 * 1.6) })),
+      rockNeutral: ['#111115', '#1C1B21', '#2B2930', '#3E3B45', '#5A5662', '#86818D'],
+      rockLit: ['#1E0C0A', '#3D130C', '#6E1F0F', '#A93616', '#E4642A', '#F2B04A'],
+      accretion: ['#2A0804', '#4A0D05', '#8E1B06', '#C9280A', '#FF5A36', '#E8A317', '#FFDD85', '#FFF1CC'],
+      stars: this.starData()
+    };
+  }
+}
+</script>
+</body>
+</html>

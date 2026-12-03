@@ -1,0 +1,114 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "BlackHole.dc.html": {
+      "h": 300,
+      "title": "BlackHole component — pixel shader",
+      "w": 440,
+      "x": 3040,
+      "y": 980
+    },
+    "Components.dc.html": {
+      "h": 4100,
+      "title": "Components",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Game.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "is_interactive": true,
+      "title": "State — score attack running",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Hero.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero component — interactive asteroids",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 4000,
+      "is_interactive": true,
+      "title": "Home — one-pager",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Post.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Devlog post — reading page",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Leaderboard.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "is_interactive": true,
+      "title": "State — leaderboard open",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 3520,
+      "title": "Foundations — colour, type, spacing",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T09:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "title",
+    "protoTitle"
+  ],
+  "notes": {
+    "protoTitle": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Homepage prototype",
+      "w": 240,
+      "x": 4560,
+      "y": -300
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Event Horizon — portfolio house style",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Components.dc.html",
+    "Hero.dc.html",
+    "BlackHole.dc.html",
+    "Home.dc.html",
+    "Game.dc.html",
+    "Leaderboard.dc.html",
+    "Post.dc.html"
+  ],
+  "pages": [],
+  "title": "Portfolio — Event Horizon house style"
+}
