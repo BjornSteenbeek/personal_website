@@ -1,8 +1,14 @@
+import { Container, Heading, Text } from "@chakra-ui/react";
+
 export default function HomePage() {
   return (
-    <main>
-      <h1>Björn Steenbeek</h1>
-      <p>This website is under construction.</p>
-    </main>
+    <Container as="main" maxW="3xl" paddingY="16">
+      <Heading as="h1" size="3xl">
+        Björn Steenbeek
+      </Heading>
+      <Text marginTop="4" fontSize="lg">
+        This website is under construction.
+      </Text>
+    </Container>
   );
 }
