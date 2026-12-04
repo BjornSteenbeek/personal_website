@@ -110,6 +110,9 @@ Write code that needs no comments:
      ## What changed
      <2–5 bullets summarising the change, in the order of the commits>
 
+     ## How to test
+     <numbered steps a reviewer follows to check the change: commands to run, pages to open, what they should see>
+
      ## Acceptance criteria
      - [x] <criterion> — <how it is met: test name or manual check>
      - [ ] <criterion not met, if any> — <why>
