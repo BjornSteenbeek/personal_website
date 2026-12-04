@@ -70,6 +70,10 @@ Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They
 
 The commit is blocked, and the problem is shown, when Biome finds an error it cannot fix or the type check fails.
 
+### Pull request checks
+
+Every pull request runs the `Pull request checks` GitHub Actions workflow (`.github/workflows/pull-request.yml`). It lints with Biome, checks the types and runs the tests, without building the app. The check fails when any of these fail.
+
 ## Working with issues
 
 Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
