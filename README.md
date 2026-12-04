@@ -35,10 +35,16 @@ Run the production build locally:
 npm run start
 ```
 
-Check the code style:
+Lint and check the formatting with [Biome](https://biomejs.dev):
 
 ```bash
 npm run lint
+```
+
+Apply the fixes Biome can make on its own:
+
+```bash
+npm run lint:fix
 ```
 
 ## Working with issues
