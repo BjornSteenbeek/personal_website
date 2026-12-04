@@ -6,7 +6,7 @@ The design lives in `design/` and is synced from a Claude artifact with the `des
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) 24.15 or newer in the Node.js 24 release line (required by Vitest and jsdom)
+- [Node.js](https://nodejs.org) 26.14.0 or newer, the version in `.nvmrc` (run `nvm use` to switch to it). `npm install` refuses older versions, because they miss security fixes.
 - npm (installed together with Node.js)
 
 ## Getting started
