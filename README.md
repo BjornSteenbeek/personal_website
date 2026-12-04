@@ -6,7 +6,7 @@ The design lives in `design/` and is synced from a Claude artifact with the `des
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) 20.9 or newer
+- [Node.js](https://nodejs.org) 24.15 or newer in the Node.js 24 release line (required by Vitest and jsdom)
 - npm (installed together with Node.js)
 
 ## Getting started
@@ -52,6 +52,14 @@ Check the TypeScript types without building the app:
 ```bash
 npm run typecheck
 ```
+
+Run the tests once with [Vitest](https://vitest.dev):
+
+```bash
+npm test
+```
+
+Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They run in jsdom, so React hooks can be tested with `renderHook` from `@testing-library/react`.
 
 ### Pre-commit hook
 

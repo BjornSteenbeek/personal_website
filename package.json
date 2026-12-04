@@ -9,7 +9,8 @@
 		"start": "next start",
 		"lint": "biome check",
 		"lint:fix": "biome check --write",
-		"typecheck": "next typegen && tsc --noEmit"
+		"typecheck": "next typegen && tsc --noEmit",
+		"test": "vitest run"
 	},
 	"dependencies": {
 		"@chakra-ui/react": "^3.38.0",
@@ -20,9 +21,13 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@types/node": "^20",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/react": "^16.3.3",
+		"@types/node": "^24.19.4",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
-		"typescript": "^5"
+		"jsdom": "^31.0.1",
+		"typescript": "^5",
+		"vitest": "^5.1.2"
 	}
 }
