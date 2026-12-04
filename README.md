@@ -6,7 +6,7 @@ The design lives in `design/` and is synced from a Claude artifact with the `des
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) 20.9 or newer
+- [Node.js](https://nodejs.org) 26, on its latest release so all security fixes are included. `npm install` refuses older major versions.
 - npm (installed together with Node.js)
 
 ## Getting started
@@ -35,11 +35,44 @@ Run the production build locally:
 npm run start
 ```
 
-Check the code style:
+Lint and check the formatting with [Biome](https://biomejs.dev):
 
 ```bash
 npm run lint
 ```
+
+Apply the fixes Biome can make on its own:
+
+```bash
+npm run lint:fix
+```
+
+Check the TypeScript types without building the app:
+
+```bash
+npm run typecheck
+```
+
+Run the tests once with [Vitest](https://vitest.dev):
+
+```bash
+npm test
+```
+
+Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They run in jsdom, so React hooks can be tested with `renderHook` from `@testing-library/react`.
+
+### Pre-commit hook
+
+`npm install` turns on the git hooks in `dev/git-hooks`. Before every commit, the pre-commit hook:
+
+1. applies the fixes Biome can make on its own to the staged files and adds those fixes to the commit;
+2. checks the TypeScript types.
+
+The commit is blocked, and the problem is shown, when Biome finds an error it cannot fix or the type check fails.
+
+### Pull request checks
+
+Every pull request runs the `Pull request checks` GitHub Actions workflow (`.github/workflows/pull-request.yml`). It lints with Biome, checks the types and runs the tests, without building the app. The check fails when any of these fail.
 
 ## Working with issues
 
