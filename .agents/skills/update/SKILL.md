@@ -77,7 +77,7 @@ Give the user a short list of every piece of feedback with the action you will t
 
 | Feedback | Action |
 | --- | --- |
-| Request to change something, clear or not | **Change**: one atomic commit per logical change. When the request is unclear, pick the most reasonable interpretation, build it and name that interpretation in the reply |
+| Request to change something, clear or not | **Change**: one atomic commit per logical change; feedback items that ask for the same change (for example several comments on one file) share a commit. When the request is unclear, pick the most reasonable interpretation, build it and name that interpretation in the reply |
 | You disagree, or it conflicts with an acceptance criterion | **Change anyway**: build what was asked in its own commit and put your concern in the reply, so the user can revert that commit |
 | Question, not a request | **Answer**: reply only, no commit |
 

@@ -73,6 +73,8 @@ Always use npm to install, add or remove packages (`npm install`, `npm install <
 Atomic commit rules:
 
 - One purpose per commit. Do not mix a refactor, a feature and a formatting sweep in one commit.
+- A purpose is a piece of functionality or a reviewable change, not a single line or file. Combine edits that serve the same purpose into one commit, even across files: removing several unused entries from one config file, or adding a template section together with the skill change that fills it, is one commit.
+- Split when the changes could be reverted independently and still make sense on their own (a file move, a new feature, a dependency). Before committing, ask: would a reviewer want to revert this without the previous or next commit? If not, combine them.
 - Tests for a behaviour go in the same commit as the behaviour, or directly after it in their own commit.
 - Reading the commit list alone should tell the story of how the ticket was built.
 - If the plan turns out wrong mid-way, adjust it and tell the user; do not cram the fix into an unrelated commit.
