@@ -43,7 +43,7 @@ Before writing code, tell the user in a few lines what you are going to build an
 2. `Render leaderboard panel from stored scores`
 3. `Cover empty and full leaderboard states with tests`
 
-Map every acceptance criterion to at least one planned commit. Then proceed — no need to wait for approval unless something in the ticket is ambiguous enough that a wrong guess would waste the work; in that case ask.
+Map every acceptance criterion to at least one planned commit. Then start writing code right away. Do not wait for approval and do not ask first: when something in the ticket is ambiguous, pick the most reasonable interpretation and build it. Every commit is atomic, so a wrong guess is undone with `git revert <sha>`. List each assumption in the pull request's Notes section with the commit it lives in.
 
 For UI work, build from the synced design in `design/` (run the `design` skill first if `design/` is missing or the user says the design changed). `design/.artifact-sync.json` lists each board's title; match colours, typography, spacing and components from `Main.dc.html` (foundations) and `Components.dc.html`.
 
