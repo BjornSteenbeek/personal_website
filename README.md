@@ -53,6 +53,15 @@ Check the TypeScript types without building the app:
 npm run typecheck
 ```
 
+### Pre-commit hook
+
+`npm install` turns on the git hooks in `dev/git-hooks`. Before every commit, the pre-commit hook:
+
+1. applies the fixes Biome can make on its own to the staged files and adds those fixes to the commit;
+2. checks the TypeScript types.
+
+The commit is blocked, and the problem is shown, when Biome finds an error it cannot fix or the type check fails.
+
 ## Working with issues
 
 Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
