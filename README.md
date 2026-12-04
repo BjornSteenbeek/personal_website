@@ -6,7 +6,7 @@ The design lives in `design/` and is synced from a Claude artifact with the `des
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) 26.14.0 or newer, the version in `.nvmrc` (run `nvm use` to switch to it). `npm install` refuses older versions, because they miss security fixes.
+- [Node.js](https://nodejs.org) 26, on its latest release so all security fixes are included. `npm install` refuses older major versions.
 - npm (installed together with Node.js)
 
 ## Getting started
