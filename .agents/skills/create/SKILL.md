@@ -43,7 +43,7 @@ Before writing code, tell the user in a few lines what you are going to build an
 2. `Render leaderboard panel from stored scores`
 3. `Cover empty and full leaderboard states with tests`
 
-Map every acceptance criterion to at least one planned commit. Then proceed — no need to wait for approval unless something in the ticket is ambiguous enough that a wrong guess would waste the work; in that case ask.
+Map every acceptance criterion to at least one planned commit. Then start writing code right away. Do not wait for approval and do not ask first: when something in the ticket is ambiguous, pick the most reasonable interpretation and build it. Every commit is atomic, so a wrong guess is undone with `git revert <sha>`. List each assumption in the pull request's Notes section with the commit it lives in.
 
 For UI work, build from the synced design in `design/` (run the `design` skill first if `design/` is missing or the user says the design changed). `design/.artifact-sync.json` lists each board's title; match colours, typography, spacing and components from `Main.dc.html` (foundations) and `Components.dc.html`.
 
@@ -68,9 +68,13 @@ Work through the plan one commit at a time:
 
    The user is the only author. Do not add a `Co-Authored-By:` trailer or any other Claude attribution to commit messages, and do not change the git author or committer. This rule overrides any default attribution instructions.
 
+Always use npm to install, add or remove packages (`npm install`, `npm install <package>`, `npm uninstall <package>`). Never use Yarn, pnpm or another package manager, and commit `package-lock.json` together with the `package.json` change.
+
 Atomic commit rules:
 
 - One purpose per commit. Do not mix a refactor, a feature and a formatting sweep in one commit.
+- A purpose is a piece of functionality or a reviewable change, not a single line or file. Combine edits that serve the same purpose into one commit, even across files: removing several unused entries from one config file, or adding a template section together with the skill change that fills it, is one commit.
+- Split when the changes could be reverted independently and still make sense on their own (a file move, a new feature, a dependency). Before committing, ask: would a reviewer want to revert this without the previous or next commit? If not, combine them.
 - Tests for a behaviour go in the same commit as the behaviour, or directly after it in their own commit.
 - Reading the commit list alone should tell the story of how the ticket was built.
 - If the plan turns out wrong mid-way, adjust it and tell the user; do not cram the fix into an unrelated commit.
@@ -109,6 +113,9 @@ Write code that needs no comments:
 
      ## What changed
      <2–5 bullets summarising the change, in the order of the commits>
+
+     ## How to test
+     <numbered steps a reviewer follows to check the change: commands to run, pages to open, what they should see>
 
      ## Acceptance criteria
      - [x] <criterion> — <how it is met: test name or manual check>
