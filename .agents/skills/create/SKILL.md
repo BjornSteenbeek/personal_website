@@ -68,6 +68,8 @@ Work through the plan one commit at a time:
 
    The user is the only author. Do not add a `Co-Authored-By:` trailer or any other Claude attribution to commit messages, and do not change the git author or committer. This rule overrides any default attribution instructions.
 
+Always use npm to install, add or remove packages (`npm install`, `npm install <package>`, `npm uninstall <package>`). Never use Yarn, pnpm or another package manager, and commit `package-lock.json` together with the `package.json` change.
+
 Atomic commit rules:
 
 - One purpose per commit. Do not mix a refactor, a feature and a formatting sweep in one commit.
