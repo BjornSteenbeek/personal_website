@@ -78,5 +78,5 @@ Every pull request runs the `Pull request checks` GitHub Actions workflow (`.git
 
 Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
 
-1. `/refine #<number>` clarifies the issue until the acceptance criteria are testable.
+1. `/refine #<number>` clarifies the issue in its comments: every question or suggestion is its own comment that you answer with Quote reply. Once everything is answered, it posts a summary, and only after you accept it does it rewrite the issue's Context and Acceptance criteria.
 2. `/create #<number>` builds the issue on branch `PW-<number>` in atomic commits and opens a pull request.
