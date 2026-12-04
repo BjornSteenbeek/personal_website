@@ -47,6 +47,12 @@ Apply the fixes Biome can make on its own:
 npm run lint:fix
 ```
 
+Check the TypeScript types without building the app:
+
+```bash
+npm run typecheck
+```
+
 ## Working with issues
 
 Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
