@@ -129,10 +129,21 @@ Write code that needs no comments:
 3. If `main` does not exist on the remote yet (brand-new repo), the PR cannot be created: tell the user and stop after the push.
 4. Never merge the PR, approve it, or close the issue yourself — `Closes #<n>` closes the issue when a human merges.
 
-### 9. Report
+### 9. Put the ticket in technical review
+
+Once the PR is open, the ticket goes to the **In review** status (technical review).
+
+1. Read the issue again (`issue_read` method `get`) and check its `status`. GitHub usually moves an issue to In review by itself once a PR that closes it is opened.
+2. If the status is not In review yet, set it to In review with the GitHub MCP if a tool for it is available (for example `issue_write` with `issue_fields` when the repo has a Status field).
+3. If no tool can set it, do not work around it: tell the user the ticket still has its current status and needs to be moved to In review by hand.
+
+Never set any other status, and never close the issue.
+
+### 10. Report
 
 Tell the user:
 
 - The PR URL, the branch name and the list of commits.
+- The ticket's status: In review, or that it still needs to be moved there by hand.
 - Each acceptance criterion with how it is satisfied.
 - Anything left open, assumptions made, or follow-ups worth a new ticket.
