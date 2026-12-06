@@ -1,12 +1,12 @@
 FROM node:26-alpine AS base
-WORKDIR /app
+WORKDIR /var/www
 ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS development
 ARG USERID=1000
 ARG GROUPID=1000
 ENV npm_config_cache=/tmp/npm-cache
-RUN mkdir -p /app/node_modules && chown -R ${USERID}:${GROUPID} /app
+RUN mkdir -p /var/www/node_modules && chown -R ${USERID}:${GROUPID} /var/www
 USER ${USERID}:${GROUPID}
 COPY --chown=${USERID}:${GROUPID} package.json package-lock.json .npmrc ./
 RUN npm ci
@@ -18,7 +18,7 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
 FROM base AS builder
-COPY --from=dependencies /app/node_modules ./node_modules
+COPY --from=dependencies /var/www/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
@@ -26,10 +26,10 @@ FROM base AS production
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
-COPY --from=builder --chown=node:node /app/.next/standalone ./
-COPY --from=builder --chown=node:node /app/.next/static ./.next/static
-COPY --from=dependencies --chown=node:node /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
-COPY --from=dependencies --chown=node:node /app/node_modules/postgres ./node_modules/postgres
+COPY --from=builder --chown=node:node /var/www/.next/standalone ./
+COPY --from=builder --chown=node:node /var/www/.next/static ./.next/static
+COPY --from=dependencies --chown=node:node /var/www/node_modules/drizzle-orm ./node_modules/drizzle-orm
+COPY --from=dependencies --chown=node:node /var/www/node_modules/postgres ./node_modules/postgres
 COPY --chown=node:node drizzle ./drizzle
 COPY --chown=node:node src/database/migrate.mts src/database/readDatabaseUrl.ts ./database/
 USER node
