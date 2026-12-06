@@ -10,11 +10,30 @@ services:
     volumes:
       - ..:/app
       - node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=personal-site-network"
       - "traefik.http.routers.personal-site-app.rule=Host(`bjornsteenbeek.local`)"
       - "traefik.http.services.personal-site-app.loadbalancer.server.port=3000"
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: personal_site
+      POSTGRES_PASSWORD: personal_site
+      POSTGRES_DB: personal_site
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username=personal_site --dbname=personal_site"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
 
 networks:
   default:
@@ -22,3 +41,4 @@ networks:
 
 volumes:
   node_modules:
+  postgres_data:
