@@ -117,7 +117,7 @@ function docker:assert-running {
 }
 
 function dockercompose {
-	USERID=$USERID GROUPID=$GROUPID docker compose --file ./dev/docker-compose.yml --project-name personal-site "$@"
+	USERID=$USERID GROUPID=$GROUPID docker compose --file ./dev/docker/docker-compose.yml --project-name personal-site "$@"
 }
 
 function docker:exec-app {

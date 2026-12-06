@@ -73,7 +73,7 @@ Every pull request runs the `Pull request checks` GitHub Actions workflow (`.git
 
 ## Release
 
-After a merge to `main`, the `Release` workflow (`.github/workflows/release.yml`) runs the same checks. When they pass, it builds the production image from the `Dockerfile` and pushes it to `ghcr.io/bjornsteenbeek/personal_website`, tagged `latest` and with the commit SHA. It then sends a `personal-website-released` `repository_dispatch` event to [personal_traefik_proxy](https://github.com/BjornSteenbeek/personal_traefik_proxy), which deploys the new image.
+After a merge to `main`, the `Release` workflow (`.github/workflows/release.yml`) runs the same checks. When they pass, it builds the production image from `dev/docker/Dockerfile` and pushes it to `ghcr.io/bjornsteenbeek/personal_website`, tagged `latest` and with the commit SHA. It then sends a `personal-website-released` `repository_dispatch` event to [personal_traefik_proxy](https://github.com/BjornSteenbeek/personal_traefik_proxy), which deploys the new image.
 
 The production container reads `DATABASE_URL`, applies the pending migrations and then starts the site on port 3000. It stops with an error when `DATABASE_URL` is missing or a migration fails.
 

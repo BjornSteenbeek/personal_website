@@ -46,6 +46,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: dev/docker/Dockerfile
           target: production
           platforms: linux/amd64
           push: true
