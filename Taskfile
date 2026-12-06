@@ -39,7 +39,8 @@ function task:update { ## Update all dependencies and files
 
 function project:update {
 	title "Run project updates"
-	# TODO: Add project update commands here
+	docker:exec-app npm install
+	docker:exec-app npm run db:migrate
 }
 
 function task:stop { ## Stop the local project
@@ -117,6 +118,48 @@ function docker:assert-running {
 
 function dockercompose {
 	USERID=$USERID GROUPID=$GROUPID docker compose --file ./dev/docker-compose.yml --project-name personal-site "$@"
+}
+
+function docker:exec-app {
+	if [ -t 0 ]; then
+		dockercompose exec app "$@"
+	else
+		dockercompose exec --no-TTY app "$@"
+	fi
+}
+
+# =========================================================
+## Code quality
+# =========================================================
+
+function task:lint { ## Fix what Biome can fix in <files> (default: all) and check the types
+	docker:assert-running
+	title "Linting with Biome"
+	docker:exec-app npx biome check --write --files-ignore-unknown=true --no-errors-on-unmatched "$@"
+	title "Checking types"
+	docker:exec-app npm run --silent typecheck
+}
+
+function task:test { ## Run the tests once with Vitest
+	docker:assert-running
+	title "Running tests"
+	docker:exec-app npm test
+}
+
+# =========================================================
+## Database
+# =========================================================
+
+function task:db:generate { ## Generate a migration from changes in src/database/schema.ts, named with --name <name>
+	docker:assert-running
+	title "Generating database migration"
+	docker:exec-app npm run db:generate -- "$@"
+}
+
+function task:db:migrate { ## Apply pending migrations to the local database
+	docker:assert-running
+	title "Applying database migrations"
+	docker:exec-app npm run db:migrate
 }
 
 # =========================================================
