@@ -4,13 +4,10 @@ services:
       context: ../..
       dockerfile: dev/docker/Dockerfile
       target: development
-      args:
-        USERID: ${USERID:-1000}
-        GROUPID: ${GROUPID:-1000}
     user: "${USERID:-1000}:${GROUPID:-1000}"
     volumes:
       - ../..:/var/www
-      - node_modules:/var/www/node_modules
+    command: sh -c "npm install && exec npm run dev -- --hostname 0.0.0.0"
     environment:
       DATABASE_URL: postgres://personal_site:personal_site@postgres:5432/personal_site
     depends_on:
@@ -43,5 +40,4 @@ networks:
     name: personal-site-network
 
 volumes:
-  node_modules:
   postgres_data:
