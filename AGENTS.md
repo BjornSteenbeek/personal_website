@@ -19,18 +19,19 @@ The website is a [Next.js](https://nextjs.org) app (App Router, TypeScript) with
 
 [Biome](https://biomejs.dev) is the only linter and formatter; there is no ESLint or Prettier.
 
-- Check: `npm run lint`
-- Fix what Biome can fix on its own: `npm run lint:fix`
+- Fix what Biome can fix on its own and check the types: `./Taskfile lint`
 
 ## Running commands
 
-Once the project has a Taskfile (`./Taskfile`), always run commands through it. Until then, use the npm scripts in `package.json`:
+Always run commands through the Taskfile (`./Taskfile`). Node.js, npm and every check run inside the app container, never on the host, so everyone uses the same versions:
 
-- `npm run dev`: start the development server
-- `npm run build`: build for production
-- `npm run lint` / `npm run lint:fix`: check / fix with Biome
-- `npm run typecheck`: check the TypeScript types without building
-- `npm test`: run the tests once with Vitest
+- `./Taskfile start` / `./Taskfile stop`: start / stop the development environment at `http://bjornsteenbeek.local`
+- `./Taskfile update`: install the npm packages and apply the database migrations
+- `./Taskfile lint`: fix with Biome and check the TypeScript types
+- `./Taskfile test`: run the tests once with Vitest
+- `./Taskfile db:generate --name <name>` / `./Taskfile db:migrate`: generate / apply Drizzle migrations
+- `./Taskfile dc exec app <command>`: run anything else in the app container, such as `npm install <package>`
+- `./Taskfile help`: list every task
 
 <!-- BEGIN:nextjs-agent-rules -->
 

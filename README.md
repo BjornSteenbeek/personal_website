@@ -1,78 +1,83 @@
 # Personal website
 
-Personal website of Björn Steenbeek, built with [Next.js](https://nextjs.org) (App Router, TypeScript) and [Chakra UI](https://chakra-ui.com).
+Personal website of Björn Steenbeek, built with [Next.js](https://nextjs.org) (App Router, TypeScript), [Chakra UI](https://chakra-ui.com) and [Postgres](https://www.postgresql.org) with [Drizzle](https://orm.drizzle.team).
 
 The design lives in `design/` and is synced from a Claude artifact with the `design` skill.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) 26, on its latest release so all security fixes are included. `npm install` refuses older major versions.
-- npm (installed together with Node.js)
+- [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose
+- Bash
+
+Node.js and npm run inside Docker, so everyone uses the same versions. You don't need them on your machine.
 
 ## Getting started
 
-Install the dependencies:
+1. Add the local hostname to `/etc/hosts`:
+
+   ```
+   127.0.0.1    bjornsteenbeek.local
+   ```
+
+2. Set up the project:
+
+   ```bash
+   ./Taskfile init
+   ```
+
+   This turns on the git hooks, builds and starts the containers, installs the npm packages and applies the database migrations.
+
+3. Open [http://bjornsteenbeek.local](http://bjornsteenbeek.local). Code changes show up without restarting anything.
+
+See every available task with:
 
 ```bash
-npm install
+./Taskfile help
 ```
 
-Start the development server and open [http://localhost:3000](http://localhost:3000):
+## Local environment
 
-```bash
-npm run dev
-```
+`./Taskfile start` starts the [Enrise development proxy](https://github.com/Enrise/DevelopmentProxy), the website container and Postgres. `./Taskfile stop` stops them again; the database data is kept in a Docker volume.
 
-Build for production:
+Postgres is reachable from your machine on `localhost:5432`, with the connection string in `.env.example`. If something else already uses port 5432, pick another port with `POSTGRES_HOST_PORT`, for example `POSTGRES_HOST_PORT=5433 ./Taskfile start`.
 
-```bash
-npm run build
-```
+Common tasks:
 
-Run the production build locally:
-
-```bash
-npm run start
-```
-
-Lint and check the formatting with [Biome](https://biomejs.dev):
-
-```bash
-npm run lint
-```
-
-Apply the fixes Biome can make on its own:
-
-```bash
-npm run lint:fix
-```
-
-Check the TypeScript types without building the app:
-
-```bash
-npm run typecheck
-```
-
-Run the tests once with [Vitest](https://vitest.dev):
-
-```bash
-npm test
-```
+| Task | What it does |
+| --- | --- |
+| `./Taskfile update` | Install the npm packages and apply the database migrations |
+| `./Taskfile lint` | Fix what Biome can fix and check the TypeScript types |
+| `./Taskfile test` | Run the tests once with [Vitest](https://vitest.dev) |
+| `./Taskfile db:generate --name <name>` | Generate a migration from changes in `src/database/schema.ts` |
+| `./Taskfile db:migrate` | Apply pending migrations to the local database |
+| `./Taskfile dc <command>` | Run any Docker Compose command, for example `./Taskfile dc exec app npm install <package>` |
 
 Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They run in jsdom, so React hooks can be tested with `renderHook` from `@testing-library/react`.
 
-### Pre-commit hook
+## Database
 
-`npm install` turns on the git hooks in `dev/git-hooks`. Before every commit, the pre-commit hook:
+The database code lives in `src/database/`: the schema in `schema.ts`, the Drizzle client in `index.ts`. Migrations are generated into `drizzle/` with `./Taskfile db:generate` and committed together with the schema change.
 
-1. applies the fixes Biome can make on its own to the staged files and adds those fixes to the commit;
+## Pre-commit hook
+
+`./Taskfile init` turns on the git hooks in `dev/git-hooks`. Before every commit, the pre-commit hook runs `./Taskfile lint` on the staged files, which:
+
+1. applies the fixes Biome can make on its own and adds those fixes to the commit;
 2. checks the TypeScript types.
 
-The commit is blocked, and the problem is shown, when Biome finds an error it cannot fix or the type check fails.
+The commit is blocked, and the problem is shown, when Biome finds an error it cannot fix or the type check fails. The hook runs inside the app container, so Docker has to be running; the hook starts the containers when they aren't.
 
-### Pull request checks
+## Pull request checks
 
 Every pull request runs the `Pull request checks` GitHub Actions workflow (`.github/workflows/pull-request.yml`). It lints with Biome, checks the types and runs the tests, without building the app. The check fails when any of these fail.
+
+## Release
+
+After a merge to `main`, the `Release` workflow (`.github/workflows/release.yml`) runs the same checks. When they pass, it builds the production image from the `Dockerfile` and pushes it to `ghcr.io/bjornsteenbeek/personal_website`, tagged `latest` and with the commit SHA. It then sends a `personal-website-released` `repository_dispatch` event to [personal_traefik_proxy](https://github.com/BjornSteenbeek/personal_traefik_proxy), which deploys the new image.
+
+The production container reads `DATABASE_URL`, applies the pending migrations and then starts the site on port 3000. It stops with an error when `DATABASE_URL` is missing or a migration fails.
+
+The dispatch needs the repository secret `PROXY_DEPLOY_DISPATCH_TOKEN`: a fine-grained personal access token with access to only `personal_traefik_proxy` and the **Contents: Read and write** permission, which is what GitHub requires to send `repository_dispatch` events.
 
 ## Working with issues
 
