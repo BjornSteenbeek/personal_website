@@ -1,0 +1,13 @@
+.agents
+.claude
+.env*
+!.env.example
+.git
+.github
+.next
+coverage
+design
+dev
+node_modules
+*.md
+Taskfile
