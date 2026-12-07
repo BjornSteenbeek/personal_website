@@ -81,7 +81,11 @@ The dispatch needs the repository secret `PROXY_DEPLOY_DISPATCH_TOKEN`: a fine-g
 
 ## Working with issues
 
-Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Each issue goes through the same flow:
+Work is tracked as GitHub issues that follow the issue template (`## Context` and `## Acceptance criteria`). Larger pieces of work start with a plan:
+
+- `/plan-multiple <goal>` splits a goal into several tickets in a plan file in `.agents/plans/` (ignored by git). Change the plan by editing the file or asking in chat; run `/plan-multiple` again with a description of the plan to continue it later. Only after you accept it does it create one empty issue per ticket, with the ticket's bullets as a planning-notes comment. Add the new issues to the project board yourself.
+
+Each issue then goes through the same flow:
 
 1. `/refine #<number>` clarifies the issue in its comments: every question or suggestion is its own comment that you answer with Quote reply. Once everything is answered, it posts a summary, and only after you accept it does it rewrite the issue's Context and Acceptance criteria.
 2. `/create #<number>` builds the issue on branch `PW-<number>` in atomic commits and opens a pull request.
