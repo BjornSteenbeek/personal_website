@@ -24,6 +24,9 @@ npm-debug.log*
 .env*
 !.env.example
 
+# agent plans from /plan-multiple
+/.agents/plans/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
