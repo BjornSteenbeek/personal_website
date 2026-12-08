@@ -1,18 +1,16 @@
 "use client";
 
-import { Box, chakra, Flex, Link } from "@chakra-ui/react";
-import NextLink from "next/link";
+import { Box, chakra, Flex, useRecipe } from "@chakra-ui/react";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { BlackHoleMark } from "@/components/SiteHeader/BlackHoleMark";
-import { focusRing } from "@/components/SiteHeader/focusRing";
 import { MenuIcon } from "@/components/SiteHeader/MenuIcon";
+import { NavLink } from "@/components/SiteHeader/NavLink";
 import { SectionLink } from "@/components/SiteHeader/SectionLink";
 import { sections } from "@/components/SiteHeader/sections";
 import { useSectionInView } from "@/components/SiteHeader/useSectionInView";
+import { headerBarRecipe } from "@/theme/recipes/headerBar";
 
 const sectionIds = sections.map((section) => section.id);
-const headerBarShadow =
-	"inset 0 -1px 0 rgba(255, 90, 54, 0.35), 0 10px 40px rgba(142, 27, 6, 0.30)";
 
 type SectionLinkListProps = {
 	sectionIdInView: string | null;
@@ -52,6 +50,7 @@ export function SiteHeader() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
 	const menuId = useId();
+	const headerBar = useRecipe({ recipe: headerBarRecipe });
 
 	function toggleMenu() {
 		setIsMenuOpen((wasMenuOpen) => !wasMenuOpen);
@@ -85,40 +84,13 @@ export function SiteHeader() {
 				justifyContent="space-between"
 				flexWrap="wrap"
 				gap="4"
-				paddingY="3"
-				paddingLeft="5"
-				paddingRight="4"
-				borderRadius="lg"
-				borderWidth="1px"
-				borderColor="border.header"
-				bg="bg.header/88"
-				boxShadow={headerBarShadow}
-				backdropFilter="blur(8px)"
+				css={headerBar()}
 				onKeyDown={closeMenuOnEscape}
 			>
-				<Link
-					asChild
-					display="flex"
-					alignItems="center"
-					gap="3"
-					color="text.primary"
-					textDecoration="none"
-					_hover={{ textDecoration: "none", color: "text.primary" }}
-					_focusVisible={focusRing}
-				>
-					<NextLink href="/" onClick={closeMenu}>
-						<BlackHoleMark />
-						<Box
-							as="span"
-							fontFamily="heading"
-							fontWeight="700"
-							fontSize="18px"
-							letterSpacing="0.02em"
-						>
-							Björn Steenbeek
-						</Box>
-					</NextLink>
-				</Link>
+				<NavLink href="/" variant="home" onClick={closeMenu}>
+					<BlackHoleMark />
+					Björn Steenbeek
+				</NavLink>
 				<Box hideBelow="md">
 					<SectionLinkList sectionIdInView={sectionIdInView} direction="row" />
 				</Box>
@@ -141,7 +113,8 @@ export function SiteHeader() {
 					bg="transparent"
 					color="text.primary"
 					cursor="pointer"
-					_focusVisible={focusRing}
+					focusVisibleRing="outside"
+					focusRingOffset="3px"
 				>
 					<MenuIcon isMenuOpen={isMenuOpen} />
 				</chakra.button>

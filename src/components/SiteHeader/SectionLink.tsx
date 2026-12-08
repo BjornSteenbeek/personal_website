@@ -1,8 +1,6 @@
 "use client";
 
-import { Link } from "@chakra-ui/react";
-import NextLink from "next/link";
-import { focusRing } from "@/components/SiteHeader/focusRing";
+import { NavLink } from "@/components/SiteHeader/NavLink";
 import { type Section, sectionHref } from "@/components/SiteHeader/sections";
 
 type SectionLinkProps = {
@@ -13,27 +11,12 @@ type SectionLinkProps = {
 
 export function SectionLink({ section, isInView, onFollow }: SectionLinkProps) {
 	return (
-		<Link
-			asChild
-			display="block"
-			paddingY="3"
-			paddingX="3.5"
-			fontSize="15px"
-			fontWeight="500"
-			color={isInView ? "text.primary" : "text.on-header"}
-			textDecoration="none"
-			borderBottomWidth="2px"
-			borderBottomColor={isInView ? "action.primary" : "transparent"}
-			_hover={{ textDecoration: "none", color: "text.primary" }}
-			_focusVisible={focusRing}
+		<NavLink
+			href={sectionHref(section)}
+			aria-current={isInView ? "location" : undefined}
+			onClick={onFollow}
 		>
-			<NextLink
-				href={sectionHref(section)}
-				aria-current={isInView ? "location" : undefined}
-				onClick={onFollow}
-			>
-				{section.label}
-			</NextLink>
-		</Link>
+			{section.label}
+		</NavLink>
 	);
 }

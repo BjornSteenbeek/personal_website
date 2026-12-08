@@ -6,6 +6,9 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { shadowTokens } from "@/theme/shadows";
 import { textStyles } from "@/theme/typography";
 
 const fontTokens = defineTokens.fonts({
@@ -23,6 +26,7 @@ const eventHorizonConfig = defineConfig({
 			color: "text.primary",
 		},
 		html: {
+			colorPalette: "solar",
 			scrollPaddingTop: spaceKeptFreeForStickyHeader,
 		},
 	},
@@ -31,11 +35,16 @@ const eventHorizonConfig = defineConfig({
 			colors: colorTokens,
 			fonts: fontTokens,
 			radii: radiusTokens,
+			shadows: shadowTokens,
 		},
 		semanticTokens: {
 			colors: semanticColorTokens,
 		},
 		textStyles,
+		recipes: {
+			headerBar: headerBarRecipe,
+			navLink: navLinkRecipe,
+		},
 	},
 });
 

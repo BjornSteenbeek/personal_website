@@ -15,6 +15,9 @@ Before using any skill (such as `/refine`, `/create` or `/update`):
 
 The UI uses Chakra UI v3, which differs a lot from v2. Before writing Chakra UI code, look up the components, props and theme tokens with the `chakra-ui` MCP server (configured in `opencode.json`) instead of relying on memory.
 
+- Visual styles (font sizes and weights, colours, padding, borders, shadows, `_hover`, focus rings) belong in the theme in `src/theme/`: tokens, `recipes/` for component styles, and `globalCss`. Components pick a recipe and its variant instead of repeating style props. Keep only layout props (position, gap, alignment) on the component.
+- Focus rings come from the theme: use `focusVisibleRing` in a recipe; the `solar` palette set on `html` gives it the focus colour.
+
 ## Code style
 
 - Never write names in capitals: constants are camelCase too (`maxLeaderboardEntries`, not `MAX_LEADERBOARD_ENTRIES`).
