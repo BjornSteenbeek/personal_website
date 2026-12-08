@@ -19,7 +19,7 @@ describe("Event Horizon global styles", () => {
 });
 
 describe("Event Horizon component styles", () => {
-	it.each(["headerBar", "iconButton", "navLink"])(
+	it.each(["blackHoleMark", "headerBar", "iconButton", "navLink"])(
 		"defines the %s recipe",
 		(recipeName) => {
 			expect(system.getRecipe(recipeName)).toBeDefined();

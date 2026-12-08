@@ -1,8 +1,8 @@
 "use client";
 
 import { Box, HStack, useRecipe } from "@chakra-ui/react";
+import { BlackHoleMark } from "@/components/BlackHoleMark/BlackHoleMark";
 import { IconButton } from "@/components/IconButton/IconButton";
-import { BlackHoleMark } from "@/components/SiteHeader/components/BlackHoleMark";
 import { MenuIcon } from "@/components/SiteHeader/components/MenuIcon";
 import { NavLink } from "@/components/SiteHeader/components/NavLink";
 import { SectionLinkList } from "@/components/SiteHeader/components/SectionLinkList";

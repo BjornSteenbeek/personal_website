@@ -1,16 +1,21 @@
+"use client";
+
 import { chakra } from "@chakra-ui/react";
+import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 
-const markSize = "28px";
+const BlackHoleMarkSvg = chakra("svg", blackHoleMarkRecipe);
 
-export function BlackHoleMark() {
+type BlackHoleMarkProps = {
+	size?: "sm" | "md";
+};
+
+export function BlackHoleMark({ size }: BlackHoleMarkProps) {
 	return (
-		<chakra.svg
-			width={markSize}
-			height={markSize}
+		<BlackHoleMarkSvg
+			size={size}
 			viewBox="0 0 32 32"
 			fill="none"
 			aria-hidden="true"
-			flexShrink={0}
 		>
 			<chakra.ellipse
 				cx="16"
@@ -28,6 +33,6 @@ export function BlackHoleMark() {
 				stroke="action.primary"
 				strokeWidth="2"
 			/>
-		</chakra.svg>
+		</BlackHoleMarkSvg>
 	);
 }

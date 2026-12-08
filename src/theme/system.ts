@@ -6,6 +6,7 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
@@ -45,6 +46,7 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			blackHoleMark: blackHoleMarkRecipe,
 			headerBar: headerBarRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
