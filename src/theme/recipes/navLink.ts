@@ -23,8 +23,9 @@ export const navLinkRecipe = defineRecipe({
 			},
 			section: {
 				position: "relative",
-				padding: "3",
-				paddingBottom: "14px",
+				paddingY: "2",
+				paddingX: "3",
+				focusRingOffset: "0",
 				fontSize: "15px",
 				fontWeight: "500",
 				color: "text.on-header",
@@ -32,7 +33,7 @@ export const navLinkRecipe = defineRecipe({
 					content: '""',
 					position: "absolute",
 					insetX: "0",
-					bottom: "0",
+					bottom: "-2px",
 					height: "2px",
 				},
 				"&[aria-current]": {
