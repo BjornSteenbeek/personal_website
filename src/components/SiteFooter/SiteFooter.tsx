@@ -1,8 +1,8 @@
 import { HStack, Text } from "@chakra-ui/react";
 import { BlackHoleMark } from "@/components/BlackHoleMark/BlackHoleMark";
 import { BackToTopLink } from "@/components/SiteFooter/components/BackToTopLink";
-import { CurrentYear } from "@/components/SiteFooter/components/CurrentYear";
 import { FooterBar } from "@/components/SiteFooter/components/FooterBar";
+import { currentYear } from "@/components/SiteFooter/helpers/currentYear";
 
 export function SiteFooter() {
 	return (
@@ -11,8 +11,8 @@ export function SiteFooter() {
 				<HStack gap="3">
 					<BlackHoleMark size="sm" />
 					<Text>
-						© <CurrentYear yearWhenRendered={new Date().getFullYear()} /> Björn
-						Steenbeek · Built with too many asteroids and one black hole.
+						© {currentYear()} Björn Steenbeek · Built with too many asteroids
+						and one black hole.
 					</Text>
 				</HStack>
 				<BackToTopLink />
