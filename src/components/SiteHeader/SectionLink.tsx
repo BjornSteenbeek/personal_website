@@ -8,9 +8,10 @@ import { type Section, sectionHref } from "@/components/SiteHeader/sections";
 type SectionLinkProps = {
 	section: Section;
 	isInView: boolean;
+	onFollow?: () => void;
 };
 
-export function SectionLink({ section, isInView }: SectionLinkProps) {
+export function SectionLink({ section, isInView, onFollow }: SectionLinkProps) {
 	return (
 		<Link
 			asChild
@@ -29,6 +30,7 @@ export function SectionLink({ section, isInView }: SectionLinkProps) {
 			<NextLink
 				href={sectionHref(section)}
 				aria-current={isInView ? "location" : undefined}
+				onClick={onFollow}
 			>
 				{section.label}
 			</NextLink>

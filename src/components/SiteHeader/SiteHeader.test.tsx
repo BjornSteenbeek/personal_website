@@ -1,4 +1,12 @@
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+	within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
@@ -54,6 +62,85 @@ describe("SiteHeader", () => {
 			"Timeline",
 			"About",
 		]);
+	});
+});
+
+describe("SiteHeader mobile menu", () => {
+	const INCLUDING_ELEMENTS_HIDDEN_ON_DESKTOP = { hidden: true };
+
+	function menuButton() {
+		return screen.getByLabelText("Menu", { selector: "button" });
+	}
+
+	function openedMenu() {
+		const menuId = menuButton().getAttribute("aria-controls") ?? "";
+		return document.getElementById(menuId) as HTMLElement;
+	}
+
+	async function expectMenuToBeOpen(isOpen: boolean) {
+		await waitFor(() =>
+			expect(menuButton().getAttribute("aria-expanded")).toBe(String(isOpen)),
+		);
+	}
+
+	function linksInMenu() {
+		const menu = openedMenu();
+		if (menu.hidden) {
+			return [];
+		}
+		return within(menu)
+			.getAllByRole("link", INCLUDING_ELEMENTS_HIDDEN_ON_DESKTOP)
+			.map((link) => link.textContent);
+	}
+
+	it("starts closed", async () => {
+		renderSiteHeader();
+
+		await expectMenuToBeOpen(false);
+		expect(linksInMenu()).toEqual([]);
+	});
+
+	it("shows the section links when the menu button is pressed", async () => {
+		renderSiteHeader();
+
+		fireEvent.click(menuButton());
+
+		await expectMenuToBeOpen(true);
+		expect(linksInMenu()).toEqual(["Work", "Devlog", "Timeline", "About"]);
+	});
+
+	it("closes when the menu button is pressed again", async () => {
+		renderSiteHeader();
+		fireEvent.click(menuButton());
+		await expectMenuToBeOpen(true);
+
+		fireEvent.click(menuButton());
+
+		await expectMenuToBeOpen(false);
+	});
+
+	it("closes after following a link in the menu", async () => {
+		renderSiteHeader();
+		fireEvent.click(menuButton());
+		await expectMenuToBeOpen(true);
+
+		fireEvent.click(
+			within(openedMenu()).getByText("Timeline", { selector: "a" }),
+		);
+
+		await expectMenuToBeOpen(false);
+	});
+
+	it("closes on Escape", async () => {
+		renderSiteHeader();
+		fireEvent.click(menuButton());
+		await expectMenuToBeOpen(true);
+
+		fireEvent.keyDown(screen.getByRole("navigation", { name: "Main" }), {
+			key: "Escape",
+		});
+
+		await expectMenuToBeOpen(false);
 	});
 });
 
