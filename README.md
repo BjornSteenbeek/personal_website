@@ -41,6 +41,8 @@ See every available task with:
 
 Postgres is reachable from your machine on `localhost:5432`, with the connection string in `.env.example`. If something else already uses port 5432, pick another port with `POSTGRES_HOST_PORT`, for example `POSTGRES_HOST_PORT=5433 ./Taskfile start`.
 
+The development server is also reachable on `localhost:3000`, so coding agents can connect to its built-in MCP endpoint (`/_next/mcp`) through the `next-devtools` MCP server. If port 3000 is taken, pick another port with `APP_HOST_PORT`.
+
 Common tasks:
 
 | Task | What it does |
