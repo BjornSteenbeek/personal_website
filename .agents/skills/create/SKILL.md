@@ -86,9 +86,10 @@ Write code that needs no comments:
 - Names say exactly what something is or does: `calculateRemainingLives`, `isLeaderboardVisible`, `highestScoreThisSession` — not `calc`, `flag`, `data`, `tmp`, `x`.
 - Booleans read as questions (`is…`, `has…`, `should…`, `can…`).
 - Functions are small and do one thing; when a block would need a comment to explain it, extract it into a function whose name is that explanation.
-- Replace magic numbers and strings with named constants (`MAX_LEADERBOARD_ENTRIES = 10`).
+- Replace magic numbers and strings with named constants in camelCase (`maxLeaderboardEntries = 10`), never in capitals. Only use a constant when the name adds meaning; write obvious values such as `href="/"` or the breakpoint `"md"` inline.
 - Prefer explicit over clever: no dense one-liners, nested ternaries or abbreviations.
 - Do not add explanatory comments. The only allowed exceptions are annotations a tool requires (type hints/docblocks a linter or framework needs, license headers).
+- Follow the *Chakra UI* and *Code style* rules in `AGENTS.md`: visual styles go in theme recipes and tokens, not on the component; use `HStack`/`VStack` instead of `Flex`; split files past 100 lines into helpers, hooks or child components; and keep parts only one component needs in that component's `components/`, `hooks/` and `helpers/` folders.
 
 ### 6. Verify against the ticket
 
