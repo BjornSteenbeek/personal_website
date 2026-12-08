@@ -1,10 +1,7 @@
 "use client";
 
 import { NavLink } from "@/components/SiteHeader/components/NavLink";
-import {
-	type Section,
-	sectionHref,
-} from "@/components/SiteHeader/helpers/sections";
+import { type Section, sectionHref } from "@/helpers/sections";
 
 type SectionLinkProps = {
 	section: Section;

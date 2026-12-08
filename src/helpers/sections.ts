@@ -4,7 +4,6 @@ export type Section = {
 };
 
 export const sections: readonly Section[] = [
-	{ id: "work", label: "Work" },
 	{ id: "devlog", label: "Devlog" },
 	{ id: "timeline", label: "Timeline" },
 	{ id: "about", label: "About" },

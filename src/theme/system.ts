@@ -6,9 +6,14 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
+import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
+import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -26,6 +31,11 @@ const eventHorizonConfig = defineConfig({
 		"html, body": {
 			backgroundColor: "bg.canvas",
 			color: "text.primary",
+		},
+		body: {
+			display: "flex",
+			flexDirection: "column",
+			minHeight: "100dvh",
 		},
 		html: {
 			colorPalette: "solar",
@@ -45,9 +55,16 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			blackHoleMark: blackHoleMarkRecipe,
+			footerLink: footerLinkRecipe,
 			headerBar: headerBarRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
+			siteFooter: siteFooterRecipe,
+			siteHeader: siteHeaderRecipe,
+		},
+		slotRecipes: {
+			homeSection: homeSectionRecipe,
 		},
 	},
 });

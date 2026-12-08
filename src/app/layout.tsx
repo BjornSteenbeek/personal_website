@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ChakraProvider } from "@/components/ChakraProvider";
+import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 import { fontVariableClassNames } from "@/theme/fonts";
 import { canvasBackground } from "@/theme/palette";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 				<ChakraProvider>
 					<SiteHeader />
 					{children}
+					<SiteFooter />
 				</ChakraProvider>
 			</body>
 		</html>

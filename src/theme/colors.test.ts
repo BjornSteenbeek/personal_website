@@ -50,6 +50,7 @@ describe("Event Horizon semantic colour tokens", () => {
 		["bg.surface", "{colors.void.900}"],
 		["bg.raised", "{colors.void.850}"],
 		["bg.header", "{colors.flare.900}"],
+		["border.faint", "{colors.void.850}"],
 		["border.subtle", "{colors.void.800}"],
 		["border.strong", "{colors.void.700}"],
 		["border.header", "{colors.flare.800}"],

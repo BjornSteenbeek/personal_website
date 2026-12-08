@@ -23,6 +23,15 @@ function renderSiteHeader() {
 afterEach(cleanup);
 
 describe("SiteHeader", () => {
+	it("is the top of the page that back to top moves focus to", () => {
+		renderSiteHeader();
+
+		const header = screen.getByRole("banner");
+
+		expect(header.id).toBe("top");
+		expect(header.getAttribute("tabindex")).toBe("-1");
+	});
+
 	it("links the name to the home page", () => {
 		const navigation = renderSiteHeader();
 
@@ -34,7 +43,6 @@ describe("SiteHeader", () => {
 	});
 
 	it.each([
-		["Work", "/#work"],
 		["Devlog", "/#devlog"],
 		["Timeline", "/#timeline"],
 		["About", "/#about"],
@@ -48,7 +56,7 @@ describe("SiteHeader", () => {
 		).toBe(href);
 	});
 
-	it("shows only the name and the four section links", () => {
+	it("shows only the name and the three section links", () => {
 		const navigation = renderSiteHeader();
 
 		const linkNames = within(navigation)
@@ -57,7 +65,6 @@ describe("SiteHeader", () => {
 
 		expect(linkNames).toEqual([
 			"Björn Steenbeek",
-			"Work",
 			"Devlog",
 			"Timeline",
 			"About",
@@ -106,7 +113,7 @@ describe("SiteHeader mobile menu", () => {
 		fireEvent.click(menuButton());
 
 		await expectMenuToBeOpen(true);
-		expect(linksInMenu()).toEqual(["Work", "Devlog", "Timeline", "About"]);
+		expect(linksInMenu()).toEqual(["Devlog", "Timeline", "About"]);
 	});
 
 	it("closes when the menu button is pressed again", async () => {
@@ -206,7 +213,7 @@ describe("SiteHeader section highlight", () => {
 		).toBe("location");
 		expect(
 			within(navigation)
-				.getByRole("link", { name: "Work" })
+				.getByRole("link", { name: "Timeline" })
 				.hasAttribute("aria-current"),
 		).toBe(false);
 	});

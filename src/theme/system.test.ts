@@ -8,6 +8,14 @@ describe("Event Horizon global styles", () => {
 		});
 	});
 
+	it("lets the page fill the screen so the footer sits at the bottom", () => {
+		expect(system._config.globalCss?.body).toMatchObject({
+			display: "flex",
+			flexDirection: "column",
+			minHeight: "100dvh",
+		});
+	});
+
 	it("draws focus rings in the solar palette", () => {
 		expect(system._config.globalCss?.html).toMatchObject({
 			colorPalette: "solar",
@@ -19,12 +27,21 @@ describe("Event Horizon global styles", () => {
 });
 
 describe("Event Horizon component styles", () => {
-	it.each(["headerBar", "iconButton", "navLink"])(
-		"defines the %s recipe",
-		(recipeName) => {
-			expect(system.getRecipe(recipeName)).toBeDefined();
-		},
-	);
+	it.each([
+		"blackHoleMark",
+		"footerLink",
+		"headerBar",
+		"iconButton",
+		"navLink",
+		"siteFooter",
+		"siteHeader",
+	])("defines the %s recipe", (recipeName) => {
+		expect(system.getRecipe(recipeName)).toBeDefined();
+	});
+
+	it("defines the homeSection slot recipe", () => {
+		expect(system.getSlotRecipe("homeSection")).toBeDefined();
+	});
 
 	it("defines the page gutter", () => {
 		expect(system.token("spacing.page-gutter")).toBe("clamp(20px, 5vw, 80px)");
