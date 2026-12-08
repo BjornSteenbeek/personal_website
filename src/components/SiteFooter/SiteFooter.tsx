@@ -1,5 +1,6 @@
 import { HStack, Text } from "@chakra-ui/react";
 import { BlackHoleMark } from "@/components/BlackHoleMark/BlackHoleMark";
+import { BackToTopLink } from "@/components/SiteFooter/components/BackToTopLink";
 import { CurrentYear } from "@/components/SiteFooter/components/CurrentYear";
 import { FooterBar } from "@/components/SiteFooter/components/FooterBar";
 
@@ -20,6 +21,7 @@ export function SiteFooter() {
 						Steenbeek · Built with too many asteroids and one black hole.
 					</Text>
 				</HStack>
+				<BackToTopLink />
 			</HStack>
 		</FooterBar>
 	);
