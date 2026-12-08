@@ -27,6 +27,7 @@ export const semanticColorTokens = defineSemanticTokens.colors({
 		header: { value: "{colors.flare.900}" },
 	},
 	border: {
+		faint: { value: "{colors.void.850}" },
 		subtle: { value: "{colors.void.800}" },
 		strong: { value: "{colors.void.700}" },
 		header: { value: "{colors.flare.800}" },

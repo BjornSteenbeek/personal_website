@@ -10,6 +10,7 @@ import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -27,6 +28,11 @@ const eventHorizonConfig = defineConfig({
 		"html, body": {
 			backgroundColor: "bg.canvas",
 			color: "text.primary",
+		},
+		body: {
+			display: "flex",
+			flexDirection: "column",
+			minHeight: "100dvh",
 		},
 		html: {
 			colorPalette: "solar",
@@ -50,6 +56,7 @@ const eventHorizonConfig = defineConfig({
 			headerBar: headerBarRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
+			siteFooter: siteFooterRecipe,
 		},
 	},
 });
