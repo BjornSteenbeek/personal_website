@@ -6,6 +6,7 @@ export const navLinkRecipe = defineRecipe({
 		display: "flex",
 		alignItems: "center",
 		textDecoration: "none",
+		borderRadius: "sm",
 		focusVisibleRing: "outside",
 		focusRingOffset: "3px",
 		_hover: { color: "text.primary" },
@@ -14,7 +15,6 @@ export const navLinkRecipe = defineRecipe({
 		variant: {
 			home: {
 				gap: "3",
-				borderRadius: "sm",
 				color: "text.primary",
 				fontFamily: "heading",
 				fontWeight: "700",
@@ -22,15 +22,22 @@ export const navLinkRecipe = defineRecipe({
 				letterSpacing: "0.02em",
 			},
 			section: {
+				position: "relative",
 				padding: "3",
+				paddingBottom: "14px",
 				fontSize: "15px",
 				fontWeight: "500",
 				color: "text.on-header",
-				borderBottomWidth: "2px",
-				borderBottomColor: "transparent",
+				_after: {
+					content: '""',
+					position: "absolute",
+					insetX: "0",
+					bottom: "0",
+					height: "2px",
+				},
 				"&[aria-current]": {
 					color: "text.primary",
-					borderBottomColor: "action.primary",
+					_after: { bg: "action.primary" },
 				},
 			},
 		},
