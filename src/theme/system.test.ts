@@ -31,6 +31,7 @@ describe("Event Horizon component styles", () => {
 		"blackHoleMark",
 		"footerLink",
 		"headerBar",
+		"heroLink",
 		"iconButton",
 		"navLink",
 		"siteFooter",
@@ -39,9 +40,12 @@ describe("Event Horizon component styles", () => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
-	it("defines the homeSection slot recipe", () => {
-		expect(system.getSlotRecipe("homeSection")).toBeDefined();
-	});
+	it.each(["hero", "homeSection"])(
+		"defines the %s slot recipe",
+		(recipeName) => {
+			expect(system.getSlotRecipe(recipeName)).toBeDefined();
+		},
+	);
 
 	it("defines the page gutter", () => {
 		expect(system.token("spacing.page-gutter")).toBe("clamp(20px, 5vw, 80px)");
