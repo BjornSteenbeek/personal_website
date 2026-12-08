@@ -19,7 +19,7 @@ export function HomeSection({
 
 	return (
 		<Box as="section" id={id} aria-labelledby={titleId} css={styles.root}>
-			<VStack maxWidth="1280px" marginX="auto" alignItems="stretch" gap="10">
+			<VStack alignItems="stretch" gap="10">
 				<VStack alignItems="flex-start" gap="3" maxWidth="620px">
 					<Text css={styles.eyebrow}>{eyebrow}</Text>
 					<Heading as="h2" id={titleId} css={styles.title}>

@@ -7,13 +7,7 @@ import { FooterBar } from "@/components/SiteFooter/components/FooterBar";
 export function SiteFooter() {
 	return (
 		<FooterBar marginTop="auto">
-			<HStack
-				maxWidth="1280px"
-				marginX="auto"
-				justifyContent="space-between"
-				flexWrap="wrap"
-				gap="4"
-			>
+			<HStack justifyContent="space-between" flexWrap="wrap" gap="4">
 				<HStack gap="3">
 					<BlackHoleMark size="sm" />
 					<Text>
