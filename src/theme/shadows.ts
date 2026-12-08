@@ -1,0 +1,8 @@
+import { defineTokens } from "@chakra-ui/react";
+
+export const shadowTokens = defineTokens.shadows({
+	header: {
+		value:
+			"inset 0 -1px 0 rgba(255, 90, 54, 0.35), 0 10px 40px rgba(142, 27, 6, 0.30)",
+	},
+});

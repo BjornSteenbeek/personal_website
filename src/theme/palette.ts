@@ -1,4 +1,4 @@
-export const VOID_RAMP = {
+export const voidRamp = {
 	50: "#F6F5F7",
 	100: "#E8E6EA",
 	200: "#CFCCD2",
@@ -13,7 +13,7 @@ export const VOID_RAMP = {
 	950: "#09090B",
 } as const;
 
-export const SOLAR_RAMP = {
+export const solarRamp = {
 	100: "#FFF1CC",
 	200: "#FFDD85",
 	300: "#F7C445",
@@ -23,7 +23,7 @@ export const SOLAR_RAMP = {
 	700: "#6B4805",
 } as const;
 
-export const FLARE_RAMP = {
+export const flareRamp = {
 	100: "#FFE1D9",
 	200: "#FFB8A6",
 	300: "#FF8A6E",
@@ -35,7 +35,7 @@ export const FLARE_RAMP = {
 	900: "#260704",
 } as const;
 
-export const SUCCESS_GREEN = "#3DD68C";
-export const INFO_BLUE = "#5AB8FF";
+export const successGreen = "#3DD68C";
+export const infoBlue = "#5AB8FF";
 
-export const CANVAS_BACKGROUND = VOID_RAMP[950];
+export const canvasBackground = voidRamp[950];

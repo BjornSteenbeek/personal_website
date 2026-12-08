@@ -89,7 +89,8 @@ Follow the same rules as the `create` skill: one logical change per commit, run 
 
 - Commit message: imperative summary starting with a capital letter, no type or scope prefix, optional body that explains why, and `Refs #<n>` as the last line.
 - The user is the only author: no `Co-Authored-By:` trailer and no other Claude attribution.
-- Code style: self-explanatory names, small functions, named constants, no explanatory comments.
+- Code style: the same as the `create` skill. Use self-explanatory names, small functions, camelCase constants (never capitals) only where the name adds meaning, and no explanatory comments. Also follow the *Chakra UI* and *Code style* rules in `AGENTS.md` (theme recipes instead of style props, `HStack`/`VStack`, files under 100 lines, colocated `components/`, `hooks/` and `helpers/`).
+- When feedback asks for a new project rule, add it to `AGENTS.md` in the same commit as the change it describes (`CLAUDE.md` only points to `AGENTS.md`).
 - For UI work, build from the synced design in `design/` (run the `design` skill first when it is missing or the user says it changed).
 - Never rewrite history. No amend, rebase or force-push; review feedback stays readable as new commits.
 

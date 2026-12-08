@@ -3,13 +3,13 @@ import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { readDatabaseUrl } from "./readDatabaseUrl.ts";
 
-const MIGRATIONS_FOLDER = "./drizzle";
-const SINGLE_CONNECTION = 1;
+const migrationsFolder = "./drizzle";
+const singleConnection = 1;
 
-const connection = postgres(readDatabaseUrl(), { max: SINGLE_CONNECTION });
+const connection = postgres(readDatabaseUrl(), { max: singleConnection });
 
 try {
-	await migrate(drizzle(connection), { migrationsFolder: MIGRATIONS_FOLDER });
+	await migrate(drizzle(connection), { migrationsFolder });
 	console.log("Database migrations are up to date.");
 } finally {
 	await connection.end();

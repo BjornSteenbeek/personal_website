@@ -6,6 +6,11 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { iconButtonRecipe } from "@/theme/recipes/iconButton";
+import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { shadowTokens } from "@/theme/shadows";
+import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
 
 const fontTokens = defineTokens.fonts({
@@ -14,11 +19,17 @@ const fontTokens = defineTokens.fonts({
 	mono: { value: "var(--font-jetbrains-mono), ui-monospace, monospace" },
 });
 
+export const spaceKeptFreeForStickyHeader = "120px";
+
 const eventHorizonConfig = defineConfig({
 	globalCss: {
 		"html, body": {
 			backgroundColor: "bg.canvas",
 			color: "text.primary",
+		},
+		html: {
+			colorPalette: "solar",
+			scrollPaddingTop: spaceKeptFreeForStickyHeader,
 		},
 	},
 	theme: {
@@ -26,11 +37,18 @@ const eventHorizonConfig = defineConfig({
 			colors: colorTokens,
 			fonts: fontTokens,
 			radii: radiusTokens,
+			shadows: shadowTokens,
+			spacing: spacingTokens,
 		},
 		semanticTokens: {
 			colors: semanticColorTokens,
 		},
 		textStyles,
+		recipes: {
+			headerBar: headerBarRecipe,
+			iconButton: iconButtonRecipe,
+			navLink: navLinkRecipe,
+		},
 	},
 });
 
