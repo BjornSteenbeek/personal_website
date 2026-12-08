@@ -145,11 +145,13 @@ describe("SiteHeader mobile menu", () => {
 });
 
 describe("SiteHeader section highlight", () => {
-	let reportVisibilityChanges: IntersectionObserverCallback = () => {};
+	const fakeObserver: {
+		reportVisibilityChanges: IntersectionObserverCallback;
+	} = { reportVisibilityChanges: () => {} };
 
 	class FakeIntersectionObserver {
 		constructor(callback: IntersectionObserverCallback) {
-			reportVisibilityChanges = callback;
+			fakeObserver.reportVisibilityChanges = callback;
 		}
 		observe() {}
 		disconnect() {}
@@ -164,7 +166,7 @@ describe("SiteHeader section highlight", () => {
 
 	function sectionEntersView(section: HTMLElement) {
 		act(() => {
-			reportVisibilityChanges(
+			fakeObserver.reportVisibilityChanges(
 				[
 					{
 						target: section,

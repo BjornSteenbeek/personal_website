@@ -23,6 +23,8 @@ The UI uses Chakra UI v3, which differs a lot from v2. Before writing Chakra UI 
 
 - Never write names in capitals: constants are camelCase too (`maxLeaderboardEntries`, not `MAX_LEADERBOARD_ENTRIES`).
 - Only put a value in a constant when the name adds meaning. Write obvious values such as `href="/"` or the breakpoint `"md"` inline.
+- Never use `else`: return early instead.
+- Prefer `const` over `let`. Instead of changing a variable in a loop, use a small function with early returns, or `map`, `filter` and `reduce`.
 - Keep components small: once a file grows past 100 lines, split it into helpers, hooks or child components.
 - Use one value where several would look the same (for example one padding instead of separate top, left and right paddings).
 - Put each piece where it is used. Parts that only one component needs live in that component's folder: `src/components/<Name>/components/`, `.../hooks/` and `.../helpers/`. Only reusable parts go in `src/components/`, `src/hooks/` and `src/helpers/`.

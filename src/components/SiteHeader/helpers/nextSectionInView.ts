@@ -3,17 +3,22 @@ type SectionVisibilityChange = {
 	isIntersecting: boolean;
 };
 
+function applyVisibilityChange(
+	sectionIdInView: string | null,
+	change: SectionVisibilityChange,
+) {
+	if (change.isIntersecting) {
+		return change.target.id;
+	}
+	if (change.target.id === sectionIdInView) {
+		return null;
+	}
+	return sectionIdInView;
+}
+
 export function nextSectionInView(
 	currentSectionId: string | null,
 	changes: readonly SectionVisibilityChange[],
 ) {
-	let sectionIdInView = currentSectionId;
-	for (const change of changes) {
-		if (change.isIntersecting) {
-			sectionIdInView = change.target.id;
-		} else if (sectionIdInView === change.target.id) {
-			sectionIdInView = null;
-		}
-	}
-	return sectionIdInView;
+	return changes.reduce<string | null>(applyVisibilityChange, currentSectionId);
 }
