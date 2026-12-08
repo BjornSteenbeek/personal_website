@@ -15,6 +15,12 @@ const fontTokens = defineTokens.fonts({
 });
 
 const eventHorizonConfig = defineConfig({
+	globalCss: {
+		"html, body": {
+			backgroundColor: "bg.canvas",
+			color: "text.primary",
+		},
+	},
 	theme: {
 		tokens: {
 			colors: colorTokens,
