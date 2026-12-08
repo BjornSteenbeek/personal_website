@@ -42,6 +42,7 @@ export function SiteHeader() {
 				</Box>
 				<IconButton
 					ref={menu.menuButtonRef}
+					variant="hud"
 					hideFrom="md"
 					aria-label="Menu"
 					aria-expanded={menu.isMenuOpen}

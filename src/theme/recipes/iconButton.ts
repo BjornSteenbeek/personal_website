@@ -6,15 +6,34 @@ export const iconButtonRecipe = defineRecipe({
 		display: "inline-flex",
 		alignItems: "center",
 		justifyContent: "center",
-		width: "12",
-		height: "12",
 		borderRadius: "md",
 		borderWidth: "1px",
-		borderColor: "void.600",
-		bg: "transparent",
-		color: "text.primary",
 		cursor: "pointer",
 		focusVisibleRing: "outside",
 		focusRingOffset: "3px",
+	},
+	variants: {
+		variant: {
+			outline: {
+				boxSize: "12",
+				borderColor: "void.600",
+				bg: "transparent",
+				color: "text.primary",
+			},
+			hud: {
+				boxSize: "11",
+				borderColor: "solar.500",
+				bg: "solar.500/12",
+				color: "solar.300",
+				_hover: {
+					borderColor: "solar.400",
+					bg: "solar.400/22",
+					color: "solar.200",
+				},
+			},
+		},
+	},
+	defaultVariants: {
+		variant: "outline",
 	},
 });
