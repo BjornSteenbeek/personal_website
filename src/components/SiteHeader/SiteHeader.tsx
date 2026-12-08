@@ -4,13 +4,18 @@ import { Box, Flex, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { BlackHoleMark } from "@/components/SiteHeader/BlackHoleMark";
 import { FOCUS_RING } from "@/components/SiteHeader/focusRing";
-import { SECTIONS, sectionHref } from "@/components/SiteHeader/sections";
+import { SectionLink } from "@/components/SiteHeader/SectionLink";
+import { SECTIONS } from "@/components/SiteHeader/sections";
+import { useSectionInView } from "@/components/SiteHeader/useSectionInView";
 
 const HOME_HREF = "/";
+const SECTION_IDS = SECTIONS.map((section) => section.id);
 const HEADER_BAR_SHADOW =
 	"inset 0 -1px 0 rgba(255, 90, 54, 0.35), 0 10px 40px rgba(142, 27, 6, 0.30)";
 
 export function SiteHeader() {
+	const sectionIdInView = useSectionInView(SECTION_IDS);
+
 	return (
 		<Box
 			as="header"
@@ -70,22 +75,10 @@ export function SiteHeader() {
 				>
 					{SECTIONS.map((section) => (
 						<li key={section.id}>
-							<Link
-								asChild
-								display="block"
-								paddingY="3"
-								paddingX="3.5"
-								fontSize="15px"
-								fontWeight="500"
-								color="text.on-header"
-								textDecoration="none"
-								borderBottomWidth="2px"
-								borderBottomColor="transparent"
-								_hover={{ textDecoration: "none", color: "text.primary" }}
-								_focusVisible={FOCUS_RING}
-							>
-								<NextLink href={sectionHref(section)}>{section.label}</NextLink>
-							</Link>
+							<SectionLink
+								section={section}
+								isInView={section.id === sectionIdInView}
+							/>
 						</li>
 					))}
 				</Flex>

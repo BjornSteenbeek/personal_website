@@ -1,5 +1,5 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 
@@ -54,5 +54,71 @@ describe("SiteHeader", () => {
 			"Timeline",
 			"About",
 		]);
+	});
+});
+
+describe("SiteHeader section highlight", () => {
+	let reportVisibilityChanges: IntersectionObserverCallback = () => {};
+
+	class FakeIntersectionObserver {
+		constructor(callback: IntersectionObserverCallback) {
+			reportVisibilityChanges = callback;
+		}
+		observe() {}
+		disconnect() {}
+	}
+
+	function addSectionToPage(id: string) {
+		const section = document.createElement("section");
+		section.id = id;
+		document.body.append(section);
+		return section;
+	}
+
+	function sectionEntersView(section: HTMLElement) {
+		act(() => {
+			reportVisibilityChanges(
+				[
+					{
+						target: section,
+						isIntersecting: true,
+					} as unknown as IntersectionObserverEntry,
+				],
+				{} as IntersectionObserver,
+			);
+		});
+	}
+
+	beforeEach(() => {
+		vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		document.body.innerHTML = "";
+	});
+
+	it("highlights no link while no section is in view", () => {
+		const navigation = renderSiteHeader();
+
+		expect(navigation.querySelectorAll("[aria-current]").length).toBe(0);
+	});
+
+	it("marks the link of the section in view as current", () => {
+		const devlogSection = addSectionToPage("devlog");
+		const navigation = renderSiteHeader();
+
+		sectionEntersView(devlogSection);
+
+		expect(
+			within(navigation)
+				.getByRole("link", { name: "Devlog" })
+				.getAttribute("aria-current"),
+		).toBe("location");
+		expect(
+			within(navigation)
+				.getByRole("link", { name: "Work" })
+				.hasAttribute("aria-current"),
+		).toBe(false);
 	});
 });
