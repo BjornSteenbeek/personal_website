@@ -28,6 +28,10 @@ The UI uses Chakra UI v3, which differs a lot from v2. Before writing Chakra UI 
 - Keep components small: once a file grows past 100 lines, split it into helpers, hooks or child components.
 - Use one value where several would look the same (for example one padding instead of separate top, left and right paddings).
 - Put each piece where it is used. Parts that only one component needs live in that component's folder: `src/components/<Name>/components/`, `.../hooks/` and `.../helpers/`. Only reusable parts go in `src/components/`, `src/hooks/` and `src/helpers/`.
+- Reusable components are sorted into two folders:
+  - `src/components/ui/`: UI components used by more than one page component, such as `IconButton` and `BlackHoleMark`.
+  - `src/components/form/`: form fields and form UI built for [React Hook Form](https://react-hook-form.com). Forms use React Hook Form; install it with npm when the first form is built.
+- Page components (such as `SiteHeader`, `SiteFooter` and `HomeSections`) stay directly in `src/components/`.
 
 ## Next.js
 

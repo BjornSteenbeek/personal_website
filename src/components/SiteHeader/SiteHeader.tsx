@@ -1,13 +1,13 @@
 "use client";
 
 import { Box, HStack, useRecipe } from "@chakra-ui/react";
-import { BlackHoleMark } from "@/components/BlackHoleMark/BlackHoleMark";
-import { IconButton } from "@/components/IconButton/IconButton";
 import { MenuIcon } from "@/components/SiteHeader/components/MenuIcon";
 import { NavLink } from "@/components/SiteHeader/components/NavLink";
 import { SectionLinkList } from "@/components/SiteHeader/components/SectionLinkList";
 import { useMobileMenu } from "@/components/SiteHeader/hooks/useMobileMenu";
 import { useSectionInView } from "@/components/SiteHeader/hooks/useSectionInView";
+import { BlackHoleMark } from "@/components/ui/BlackHoleMark/BlackHoleMark";
+import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { pageTopId } from "@/helpers/pageTop";
 import { sectionIds } from "@/helpers/sections";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";

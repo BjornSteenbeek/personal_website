@@ -1,8 +1,8 @@
 import { HStack, Text } from "@chakra-ui/react";
-import { BlackHoleMark } from "@/components/BlackHoleMark/BlackHoleMark";
 import { BackToTopLink } from "@/components/SiteFooter/components/BackToTopLink";
 import { FooterBar } from "@/components/SiteFooter/components/FooterBar";
 import { currentYear } from "@/components/SiteFooter/helpers/currentYear";
+import { BlackHoleMark } from "@/components/ui/BlackHoleMark/BlackHoleMark";
 
 export function SiteFooter() {
 	return (
