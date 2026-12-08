@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Flex, useRecipe } from "@chakra-ui/react";
+import { Box, HStack, useRecipe, VStack } from "@chakra-ui/react";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { BlackHoleMark } from "@/components/SiteHeader/BlackHoleMark";
@@ -15,19 +15,20 @@ const sectionIds = sections.map((section) => section.id);
 
 type SectionLinkListProps = {
 	sectionIdInView: string | null;
-	direction: "row" | "column";
+	layout: "inline" | "stacked";
 	onFollowLink?: () => void;
 };
 
 function SectionLinkList({
 	sectionIdInView,
-	direction,
+	layout,
 	onFollowLink,
 }: SectionLinkListProps) {
+	const Stack = layout === "inline" ? HStack : VStack;
 	return (
-		<Flex
+		<Stack
 			as="ul"
-			direction={direction}
+			alignItems="stretch"
 			listStyle="none"
 			margin="0"
 			padding="0"
@@ -42,7 +43,7 @@ function SectionLinkList({
 					/>
 				</li>
 			))}
-		</Flex>
+		</Stack>
 	);
 }
 
@@ -78,10 +79,9 @@ export function SiteHeader() {
 			paddingTop="6"
 			paddingX="clamp(20px, 5vw, 80px)"
 		>
-			<Flex
+			<HStack
 				as="nav"
 				aria-label="Main"
-				alignItems="center"
 				justifyContent="space-between"
 				flexWrap="wrap"
 				gap="4"
@@ -93,7 +93,7 @@ export function SiteHeader() {
 					Björn Steenbeek
 				</NavLink>
 				<Box hideBelow="md">
-					<SectionLinkList sectionIdInView={sectionIdInView} direction="row" />
+					<SectionLinkList sectionIdInView={sectionIdInView} layout="inline" />
 				</Box>
 				<IconButton
 					ref={menuButtonRef}
@@ -108,11 +108,11 @@ export function SiteHeader() {
 				<Box id={menuId} hidden={!isMenuOpen} width="full" hideFrom="md">
 					<SectionLinkList
 						sectionIdInView={sectionIdInView}
-						direction="column"
+						layout="stacked"
 						onFollowLink={closeMenu}
 					/>
 				</Box>
-			</Flex>
+			</HStack>
 		</Box>
 	);
 }
