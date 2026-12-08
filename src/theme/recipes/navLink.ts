@@ -6,7 +6,6 @@ export const navLinkRecipe = defineRecipe({
 		display: "flex",
 		alignItems: "center",
 		textDecoration: "none",
-		borderRadius: "sm",
 		focusVisibleRing: "outside",
 		focusRingOffset: "3px",
 		_hover: { color: "text.primary" },
@@ -15,6 +14,7 @@ export const navLinkRecipe = defineRecipe({
 		variant: {
 			home: {
 				gap: "3",
+				borderRadius: "sm",
 				color: "text.primary",
 				fontFamily: "heading",
 				fontWeight: "700",
