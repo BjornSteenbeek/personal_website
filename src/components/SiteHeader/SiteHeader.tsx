@@ -1,7 +1,8 @@
 "use client";
 
-import { Box, chakra, Flex, useRecipe } from "@chakra-ui/react";
+import { Box, Flex, useRecipe } from "@chakra-ui/react";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
+import { IconButton } from "@/components/IconButton/IconButton";
 import { BlackHoleMark } from "@/components/SiteHeader/BlackHoleMark";
 import { MenuIcon } from "@/components/SiteHeader/MenuIcon";
 import { NavLink } from "@/components/SiteHeader/NavLink";
@@ -94,30 +95,16 @@ export function SiteHeader() {
 				<Box hideBelow="md">
 					<SectionLinkList sectionIdInView={sectionIdInView} direction="row" />
 				</Box>
-				<chakra.button
+				<IconButton
 					ref={menuButtonRef}
-					type="button"
 					hideFrom="md"
 					aria-label="Menu"
 					aria-expanded={isMenuOpen}
 					aria-controls={menuId}
 					onClick={toggleMenu}
-					width="12"
-					height="12"
-					display="inline-flex"
-					alignItems="center"
-					justifyContent="center"
-					borderRadius="md"
-					borderWidth="1px"
-					borderColor="void.600"
-					bg="transparent"
-					color="text.primary"
-					cursor="pointer"
-					focusVisibleRing="outside"
-					focusRingOffset="3px"
 				>
 					<MenuIcon isMenuOpen={isMenuOpen} />
-				</chakra.button>
+				</IconButton>
 				<Box id={menuId} hidden={!isMenuOpen} width="full" hideFrom="md">
 					<SectionLinkList
 						sectionIdInView={sectionIdInView}

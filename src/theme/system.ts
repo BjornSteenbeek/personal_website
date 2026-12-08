@@ -7,6 +7,7 @@ import {
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { shadowTokens } from "@/theme/shadows";
 import { textStyles } from "@/theme/typography";
@@ -43,6 +44,7 @@ const eventHorizonConfig = defineConfig({
 		textStyles,
 		recipes: {
 			headerBar: headerBarRecipe,
+			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
 		},
 	},

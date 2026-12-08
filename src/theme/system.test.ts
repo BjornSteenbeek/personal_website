@@ -19,9 +19,12 @@ describe("Event Horizon global styles", () => {
 });
 
 describe("Event Horizon component styles", () => {
-	it.each(["headerBar", "navLink"])("defines the %s recipe", (recipeName) => {
-		expect(system.getRecipe(recipeName)).toBeDefined();
-	});
+	it.each(["headerBar", "iconButton", "navLink"])(
+		"defines the %s recipe",
+		(recipeName) => {
+			expect(system.getRecipe(recipeName)).toBeDefined();
+		},
+	);
 
 	it("defines the header shadow", () => {
 		expect(system.token("shadows.header")).toContain("inset");
