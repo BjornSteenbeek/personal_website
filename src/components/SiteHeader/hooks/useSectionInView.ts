@@ -2,28 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { nextSectionInView } from "@/components/SiteHeader/helpers/nextSectionInView";
 
 const lineThroughMiddleOfViewport = "-50% 0px -50% 0px";
-
-type SectionVisibilityChange = {
-	target: { id: string };
-	isIntersecting: boolean;
-};
-
-export function nextSectionInView(
-	currentSectionId: string | null,
-	changes: readonly SectionVisibilityChange[],
-) {
-	let sectionIdInView = currentSectionId;
-	for (const change of changes) {
-		if (change.isIntersecting) {
-			sectionIdInView = change.target.id;
-		} else if (sectionIdInView === change.target.id) {
-			sectionIdInView = null;
-		}
-	}
-	return sectionIdInView;
-}
 
 function findSectionElements(sectionIds: readonly string[]) {
 	return sectionIds

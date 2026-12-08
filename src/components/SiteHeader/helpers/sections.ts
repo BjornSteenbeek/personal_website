@@ -10,6 +10,8 @@ export const sections: readonly Section[] = [
 	{ id: "about", label: "About" },
 ];
 
+export const sectionIds = sections.map((section) => section.id);
+
 export function sectionHref(section: Section) {
 	return `/#${section.id}`;
 }

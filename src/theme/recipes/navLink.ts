@@ -22,8 +22,7 @@ export const navLinkRecipe = defineRecipe({
 				letterSpacing: "0.02em",
 			},
 			section: {
-				paddingY: "3",
-				paddingX: "3.5",
+				padding: "3",
 				fontSize: "15px",
 				fontWeight: "500",
 				color: "text.on-header",

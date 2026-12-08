@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextSectionInView } from "@/components/SiteHeader/useSectionInView";
+import { nextSectionInView } from "@/components/SiteHeader/helpers/nextSectionInView";
 
 function entersView(id: string) {
 	return { target: { id }, isIntersecting: true };

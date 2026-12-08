@@ -10,6 +10,7 @@ import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { shadowTokens } from "@/theme/shadows";
+import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
 
 const fontTokens = defineTokens.fonts({
@@ -37,6 +38,7 @@ const eventHorizonConfig = defineConfig({
 			fonts: fontTokens,
 			radii: radiusTokens,
 			shadows: shadowTokens,
+			spacing: spacingTokens,
 		},
 		semanticTokens: {
 			colors: semanticColorTokens,

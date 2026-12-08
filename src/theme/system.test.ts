@@ -26,6 +26,10 @@ describe("Event Horizon component styles", () => {
 		},
 	);
 
+	it("defines the page gutter", () => {
+		expect(system.token("spacing.page-gutter")).toBe("clamp(20px, 5vw, 80px)");
+	});
+
 	it("defines the header shadow", () => {
 		expect(system.token("shadows.header")).toContain("inset");
 	});
