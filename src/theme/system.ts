@@ -9,6 +9,7 @@ import { radiusTokens } from "@/theme/radii";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { pageTopRecipe } from "@/theme/recipes/pageTop";
@@ -61,6 +62,9 @@ const eventHorizonConfig = defineConfig({
 			navLink: navLinkRecipe,
 			pageTop: pageTopRecipe,
 			siteFooter: siteFooterRecipe,
+		},
+		slotRecipes: {
+			homeSection: homeSectionRecipe,
 		},
 	},
 });

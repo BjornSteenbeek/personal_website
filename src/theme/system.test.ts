@@ -39,6 +39,10 @@ describe("Event Horizon component styles", () => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
+	it("defines the homeSection slot recipe", () => {
+		expect(system.getSlotRecipe("homeSection")).toBeDefined();
+	});
+
 	it("defines the page gutter", () => {
 		expect(system.token("spacing.page-gutter")).toBe("clamp(20px, 5vw, 80px)");
 	});
