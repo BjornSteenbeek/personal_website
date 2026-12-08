@@ -33,8 +33,8 @@ describe("Event Horizon component styles", () => {
 		"headerBar",
 		"iconButton",
 		"navLink",
-		"pageTop",
 		"siteFooter",
+		"siteHeader",
 	])("defines the %s recipe", (recipeName) => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});

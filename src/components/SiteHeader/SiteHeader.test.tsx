@@ -23,6 +23,15 @@ function renderSiteHeader() {
 afterEach(cleanup);
 
 describe("SiteHeader", () => {
+	it("is the top of the page that back to top moves focus to", () => {
+		renderSiteHeader();
+
+		const header = screen.getByRole("banner");
+
+		expect(header.id).toBe("top");
+		expect(header.getAttribute("tabindex")).toBe("-1");
+	});
+
 	it("links the name to the home page", () => {
 		const navigation = renderSiteHeader();
 

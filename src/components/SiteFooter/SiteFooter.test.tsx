@@ -7,8 +7,8 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
-import { PageTop } from "@/components/PageTop/PageTop";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 
 function renderSiteFooter() {
 	render(
@@ -50,7 +50,7 @@ describe("SiteFooter back to top link", () => {
 	function renderPageWithFooter() {
 		render(
 			<ChakraProvider>
-				<PageTop />
+				<SiteHeader />
 				<SiteFooter />
 			</ChakraProvider>,
 		);
@@ -65,7 +65,7 @@ describe("SiteFooter back to top link", () => {
 		expect(backToTopLink.getAttribute("href")).toBe("#top");
 	});
 
-	it("scrolls to the top and moves focus there when clicked", () => {
+	it("scrolls to the top and moves focus to the header when clicked", () => {
 		const scrollTo = vi.fn();
 		vi.stubGlobal("scrollTo", scrollTo);
 		vi.stubGlobal("matchMedia", () => ({ matches: false }));
@@ -74,6 +74,6 @@ describe("SiteFooter back to top link", () => {
 		fireEvent.click(backToTopLink);
 
 		expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
-		expect(document.activeElement?.id).toBe("top");
+		expect(document.activeElement?.tagName).toBe("HEADER");
 	});
 });

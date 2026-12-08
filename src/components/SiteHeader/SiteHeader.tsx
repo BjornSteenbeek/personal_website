@@ -8,22 +8,28 @@ import { NavLink } from "@/components/SiteHeader/components/NavLink";
 import { SectionLinkList } from "@/components/SiteHeader/components/SectionLinkList";
 import { useMobileMenu } from "@/components/SiteHeader/hooks/useMobileMenu";
 import { useSectionInView } from "@/components/SiteHeader/hooks/useSectionInView";
+import { pageTopId } from "@/helpers/pageTop";
 import { sectionIds } from "@/helpers/sections";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
+import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 
 export function SiteHeader() {
 	const sectionIdInView = useSectionInView(sectionIds);
 	const menu = useMobileMenu();
 	const headerBar = useRecipe({ recipe: headerBarRecipe });
+	const siteHeader = useRecipe({ recipe: siteHeaderRecipe });
 
 	return (
 		<Box
 			as="header"
+			id={pageTopId}
+			tabIndex={-1}
 			position="sticky"
 			top="0"
 			zIndex="sticky"
 			paddingTop="6"
 			paddingX="page-gutter"
+			css={siteHeader()}
 		>
 			<HStack
 				as="nav"

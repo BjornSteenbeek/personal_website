@@ -12,8 +12,8 @@ import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
-import { pageTopRecipe } from "@/theme/recipes/pageTop";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
+import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -60,8 +60,8 @@ const eventHorizonConfig = defineConfig({
 			headerBar: headerBarRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
-			pageTop: pageTopRecipe,
 			siteFooter: siteFooterRecipe,
+			siteHeader: siteHeaderRecipe,
 		},
 		slotRecipes: {
 			homeSection: homeSectionRecipe,

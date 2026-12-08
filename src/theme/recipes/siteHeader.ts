@@ -1,7 +1,7 @@
 import { defineRecipe } from "@chakra-ui/react";
 
-export const pageTopRecipe = defineRecipe({
-	className: "page-top",
+export const siteHeaderRecipe = defineRecipe({
+	className: "site-header",
 	base: {
 		outline: "none",
 	},
