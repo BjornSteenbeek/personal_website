@@ -14,7 +14,7 @@ const fontTokens = defineTokens.fonts({
 	mono: { value: "var(--font-jetbrains-mono), ui-monospace, monospace" },
 });
 
-export const SPACE_KEPT_FREE_FOR_STICKY_HEADER = "120px";
+export const spaceKeptFreeForStickyHeader = "120px";
 
 const eventHorizonConfig = defineConfig({
 	globalCss: {
@@ -23,7 +23,7 @@ const eventHorizonConfig = defineConfig({
 			color: "text.primary",
 		},
 		html: {
-			scrollPaddingTop: SPACE_KEPT_FREE_FOR_STICKY_HEADER,
+			scrollPaddingTop: spaceKeptFreeForStickyHeader,
 		},
 	},
 	theme: {

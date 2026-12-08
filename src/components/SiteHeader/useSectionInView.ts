@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const LINE_THROUGH_MIDDLE_OF_VIEWPORT = "-50% 0px -50% 0px";
+const lineThroughMiddleOfViewport = "-50% 0px -50% 0px";
 
 type SectionVisibilityChange = {
 	target: { id: string };
@@ -51,7 +51,7 @@ export function useSectionInView(sectionIds: readonly string[]) {
 					nextSectionInView(currentSectionId, changes),
 				);
 			},
-			{ rootMargin: LINE_THROUGH_MIDDLE_OF_VIEWPORT },
+			{ rootMargin: lineThroughMiddleOfViewport },
 		);
 		for (const sectionElement of sectionElements) {
 			observer.observe(sectionElement);

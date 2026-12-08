@@ -1,12 +1,12 @@
 import { chakra } from "@chakra-ui/react";
 
-const MARK_SIZE = "28px";
+const markSize = "28px";
 
 export function BlackHoleMark() {
 	return (
 		<chakra.svg
-			width={MARK_SIZE}
-			height={MARK_SIZE}
+			width={markSize}
+			height={markSize}
 			viewBox="0 0 32 32"
 			fill="none"
 			aria-hidden="true"

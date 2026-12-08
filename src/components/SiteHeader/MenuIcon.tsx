@@ -1,5 +1,5 @@
-const THREE_BARS = "M4 7h16M4 12h16M4 17h16";
-const CROSS = "M6 6l12 12M18 6L6 18";
+const threeBars = "M4 7h16M4 12h16M4 17h16";
+const cross = "M6 6l12 12M18 6L6 18";
 
 type MenuIconProps = {
 	isMenuOpen: boolean;
@@ -17,7 +17,7 @@ export function MenuIcon({ isMenuOpen }: MenuIconProps) {
 			strokeLinecap="round"
 			aria-hidden="true"
 		>
-			<path d={isMenuOpen ? CROSS : THREE_BARS} />
+			<path d={isMenuOpen ? cross : threeBars} />
 		</svg>
 	);
 }

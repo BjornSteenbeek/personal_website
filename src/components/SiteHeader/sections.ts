@@ -3,7 +3,7 @@ export type Section = {
 	label: string;
 };
 
-export const SECTIONS: readonly Section[] = [
+export const sections: readonly Section[] = [
 	{ id: "work", label: "Work" },
 	{ id: "devlog", label: "Devlog" },
 	{ id: "timeline", label: "Timeline" },

@@ -2,7 +2,7 @@
 
 import { Link } from "@chakra-ui/react";
 import NextLink from "next/link";
-import { FOCUS_RING } from "@/components/SiteHeader/focusRing";
+import { focusRing } from "@/components/SiteHeader/focusRing";
 import { type Section, sectionHref } from "@/components/SiteHeader/sections";
 
 type SectionLinkProps = {
@@ -25,7 +25,7 @@ export function SectionLink({ section, isInView, onFollow }: SectionLinkProps) {
 			borderBottomWidth="2px"
 			borderBottomColor={isInView ? "action.primary" : "transparent"}
 			_hover={{ textDecoration: "none", color: "text.primary" }}
-			_focusVisible={FOCUS_RING}
+			_focusVisible={focusRing}
 		>
 			<NextLink
 				href={sectionHref(section)}

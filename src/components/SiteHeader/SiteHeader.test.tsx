@@ -66,7 +66,7 @@ describe("SiteHeader", () => {
 });
 
 describe("SiteHeader mobile menu", () => {
-	const INCLUDING_ELEMENTS_HIDDEN_ON_DESKTOP = { hidden: true };
+	const includingElementsHiddenOnDesktop = { hidden: true };
 
 	function menuButton() {
 		return screen.getByLabelText("Menu", { selector: "button" });
@@ -89,7 +89,7 @@ describe("SiteHeader mobile menu", () => {
 			return [];
 		}
 		return within(menu)
-			.getAllByRole("link", INCLUDING_ELEMENTS_HIDDEN_ON_DESKTOP)
+			.getAllByRole("link", includingElementsHiddenOnDesktop)
 			.map((link) => link.textContent);
 	}
 

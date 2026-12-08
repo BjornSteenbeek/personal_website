@@ -4,16 +4,14 @@ import { Box, chakra, Flex, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { BlackHoleMark } from "@/components/SiteHeader/BlackHoleMark";
-import { FOCUS_RING } from "@/components/SiteHeader/focusRing";
+import { focusRing } from "@/components/SiteHeader/focusRing";
 import { MenuIcon } from "@/components/SiteHeader/MenuIcon";
 import { SectionLink } from "@/components/SiteHeader/SectionLink";
-import { SECTIONS } from "@/components/SiteHeader/sections";
+import { sections } from "@/components/SiteHeader/sections";
 import { useSectionInView } from "@/components/SiteHeader/useSectionInView";
 
-const HOME_HREF = "/";
-const SECTION_IDS = SECTIONS.map((section) => section.id);
-const MENU_BREAKPOINT = "md";
-const HEADER_BAR_SHADOW =
+const sectionIds = sections.map((section) => section.id);
+const headerBarShadow =
 	"inset 0 -1px 0 rgba(255, 90, 54, 0.35), 0 10px 40px rgba(142, 27, 6, 0.30)";
 
 type SectionLinkListProps = {
@@ -36,7 +34,7 @@ function SectionLinkList({
 			padding="0"
 			gap="0.5"
 		>
-			{SECTIONS.map((section) => (
+			{sections.map((section) => (
 				<li key={section.id}>
 					<SectionLink
 						section={section}
@@ -50,7 +48,7 @@ function SectionLinkList({
 }
 
 export function SiteHeader() {
-	const sectionIdInView = useSectionInView(SECTION_IDS);
+	const sectionIdInView = useSectionInView(sectionIds);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
 	const menuId = useId();
@@ -94,7 +92,7 @@ export function SiteHeader() {
 				borderWidth="1px"
 				borderColor="border.header"
 				bg="bg.header/88"
-				boxShadow={HEADER_BAR_SHADOW}
+				boxShadow={headerBarShadow}
 				backdropFilter="blur(8px)"
 				onKeyDown={closeMenuOnEscape}
 			>
@@ -106,9 +104,9 @@ export function SiteHeader() {
 					color="text.primary"
 					textDecoration="none"
 					_hover={{ textDecoration: "none", color: "text.primary" }}
-					_focusVisible={FOCUS_RING}
+					_focusVisible={focusRing}
 				>
-					<NextLink href={HOME_HREF} onClick={closeMenu}>
+					<NextLink href="/" onClick={closeMenu}>
 						<BlackHoleMark />
 						<Box
 							as="span"
@@ -121,13 +119,13 @@ export function SiteHeader() {
 						</Box>
 					</NextLink>
 				</Link>
-				<Box hideBelow={MENU_BREAKPOINT}>
+				<Box hideBelow="md">
 					<SectionLinkList sectionIdInView={sectionIdInView} direction="row" />
 				</Box>
 				<chakra.button
 					ref={menuButtonRef}
 					type="button"
-					hideFrom={MENU_BREAKPOINT}
+					hideFrom="md"
 					aria-label="Menu"
 					aria-expanded={isMenuOpen}
 					aria-controls={menuId}
@@ -143,16 +141,11 @@ export function SiteHeader() {
 					bg="transparent"
 					color="text.primary"
 					cursor="pointer"
-					_focusVisible={FOCUS_RING}
+					_focusVisible={focusRing}
 				>
 					<MenuIcon isMenuOpen={isMenuOpen} />
 				</chakra.button>
-				<Box
-					id={menuId}
-					hidden={!isMenuOpen}
-					width="full"
-					hideFrom={MENU_BREAKPOINT}
-				>
+				<Box id={menuId} hidden={!isMenuOpen} width="full" hideFrom="md">
 					<SectionLinkList
 						sectionIdInView={sectionIdInView}
 						direction="column"
