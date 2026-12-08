@@ -2,7 +2,7 @@
 
 import { HStack, VStack } from "@chakra-ui/react";
 import { SectionLink } from "@/components/SiteHeader/components/SectionLink";
-import { sections } from "@/components/SiteHeader/helpers/sections";
+import { sections } from "@/helpers/sections";
 
 type SectionLinkListProps = {
 	sectionIdInView: string | null;

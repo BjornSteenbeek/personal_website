@@ -6,9 +6,9 @@ import { IconButton } from "@/components/IconButton/IconButton";
 import { MenuIcon } from "@/components/SiteHeader/components/MenuIcon";
 import { NavLink } from "@/components/SiteHeader/components/NavLink";
 import { SectionLinkList } from "@/components/SiteHeader/components/SectionLinkList";
-import { sectionIds } from "@/components/SiteHeader/helpers/sections";
 import { useMobileMenu } from "@/components/SiteHeader/hooks/useMobileMenu";
 import { useSectionInView } from "@/components/SiteHeader/hooks/useSectionInView";
+import { sectionIds } from "@/helpers/sections";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 
 export function SiteHeader() {
