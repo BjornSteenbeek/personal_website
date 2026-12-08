@@ -1,10 +1,10 @@
 import { defineSemanticTokens, defineTokens } from "@chakra-ui/react";
 import {
-	FLARE_RAMP,
-	INFO_BLUE,
-	SOLAR_RAMP,
-	SUCCESS_GREEN,
-	VOID_RAMP,
+	flareRamp,
+	infoBlue,
+	solarRamp,
+	successGreen,
+	voidRamp,
 } from "@/theme/palette";
 
 function toColorTokens(ramp: Record<number, string>) {
@@ -14,9 +14,9 @@ function toColorTokens(ramp: Record<number, string>) {
 }
 
 export const colorTokens = defineTokens.colors({
-	void: toColorTokens(VOID_RAMP),
-	solar: toColorTokens(SOLAR_RAMP),
-	flare: toColorTokens(FLARE_RAMP),
+	void: toColorTokens(voidRamp),
+	solar: toColorTokens(solarRamp),
+	flare: toColorTokens(flareRamp),
 });
 
 export const semanticColorTokens = defineSemanticTokens.colors({
@@ -49,8 +49,8 @@ export const semanticColorTokens = defineSemanticTokens.colors({
 	},
 	status: {
 		danger: { value: "{colors.flare.600}" },
-		success: { value: SUCCESS_GREEN },
-		info: { value: INFO_BLUE },
+		success: { value: successGreen },
+		info: { value: infoBlue },
 	},
 	solar: {
 		solid: { value: "{colors.solar.400}" },

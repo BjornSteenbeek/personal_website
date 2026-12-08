@@ -1,4 +1,4 @@
-const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",
 	month: "long",
 	year: "numeric",
@@ -6,5 +6,5 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
 });
 
 export function formatDate(date: Date): string {
-	return DATE_FORMAT.format(date);
+	return dateFormat.format(date);
 }

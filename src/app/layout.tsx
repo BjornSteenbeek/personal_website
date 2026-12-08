@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 import { fontVariableClassNames } from "@/theme/fonts";
-import { CANVAS_BACKGROUND } from "@/theme/palette";
-
-const DARK_MODE_CLASS_NAME = "dark";
+import { canvasBackground } from "@/theme/palette";
 
 export const metadata: Metadata = {
 	title: "Björn Steenbeek",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-	themeColor: CANVAS_BACKGROUND,
+	themeColor: canvasBackground,
 	colorScheme: "dark",
 };
 
@@ -25,8 +23,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
 	return (
 		<html
 			lang="en"
-			className={`${DARK_MODE_CLASS_NAME} ${fontVariableClassNames}`}
-			style={{ backgroundColor: CANVAS_BACKGROUND, colorScheme: "dark" }}
+			className={`dark ${fontVariableClassNames}`}
+			style={{ backgroundColor: canvasBackground, colorScheme: "dark" }}
 			suppressHydrationWarning
 		>
 			<body>
