@@ -14,11 +14,16 @@ const fontTokens = defineTokens.fonts({
 	mono: { value: "var(--font-jetbrains-mono), ui-monospace, monospace" },
 });
 
+export const SPACE_KEPT_FREE_FOR_STICKY_HEADER = "120px";
+
 const eventHorizonConfig = defineConfig({
 	globalCss: {
 		"html, body": {
 			backgroundColor: "bg.canvas",
 			color: "text.primary",
+		},
+		html: {
+			scrollPaddingTop: SPACE_KEPT_FREE_FOR_STICKY_HEADER,
 		},
 	},
 	theme: {
