@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ChakraProvider } from "@/components/ChakraProvider";
+import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 import { fontVariableClassNames } from "@/theme/fonts";
 import { CANVAS_BACKGROUND } from "@/theme/palette";
 
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
 			suppressHydrationWarning
 		>
 			<body>
-				<ChakraProvider>{children}</ChakraProvider>
+				<ChakraProvider>
+					<SiteHeader />
+					{children}
+				</ChakraProvider>
 			</body>
 		</html>
 	);
