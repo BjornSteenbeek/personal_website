@@ -49,4 +49,13 @@ describe("Hero", () => {
 			href,
 		);
 	});
+
+	it("draws a starfield behind the content that screen readers skip", () => {
+		const hero = renderHero();
+
+		const starfield = within(hero).getByTestId("starfield");
+
+		expect(starfield.getAttribute("aria-hidden")).toBe("true");
+		expect(starfield.children).toHaveLength(130);
+	});
 });

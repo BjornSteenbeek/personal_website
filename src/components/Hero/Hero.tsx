@@ -10,6 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { ArrowRightIcon } from "@/components/Hero/components/ArrowRightIcon";
 import { HeroLink } from "@/components/Hero/components/HeroLink";
+import { Starfield } from "@/components/Hero/components/Starfield";
 import { heroIntroduction } from "@/components/Hero/helpers/heroIntroduction";
 import { heroRecipe } from "@/theme/recipes/hero";
 
@@ -27,6 +28,7 @@ export function Hero() {
 			overflow="hidden"
 			css={styles.root}
 		>
+			<Starfield />
 			<VStack
 				position="relative"
 				alignItems="flex-start"

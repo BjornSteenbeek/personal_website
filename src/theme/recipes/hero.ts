@@ -2,10 +2,13 @@ import { defineSlotRecipe } from "@chakra-ui/react";
 
 export const heroRecipe = defineSlotRecipe({
 	className: "hero",
-	slots: ["root", "eyebrow", "title", "introduction"],
+	slots: ["root", "star", "eyebrow", "title", "introduction"],
 	base: {
 		root: {
 			paddingX: "page-gutter",
+		},
+		star: {
+			bg: "text.primary",
 		},
 		eyebrow: {
 			textStyle: "label",
