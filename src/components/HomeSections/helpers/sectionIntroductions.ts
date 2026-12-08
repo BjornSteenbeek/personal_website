@@ -5,10 +5,6 @@ export type SectionIntroduction = {
 };
 
 export const sectionIntroductions: Record<string, SectionIntroduction> = {
-	work: {
-		eyebrow: "Work",
-		title: "Selected work",
-	},
 	devlog: {
 		eyebrow: "Devlog",
 		title: "Notes from the build",

@@ -19,7 +19,6 @@ describe("HomeSections", () => {
 		const homeSections = renderHomeSections();
 
 		expect(homeSections.map((section) => section.id)).toEqual([
-			"work",
 			"devlog",
 			"timeline",
 			"about",
@@ -27,7 +26,6 @@ describe("HomeSections", () => {
 	});
 
 	it.each([
-		["work", "Selected work"],
 		["devlog", "Notes from the build"],
 		["timeline", "The road so far"],
 		["about", "Hi, I'm Björn Steenbeek"],
