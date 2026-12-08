@@ -1,10 +1,22 @@
-import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import {
+	createSystem,
+	defaultConfig,
+	defineConfig,
+	defineTokens,
+} from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
+
+const fontTokens = defineTokens.fonts({
+	heading: { value: "var(--font-space-grotesk), system-ui, sans-serif" },
+	body: { value: "var(--font-inter), system-ui, sans-serif" },
+	mono: { value: "var(--font-jetbrains-mono), ui-monospace, monospace" },
+});
 
 const eventHorizonConfig = defineConfig({
 	theme: {
 		tokens: {
 			colors: colorTokens,
+			fonts: fontTokens,
 		},
 		semanticTokens: {
 			colors: semanticColorTokens,
