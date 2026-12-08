@@ -5,6 +5,8 @@ import {
 	defineTokens,
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
+import { radiusTokens } from "@/theme/radii";
+import { textStyles } from "@/theme/typography";
 
 const fontTokens = defineTokens.fonts({
 	heading: { value: "var(--font-space-grotesk), system-ui, sans-serif" },
@@ -17,10 +19,12 @@ const eventHorizonConfig = defineConfig({
 		tokens: {
 			colors: colorTokens,
 			fonts: fontTokens,
+			radii: radiusTokens,
 		},
 		semanticTokens: {
 			colors: semanticColorTokens,
 		},
+		textStyles,
 	},
 });
 

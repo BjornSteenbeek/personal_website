@@ -1,0 +1,8 @@
+import { defineTokens } from "@chakra-ui/react";
+
+export const radiusTokens = defineTokens.radii({
+	sm: { value: "4px" },
+	md: { value: "8px" },
+	lg: { value: "12px" },
+	full: { value: "9999px" },
+});
