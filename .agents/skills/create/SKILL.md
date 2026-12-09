@@ -34,6 +34,8 @@ The `## Context` and `## Acceptance criteria` sections are the spec. If there ar
    - Branch exists locally: `git switch PW-<n>`.
    - Exists only on the remote: `git switch --track origin/PW-<n>`.
    - Does not exist: `git switch -c PW-<n> origin/main` (if `origin/main` does not exist yet, e.g. a brand-new repo, branch from the current `HEAD`).
+4. When the session runs in [Orca](https://orca.dev) (`$ORCA_CLI_COMMAND` is set), name the workspace after the ticket and link the issue: `"$ORCA_CLI_COMMAND" worktree set --worktree active --display-name "PW-<n>" --issue <n> --json`. This only changes Orca's display name; the directory and Docker containers stay as they are. Outside Orca, skip this.
+5. In Orca or not, run `./Taskfile alias PW-<n>`, so the site of this worktree is reachable at `pw-<n>.bjornsteenbeek.localhost` too. If this or the Orca command fails, mention it in the report and carry on.
 
 ### 3. Plan the commits
 

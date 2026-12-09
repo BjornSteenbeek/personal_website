@@ -49,6 +49,18 @@ A question or suggestion is **open** until a later user comment answers it. Once
 
 Run `git remote get-url origin` and parse `owner/repo` from it. Both `git@github.com:owner/repo.git` and `https://github.com/owner/repo` should work.
 
+When the session runs in [Orca](https://orca.dev) (`$ORCA_CLI_COMMAND` is set), name the workspace after the ticket and link the issue, so the sidebar shows which ticket this worktree is for:
+
+```bash
+"$ORCA_CLI_COMMAND" worktree set --worktree active --display-name "PW-<number>" --issue <number> --json
+```
+
+This only changes Orca's display name; the worktree's directory, branch and Docker containers stay as they are. Outside Orca, skip this.
+
+In Orca or not, also run `./Taskfile alias PW-<number>`, so the site of this worktree is reachable at `pw-<number>.bjornsteenbeek.localhost` too.
+
+If either command fails, mention it in your reply and carry on.
+
 ### 2. Fetch the issue and all its comments with the GitHub MCP
 
 - Issue: `issue_read` with method `get` (older servers: `get_issue`).
