@@ -17,9 +17,9 @@ services:
         condition: service_healthy
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=personal-site-network"
-      - "traefik.http.routers.personal-site-app.rule=Host(`bjornsteenbeek.local`)"
-      - "traefik.http.services.personal-site-app.loadbalancer.server.port=3000"
+      - "traefik.docker.network=${NETWORK}"
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-app.rule=${APP_HOST_RULE}"
+      - "traefik.http.services.${COMPOSE_PROJECT_NAME}-app.loadbalancer.server.port=3000"
 
   postgres:
     image: postgres:17-alpine
@@ -39,7 +39,7 @@ services:
 
 networks:
   default:
-    name: personal-site-network
+    name: ${NETWORK}
 
 volumes:
   postgres_data:

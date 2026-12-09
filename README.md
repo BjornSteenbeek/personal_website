@@ -13,7 +13,7 @@ Node.js and npm run inside Docker, so everyone uses the same versions. You don't
 
 ## Getting started
 
-1. Add the local hostname to `/etc/hosts`:
+1. Add the local hostname of the main checkout to `/etc/hosts` (worktrees don't need this, see [Several worktrees side by side](#several-worktrees-side-by-side)):
 
    ```
    127.0.0.1    bjornsteenbeek.local
@@ -37,16 +37,53 @@ See every available task with:
 
 ## Local environment
 
-`./Taskfile start` starts the [Enrise development proxy](https://github.com/Enrise/DevelopmentProxy), the website container and Postgres. `./Taskfile stop` stops them again; the database data is kept in a Docker volume.
+`./Taskfile start` starts the [Enrise development proxy](https://github.com/Enrise/DevelopmentProxy), the website container and Postgres, and prints the website URL and the host ports. `./Taskfile stop` stops them again; the database data is kept in a Docker volume.
 
-Postgres is reachable from your machine on `localhost:5432`, with the connection string in `.env.example`. If something else already uses port 5432, pick another port with `POSTGRES_HOST_PORT`, for example `POSTGRES_HOST_PORT=5433 ./Taskfile start`.
+Postgres is reachable from your machine on the port that `./Taskfile start` prints, by default `localhost:5433`. The connection string is in `.env.example`; use the printed port in it.
 
-The development server is also reachable on `localhost:3000`, so coding agents can connect to its built-in MCP endpoint (`/_next/mcp`) through the `next-devtools` MCP server. If port 3000 is taken, pick another port with `APP_HOST_PORT`.
+The development server is also reachable on `localhost` at the printed port, by default `3000`, so coding agents can connect to its built-in MCP endpoint (`/_next/mcp`) through the `next-devtools` MCP server.
+
+On the first start, each checkout picks the first free port from 5433 for Postgres and from 3000 for the development server: one that nothing on your machine listens on and no other worktree has claimed. It saves them in its `.env` as `POSTGRES_HOST_PORT` and `APP_HOST_PORT`, so they stay the same on later starts. Change them there, or override them for one command, for example `POSTGRES_HOST_PORT=5440 ./Taskfile start`.
+
+## Several worktrees side by side
+
+Every git worktree runs its own containers, network, database and image, all named after the worktree's directory, so several worktrees can run at the same time. Every Taskfile command, including the pre-commit hook, uses the containers of the worktree it runs in.
+
+| Checkout | Website | Docker Compose project |
+| --- | --- | --- |
+| Main checkout | [http://bjornsteenbeek.local](http://bjornsteenbeek.local) | `personal-site` |
+| Worktree in a directory called `damselfish` | [http://damselfish.bjornsteenbeek.localhost](http://damselfish.bjornsteenbeek.localhost) | `personal-site-damselfish` |
+
+Names ending in `.localhost` point to your own machine without an `/etc/hosts` entry.
+
+To also reach a worktree by the ticket it is for, give it an alias:
+
+```bash
+./Taskfile alias PW-18
+```
+
+The worktree is then also served at [http://pw-18.bjornsteenbeek.localhost](http://pw-18.bjornsteenbeek.localhost), with the same containers and database. The alias is saved in `.env` as `WORKTREE_ALIAS`, `./Taskfile start` prints it, and a new alias replaces the old one. `/refine`, `/create` and `/update` set it for you.
+
+A new worktree starts with an empty database. Set it up with:
+
+```bash
+./Taskfile init
+```
+
+Before you remove a worktree, remove its containers, network, database volume and image with:
+
+```bash
+./Taskfile remove
+```
+
+[Orca](https://orca.dev) does both for you through `orca.yaml`: it runs `./Taskfile init` when it creates a worktree and `./Taskfile remove` before it archives or removes one. Orca reads the remove script from the main checkout's `orca.yaml`, so the main checkout needs a version that has it. Run the commands yourself when you create or remove a worktree without Orca, for example with `git worktree add` and `git worktree remove`.
 
 Common tasks:
 
 | Task | What it does |
 | --- | --- |
+| `./Taskfile alias <name>` | Also serve this worktree at `<name>.bjornsteenbeek.localhost`, for example `PW-18` |
+| `./Taskfile remove` | Remove the containers, network, database volume and image of this worktree |
 | `./Taskfile update` | Install the npm packages and apply the database migrations |
 | `./Taskfile lint` | Fix what Biome can fix and check the TypeScript types |
 | `./Taskfile test` | Run the tests once with [Vitest](https://vitest.dev) |

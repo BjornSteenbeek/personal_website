@@ -70,6 +70,8 @@ If nothing unhandled is left, tell the user the pull request has no open feedbac
 2. Otherwise check `git status --porcelain`. If there are uncommitted changes, stop and ask the user what to do with them. Never stash, discard or carry them over silently.
 3. `git fetch origin`, then `git switch PW-<n>` (or `git switch --track origin/PW-<n>` when it exists only on the remote).
 4. Make sure the branch is up to date with its remote: `git pull --ff-only`. If that fails, stop and ask.
+5. When the session runs in [Orca](https://orca.dev) (`$ORCA_CLI_COMMAND` is set), name the workspace after the ticket and link the issue and pull request: `"$ORCA_CLI_COMMAND" worktree set --worktree active --display-name "PW-<n>" --issue <n> --pr <pr> --json`. This only changes Orca's display name; the directory and Docker containers stay as they are. Outside Orca, skip this.
+6. In Orca or not, run `./Taskfile alias PW-<n>`, so the site of this worktree is reachable at `pw-<n>.bjornsteenbeek.localhost` too. If this or the Orca command fails, mention it in the report and carry on.
 
 ### 5. Plan the changes
 

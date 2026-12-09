@@ -25,12 +25,41 @@ function task:init { ## Initialise the project for local development
 	project:update
 	# Finalize setting up the project
 	task:help
+	project:show-addresses
 }
 
 function task:start { ## Start the project in development mode
 	proxy:start
 	docker:start
 	proxy:connect
+	project:show-addresses
+}
+
+function project:show-addresses {
+	title "Development environment is running"
+	echo -e "Website:     ${YELLOW}http://$APP_HOSTNAME${RESET}"
+	if [ -n "$APP_ALIAS_HOSTNAME" ]; then
+		echo -e "Also at:     ${YELLOW}http://$APP_ALIAS_HOSTNAME${RESET}"
+	fi
+	echo -e "Dev server:  ${YELLOW}http://localhost:$APP_HOST_PORT${RESET}"
+	echo -e "Postgres:    ${YELLOW}localhost:$POSTGRES_HOST_PORT${RESET}"
+	echo -e "Database URL for your machine: ${YELLOW}postgres://personal_site:personal_site@localhost:$POSTGRES_HOST_PORT/personal_site${RESET}"
+}
+
+function task:alias { ## Also serve this worktree at <name>.bjornsteenbeek.localhost, for example PW-18
+	if [ -z "$1" ]; then
+		echo "You need to provide a name to serve this worktree at."
+		echo -e "${BLUE}Usage:${RESET} $0 alias ${YELLOW}<name>${RESET}"
+		exit 1
+	fi
+	title "Setting the worktree alias"
+	env-file:write WORKTREE_ALIAS "$(slug:from "$*")"
+	APP_ALIAS_HOSTNAME=$(worktree:alias-hostname)
+	APP_HOST_RULE=$(worktree:host-rule)
+	echo -e "This worktree is also served at ${YELLOW}http://$APP_ALIAS_HOSTNAME${RESET}."
+	if [ -n "$(dockercompose ps -q)" ]; then
+		docker:start
+	fi
 }
 
 function task:update { ## Update all dependencies and files
@@ -48,12 +77,18 @@ function task:stop { ## Stop the local project
 	docker:stop
 }
 
+function task:remove { ## Remove the containers, network, database volume and image of this worktree
+	proxy:disconnect
+	docker:remove
+}
+
 function task:restart { ## Restart the local project
 	proxy:disconnect
 	docker:stop
 	proxy:start
 	docker:start
 	proxy:connect
+	project:show-addresses
 }
 
 function project:git-config {
@@ -98,6 +133,11 @@ function docker:stop {
 	dockercompose down
 }
 
+function docker:remove {
+	title "Removing docker compose project"
+	dockercompose down --volumes --rmi local --remove-orphans
+}
+
 function task:logs { ## Show the docker compose logs
 	title "Following local logs"
 	dockercompose logs --tail="20" --follow
@@ -117,7 +157,9 @@ function docker:assert-running {
 }
 
 function dockercompose {
-	USERID=$USERID GROUPID=$GROUPID docker compose --file ./dev/docker/docker-compose.yml --project-name personal-site "$@"
+	ports:ensure POSTGRES_HOST_PORT 5433
+	ports:ensure APP_HOST_PORT 3000
+	USERID=$USERID GROUPID=$GROUPID docker compose --file ./dev/docker/docker-compose.yml "$@"
 }
 
 function docker:exec-app {
@@ -185,6 +227,14 @@ function proxy:disconnect {
 }
 
 # =========================================================
+# Worktree, .env and host ports
+# =========================================================
+
+source ./dev/taskfile/worktree.sh
+source ./dev/taskfile/env-file.sh
+source ./dev/taskfile/host-ports.sh
+
+# =========================================================
 ## Taskfile
 # Caution: core functionality, down here be dragons
 # =========================================================
@@ -199,7 +249,12 @@ RESET=$(printf '\033[0m')
 
 USERID=$(id -u)
 GROUPID=$(id -g)
-NETWORK="personal-site-network"
+COMPOSE_PROJECT_NAME=$(worktree:project-name)
+NETWORK="$COMPOSE_PROJECT_NAME-network"
+APP_HOSTNAME=$(worktree:hostname)
+APP_ALIAS_HOSTNAME=$(worktree:alias-hostname)
+APP_HOST_RULE=$(worktree:host-rule)
+export COMPOSE_PROJECT_NAME NETWORK APP_HOSTNAME APP_HOST_RULE
 
 function run-task {
 	if [[ ! "$(declare -F task:${@-help})" ]]; then

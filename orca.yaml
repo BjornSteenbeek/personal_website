@@ -1,0 +1,5 @@
+scripts:
+  setup: |
+    ./Taskfile init
+  archive: |
+    ./Taskfile remove
