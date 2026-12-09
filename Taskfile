@@ -25,12 +25,22 @@ function task:init { ## Initialise the project for local development
 	project:update
 	# Finalize setting up the project
 	task:help
+	project:show-addresses
 }
 
 function task:start { ## Start the project in development mode
 	proxy:start
 	docker:start
 	proxy:connect
+	project:show-addresses
+}
+
+function project:show-addresses {
+	title "Development environment is running"
+	echo -e "Website:     ${YELLOW}http://$APP_HOSTNAME${RESET}"
+	echo -e "Dev server:  ${YELLOW}http://localhost:$APP_HOST_PORT${RESET}"
+	echo -e "Postgres:    ${YELLOW}localhost:$POSTGRES_HOST_PORT${RESET}"
+	echo -e "Database URL for your machine: ${YELLOW}postgres://personal_site:personal_site@localhost:$POSTGRES_HOST_PORT/personal_site${RESET}"
 }
 
 function task:update { ## Update all dependencies and files
@@ -54,6 +64,7 @@ function task:restart { ## Restart the local project
 	proxy:start
 	docker:start
 	proxy:connect
+	project:show-addresses
 }
 
 function project:git-config {
