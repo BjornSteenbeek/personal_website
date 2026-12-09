@@ -56,6 +56,14 @@ Every git worktree runs its own containers, network, database and image, all nam
 
 Names ending in `.localhost` point to your own machine without an `/etc/hosts` entry.
 
+To also reach a worktree by the ticket it is for, give it an alias:
+
+```bash
+./Taskfile alias PW-18
+```
+
+The worktree is then also served at [http://pw-18.bjornsteenbeek.localhost](http://pw-18.bjornsteenbeek.localhost), with the same containers and database. The alias is saved in `.env` as `WORKTREE_ALIAS`, `./Taskfile start` prints it, and a new alias replaces the old one. `/refine`, `/create` and `/update` set it for you.
+
 A new worktree starts with an empty database. Set it up with:
 
 ```bash
@@ -74,6 +82,7 @@ Common tasks:
 
 | Task | What it does |
 | --- | --- |
+| `./Taskfile alias <name>` | Also serve this worktree at `<name>.bjornsteenbeek.localhost`, for example `PW-18` |
 | `./Taskfile remove` | Remove the containers, network, database volume and image of this worktree |
 | `./Taskfile update` | Install the npm packages and apply the database migrations |
 | `./Taskfile lint` | Fix what Biome can fix and check the TypeScript types |

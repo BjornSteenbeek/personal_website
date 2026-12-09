@@ -38,9 +38,28 @@ function task:start { ## Start the project in development mode
 function project:show-addresses {
 	title "Development environment is running"
 	echo -e "Website:     ${YELLOW}http://$APP_HOSTNAME${RESET}"
+	if [ -n "$APP_ALIAS_HOSTNAME" ]; then
+		echo -e "Also at:     ${YELLOW}http://$APP_ALIAS_HOSTNAME${RESET}"
+	fi
 	echo -e "Dev server:  ${YELLOW}http://localhost:$APP_HOST_PORT${RESET}"
 	echo -e "Postgres:    ${YELLOW}localhost:$POSTGRES_HOST_PORT${RESET}"
 	echo -e "Database URL for your machine: ${YELLOW}postgres://personal_site:personal_site@localhost:$POSTGRES_HOST_PORT/personal_site${RESET}"
+}
+
+function task:alias { ## Also serve this worktree at <name>.bjornsteenbeek.localhost, for example PW-18
+	if [ -z "$1" ]; then
+		echo "You need to provide a name to serve this worktree at."
+		echo -e "${BLUE}Usage:${RESET} $0 alias ${YELLOW}<name>${RESET}"
+		exit 1
+	fi
+	title "Setting the worktree alias"
+	env-file:write WORKTREE_ALIAS "$(slug:from "$*")"
+	APP_ALIAS_HOSTNAME=$(worktree:alias-hostname)
+	APP_HOST_RULE=$(worktree:host-rule)
+	echo -e "This worktree is also served at ${YELLOW}http://$APP_ALIAS_HOSTNAME${RESET}."
+	if [ -n "$(dockercompose ps -q)" ]; then
+		docker:start
+	fi
 }
 
 function task:update { ## Update all dependencies and files
@@ -219,8 +238,29 @@ function worktree:is-main-checkout {
 	[ "$(cd "$git_directory" && pwd -P)" = "$common_directory" ]
 }
 
+function slug:from {
+	echo "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'
+}
+
 function worktree:slug {
-	basename "$PWD" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'
+	slug:from "$(basename "$PWD")"
+}
+
+function worktree:alias-hostname {
+	local alias
+	alias=$(env-file:read WORKTREE_ALIAS)
+	if [ -z "$alias" ]; then
+		return
+	fi
+	echo "$(slug:from "$alias").bjornsteenbeek.localhost"
+}
+
+function worktree:host-rule {
+	if [ -z "$APP_ALIAS_HOSTNAME" ]; then
+		echo "Host(\`$APP_HOSTNAME\`)"
+		return
+	fi
+	echo "Host(\`$APP_HOSTNAME\`) || Host(\`$APP_ALIAS_HOSTNAME\`)"
 }
 
 function worktree:project-name {
@@ -259,6 +299,14 @@ function env-file:append {
 		echo >> .env
 	fi
 	echo "$1=$2" >> .env
+}
+
+function env-file:write {
+	if [ -z "$(env-file:read "$1")" ]; then
+		env-file:append "$1" "$2"
+		return
+	fi
+	sed -i "s|^$1=.*|$1=$2|" .env
 }
 
 function ports:claimed-by-other-worktrees {
@@ -327,7 +375,9 @@ GROUPID=$(id -g)
 COMPOSE_PROJECT_NAME=$(worktree:project-name)
 NETWORK="$COMPOSE_PROJECT_NAME-network"
 APP_HOSTNAME=$(worktree:hostname)
-export COMPOSE_PROJECT_NAME NETWORK APP_HOSTNAME
+APP_ALIAS_HOSTNAME=$(worktree:alias-hostname)
+APP_HOST_RULE=$(worktree:host-rule)
+export COMPOSE_PROJECT_NAME NETWORK APP_HOSTNAME APP_HOST_RULE
 
 function run-task {
 	if [[ ! "$(declare -F task:${@-help})" ]]; then
