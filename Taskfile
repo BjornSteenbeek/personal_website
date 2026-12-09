@@ -58,6 +58,11 @@ function task:stop { ## Stop the local project
 	docker:stop
 }
 
+function task:remove { ## Remove the containers, network, database volume and image of this worktree
+	proxy:disconnect
+	docker:remove
+}
+
 function task:restart { ## Restart the local project
 	proxy:disconnect
 	docker:stop
@@ -107,6 +112,11 @@ function docker:start {
 function docker:stop {
 	title "Stopping docker compose project"
 	dockercompose down
+}
+
+function docker:remove {
+	title "Removing docker compose project"
+	dockercompose down --volumes --rmi local --remove-orphans
 }
 
 function task:logs { ## Show the docker compose logs
