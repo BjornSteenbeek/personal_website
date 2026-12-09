@@ -1,9 +1,21 @@
 import type { NextConfig } from "next";
-import { buildContentSecurityPolicy } from "./src/helpers/contentSecurityPolicy";
 
 const LOCAL_DEVELOPMENT_HOSTNAME = "bjornsteenbeek.local";
 
 const isDevelopment = process.env.NODE_ENV === "development";
+
+const contentSecurityPolicy = `
+	default-src 'self';
+	script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""};
+	style-src 'self' 'unsafe-inline';
+	img-src 'self' blob: data:;
+	font-src 'self';
+	object-src 'none';
+	base-uri 'self';
+	form-action 'self';
+	frame-ancestors 'none';
+	${isDevelopment ? "" : "upgrade-insecure-requests;"}
+`;
 
 const nextConfig: NextConfig = {
 	output: "standalone",
@@ -11,11 +23,11 @@ const nextConfig: NextConfig = {
 	async headers() {
 		return [
 			{
-				source: "/:path*",
+				source: "/(.*)",
 				headers: [
 					{
 						key: "Content-Security-Policy",
-						value: buildContentSecurityPolicy(isDevelopment),
+						value: contentSecurityPolicy.replace(/\s{2,}/g, " ").trim(),
 					},
 				],
 			},
