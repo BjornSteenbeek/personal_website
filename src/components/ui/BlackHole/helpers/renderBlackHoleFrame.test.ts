@@ -75,4 +75,26 @@ describe("renderBlackHoleFrame", () => {
 	it("turns the disk over time", () => {
 		expect(renderAt(1)).not.toEqual(renderAt(0));
 	});
+
+	it("fades the glow out before the edges, so the frame has no visible border", () => {
+		const pixels = renderAt(0);
+		const lastRow = frame.rows - 1;
+		const lastColumn = frame.columns - 1;
+		const borderPixels = [
+			...pixels.slice(0, frame.columns),
+			...pixels.slice(lastRow * frame.columns),
+			...Array.from(
+				{ length: frame.rows },
+				(_, row) => pixels[row * frame.columns],
+			),
+			...Array.from(
+				{ length: frame.rows },
+				(_, row) => pixels[row * frame.columns + lastColumn],
+			),
+		];
+
+		expect(borderPixels.every((pixel) => pixel === transparentPixel)).toBe(
+			true,
+		);
+	});
 });
