@@ -1,0 +1,54 @@
+import { vi } from "vitest";
+
+const frameDurationInMilliseconds = 16;
+
+export function fakeCanvasContext() {
+	const paintedFrames: Uint32Array[] = [];
+	const context = {
+		createImageData: (columns: number, rows: number) => ({
+			data: new Uint8ClampedArray(columns * rows * 4),
+		}),
+		putImageData: vi.fn((image: { data: Uint8ClampedArray }) => {
+			paintedFrames.push(new Uint32Array(image.data.buffer).slice());
+		}),
+	};
+	vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
+		context as unknown as CanvasRenderingContext2D,
+	);
+	return { context, paintedFrames };
+}
+
+export function fakeAnimationFrames() {
+	const pendingFrames = new Map<number, FrameRequestCallback>();
+	const clock = { now: 0, lastRequestId: 0 };
+	vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+		clock.lastRequestId += 1;
+		pendingFrames.set(clock.lastRequestId, callback);
+		return clock.lastRequestId;
+	});
+	vi.stubGlobal("cancelAnimationFrame", (requestId: number) => {
+		pendingFrames.delete(requestId);
+	});
+
+	function runFrames(frameCount: number) {
+		for (let frame = 0; frame < frameCount; frame++) {
+			clock.now += frameDurationInMilliseconds;
+			const callbacks = [...pendingFrames.values()];
+			pendingFrames.clear();
+			for (const callback of callbacks) {
+				callback(clock.now);
+			}
+		}
+	}
+
+	return { runFrames, pendingFrameCount: () => pendingFrames.size };
+}
+
+export function fakeReducedMotionPreference(prefersReducedMotion: boolean) {
+	vi.stubGlobal("matchMedia", (query: string) => ({
+		matches: prefersReducedMotion,
+		media: query,
+		addEventListener: () => {},
+		removeEventListener: () => {},
+	}));
+}

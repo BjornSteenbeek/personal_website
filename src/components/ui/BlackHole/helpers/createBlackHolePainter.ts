@@ -3,7 +3,7 @@ import { renderBlackHoleFrame } from "@/components/ui/BlackHole/helpers/renderBl
 
 export type PaintBlackHole = (time: number) => void;
 
-function paintNothing() {}
+export function paintNothing() {}
 
 export function createBlackHolePainter(
 	canvas: HTMLCanvasElement,

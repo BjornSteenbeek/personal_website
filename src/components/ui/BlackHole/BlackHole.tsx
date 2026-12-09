@@ -1,9 +1,9 @@
 "use client";
 
 import { Box, chakra } from "@chakra-ui/react";
-import { useEffect, useRef } from "react";
-import { planBlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
-import { createBlackHolePainter } from "@/components/ui/BlackHole/helpers/createBlackHolePainter";
+import { useRef } from "react";
+import { useBlackHoleAnimation } from "@/components/ui/BlackHole/hooks/useBlackHoleAnimation";
+import { usePrefersReducedMotion } from "@/components/ui/BlackHole/hooks/usePrefersReducedMotion";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 
 const BlackHoleCanvas = chakra("canvas", blackHoleRecipe);
@@ -12,22 +12,23 @@ export type BlackHoleProps = {
 	width?: number;
 	height?: number;
 	pixelSize?: number;
+	isPaused?: boolean;
 };
 
 export function BlackHole({
 	width = 440,
 	height = 300,
 	pixelSize = 3,
+	isPaused = false,
 }: BlackHoleProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-
-	useEffect(() => {
-		if (!canvasRef.current) {
-			return;
-		}
-		const frame = planBlackHoleFrame(width, height, pixelSize);
-		createBlackHolePainter(canvasRef.current, frame)(0);
-	}, [width, height, pixelSize]);
+	const prefersReducedMotion = usePrefersReducedMotion();
+	useBlackHoleAnimation(canvasRef, {
+		width,
+		height,
+		pixelSize,
+		shouldAnimate: !isPaused && !prefersReducedMotion,
+	});
 
 	return (
 		<Box

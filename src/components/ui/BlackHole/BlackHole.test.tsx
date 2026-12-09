@@ -5,19 +5,7 @@ import {
 	BlackHole,
 	type BlackHoleProps,
 } from "@/components/ui/BlackHole/BlackHole";
-
-function fakeCanvasContext() {
-	const context = {
-		createImageData: (columns: number, rows: number) => ({
-			data: new Uint8ClampedArray(columns * rows * 4),
-		}),
-		putImageData: vi.fn(),
-	};
-	vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
-		context as unknown as CanvasRenderingContext2D,
-	);
-	return context;
-}
+import { fakeCanvasContext } from "@/components/ui/BlackHole/helpers/fakeBrowser";
 
 function renderBlackHole(props: BlackHoleProps = {}) {
 	render(
@@ -36,11 +24,12 @@ function renderBlackHole(props: BlackHoleProps = {}) {
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
 });
 
 describe("BlackHole", () => {
 	it("draws the black hole on the canvas", () => {
-		const context = fakeCanvasContext();
+		const { context } = fakeCanvasContext();
 
 		renderBlackHole();
 
