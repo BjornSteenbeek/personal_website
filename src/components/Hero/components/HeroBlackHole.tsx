@@ -13,10 +13,18 @@ export function HeroBlackHole() {
 			position="absolute"
 			left={{ base: "50%", md: "78%" }}
 			top={{ base: "50%", md: "52%" }}
-			transform="translate(-50%, -50%)"
 			css={styles.blackHole}
 		>
-			<BlackHole />
+			<Box
+				data-testid="hero-glow"
+				aria-hidden="true"
+				position="absolute"
+				transform="translate(-50%, -50%)"
+				css={styles.glow}
+			/>
+			<Box position="absolute" transform="translate(-50%, -50%)">
+				<BlackHole />
+			</Box>
 		</Box>
 	);
 }

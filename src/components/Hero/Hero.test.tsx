@@ -66,15 +66,17 @@ describe("Hero", () => {
 		expect(starfield.children).toHaveLength(130);
 	});
 
-	it("places the black hole behind the content, hidden from screen readers", () => {
+	it("places the black hole and its glow behind the content, hidden from screen readers", () => {
 		const hero = renderHero();
 
 		const blackHole = within(hero).getByTestId("hero-black-hole");
+		const glow = within(blackHole).getByTestId("hero-glow");
 		const content = within(hero).getByRole("heading", { level: 1 });
 
 		expect(
 			within(blackHole).getByTestId("black-hole").getAttribute("aria-hidden"),
 		).toBe("true");
+		expect(glow.getAttribute("aria-hidden")).toBe("true");
 		expect(
 			blackHole.compareDocumentPosition(content) &
 				Node.DOCUMENT_POSITION_FOLLOWING,
