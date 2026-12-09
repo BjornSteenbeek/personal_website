@@ -52,3 +52,29 @@ export function fakeReducedMotionPreference(prefersReducedMotion: boolean) {
 		removeEventListener: () => {},
 	}));
 }
+
+export function fakeIntersectionObserver() {
+	const observers: IntersectionObserverCallback[] = [];
+	class FakeIntersectionObserver {
+		constructor(callback: IntersectionObserverCallback) {
+			observers.push(callback);
+		}
+		observe() {}
+		disconnect() {}
+	}
+	vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+
+	return function scrollBlackHole(isIntersecting: boolean) {
+		for (const reportChanges of observers) {
+			reportChanges(
+				[{ isIntersecting } as IntersectionObserverEntry],
+				{} as IntersectionObserver,
+			);
+		}
+	};
+}
+
+export function switchPageVisibility(visibilityState: DocumentVisibilityState) {
+	vi.spyOn(document, "visibilityState", "get").mockReturnValue(visibilityState);
+	document.dispatchEvent(new Event("visibilitychange"));
+}

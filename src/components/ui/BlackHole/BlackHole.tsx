@@ -3,7 +3,7 @@
 import { Box, chakra } from "@chakra-ui/react";
 import { useRef } from "react";
 import { useBlackHoleAnimation } from "@/components/ui/BlackHole/hooks/useBlackHoleAnimation";
-import { usePrefersReducedMotion } from "@/components/ui/BlackHole/hooks/usePrefersReducedMotion";
+import { useShouldAnimateBlackHole } from "@/components/ui/BlackHole/hooks/useShouldAnimateBlackHole";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 
 const BlackHoleCanvas = chakra("canvas", blackHoleRecipe);
@@ -22,16 +22,18 @@ export function BlackHole({
 	isPaused = false,
 }: BlackHoleProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const prefersReducedMotion = usePrefersReducedMotion();
+	const blackHoleRef = useRef<HTMLDivElement>(null);
+	const shouldAnimate = useShouldAnimateBlackHole(blackHoleRef, isPaused);
 	useBlackHoleAnimation(canvasRef, {
 		width,
 		height,
 		pixelSize,
-		shouldAnimate: !isPaused && !prefersReducedMotion,
+		shouldAnimate,
 	});
 
 	return (
 		<Box
+			ref={blackHoleRef}
 			data-testid="black-hole"
 			aria-hidden="true"
 			position="relative"
