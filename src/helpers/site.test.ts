@@ -23,7 +23,7 @@ describe("siteMetadata", () => {
 		expect(siteMetadata.openGraph?.description).toBe(siteMetadata.description);
 	});
 
-	it("leaves out Twitter cards because there is no Twitter account", () => {
+	it("links no Twitter account, so Next.js derives the card from Open Graph", () => {
 		expect(siteMetadata.twitter).toBeUndefined();
 	});
 
