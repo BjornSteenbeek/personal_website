@@ -3,13 +3,11 @@ import type { ReactNode } from "react";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { siteMetadata } from "@/helpers/site";
 import { fontVariableClassNames } from "@/theme/fonts";
 import { canvasBackground } from "@/theme/palette";
 
-export const metadata: Metadata = {
-	title: "Björn Steenbeek",
-	description: "Personal website of Björn Steenbeek",
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
 	themeColor: canvasBackground,
