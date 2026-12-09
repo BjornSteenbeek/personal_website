@@ -28,6 +28,7 @@ describe("Event Horizon global styles", () => {
 
 describe("Event Horizon component styles", () => {
 	it.each([
+		"blackHole",
 		"blackHoleMark",
 		"footerLink",
 		"headerBar",
