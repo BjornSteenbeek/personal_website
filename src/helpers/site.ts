@@ -27,9 +27,4 @@ export const siteMetadata: Metadata = {
 		description: siteDescription,
 		locale: "en_US",
 	},
-	twitter: {
-		card: "summary",
-		title: siteName,
-		description: siteDescription,
-	},
 };

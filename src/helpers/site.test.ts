@@ -21,7 +21,10 @@ describe("siteMetadata", () => {
 	it("shares the description with search engines and link previews", () => {
 		expect(siteMetadata.description).not.toContain("Personal website of");
 		expect(siteMetadata.openGraph?.description).toBe(siteMetadata.description);
-		expect(siteMetadata.twitter?.description).toBe(siteMetadata.description);
+	});
+
+	it("leaves out Twitter cards because there is no Twitter account", () => {
+		expect(siteMetadata.twitter).toBeUndefined();
 	});
 
 	it("describes the home page as a website for link previews", () => {
