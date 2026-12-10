@@ -1,7 +1,10 @@
 "use client";
 
 import { type PointerEvent, type RefObject, useEffect, useState } from "react";
-import type { Point } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
+import type {
+	AsteroidSize,
+	Point,
+} from "@/components/Hero/components/AsteroidField/helpers/asteroid";
 import {
 	breakAsteroid,
 	findAsteroidAt,
@@ -28,7 +31,7 @@ function pointOnCanvas(
 
 type AsteroidPointerOptions = {
 	isPaused: boolean;
-	onRockBroken: () => void;
+	onRockBroken: (size: AsteroidSize) => void;
 };
 
 export function useAsteroidPointer(
@@ -75,7 +78,7 @@ export function useAsteroidPointer(
 			hoveredAsteroidId: null,
 		});
 		setIsPointingAtRock(false);
-		onRockBroken();
+		onRockBroken(target.size);
 	}
 
 	function hoverRockUnderPointer(event: PointerEvent) {

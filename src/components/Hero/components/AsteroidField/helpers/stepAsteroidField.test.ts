@@ -5,8 +5,9 @@ import {
 } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
 import {
 	type AsteroidField,
-	asteroidsInField,
 	createAsteroidField,
+	idlePace,
+	roundPace,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import { seededRandom } from "@/components/Hero/components/AsteroidField/helpers/seededRandom";
 import { stepAsteroidField } from "@/components/Hero/components/AsteroidField/helpers/stepAsteroidField";
@@ -40,7 +41,7 @@ describe("createAsteroidField", () => {
 	it("starts with nine large rocks clear of the black hole", () => {
 		const field = createAsteroidField(fieldSize, seededRandom(7));
 
-		expect(field.asteroids).toHaveLength(asteroidsInField);
+		expect(field.asteroids).toHaveLength(idlePace.asteroidCount);
 		for (const asteroid of field.asteroids) {
 			expect(asteroid.size).toBe("large");
 			expect(
@@ -57,7 +58,7 @@ describe("createAsteroidField", () => {
 
 		const ids = new Set(field.asteroids.map((asteroid) => asteroid.id));
 
-		expect(ids.size).toBe(asteroidsInField);
+		expect(ids.size).toBe(idlePace.asteroidCount);
 	});
 });
 
@@ -103,7 +104,12 @@ describe("stepAsteroidField", () => {
 	it("sends in a new large rock from the edge once there is room", () => {
 		const field = fieldWith([asteroidAt(200, 200)], 0.01);
 
-		const { field: stepped } = stepAsteroidField(field, 0.05, seededRandom(3));
+		const { field: stepped } = stepAsteroidField(
+			field,
+			0.05,
+			idlePace,
+			seededRandom(3),
+		);
 		const newcomer = stepped.asteroids[1];
 
 		expect(stepped.asteroids).toHaveLength(2);
@@ -122,5 +128,28 @@ describe("stepAsteroidField", () => {
 		const { field: stepped } = stepAsteroidField(field, 0.05);
 
 		expect(stepped.asteroids).toHaveLength(1);
+	});
+
+	it("keeps at least fourteen rocks coming during a round", () => {
+		const nineRocks = Array.from({ length: 9 }, (_, index) =>
+			asteroidAt(100 + index * 20, 200, index + 1),
+		);
+		const field = fieldWith(nineRocks, 0);
+
+		const idle = stepAsteroidField(field, 0.01, idlePace).field;
+		const playing = stepAsteroidField(field, 0.01, roundPace).field;
+
+		expect(idle.asteroids).toHaveLength(9);
+		expect(playing.asteroids).toHaveLength(10);
+	});
+
+	it("sends in new rocks faster during a round", () => {
+		const field = fieldWith([asteroidAt(200, 200)], 0);
+
+		const idle = stepAsteroidField(field, 0.01, idlePace).field;
+		const playing = stepAsteroidField(field, 0.01, roundPace).field;
+
+		expect(idle.secondsUntilNextSpawn).toBe(0.9);
+		expect(playing.secondsUntilNextSpawn).toBe(0.35);
 	});
 });

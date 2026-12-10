@@ -2,6 +2,8 @@
 
 import { Box, chakra } from "@chakra-ui/react";
 import { type RefObject, useRef } from "react";
+import type { AsteroidSize } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
+import type { FieldPace } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import { useAsteroidFieldAnimation } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidFieldAnimation";
 import { useAsteroidPointer } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidPointer";
 import { useFieldSize } from "@/components/Hero/components/AsteroidField/hooks/useFieldSize";
@@ -20,13 +22,15 @@ function aimOf(isPaused: boolean, isPointingAtRock: boolean) {
 type AsteroidFieldProps = {
 	holeAnchorRef: RefObject<HTMLElement | null>;
 	isPaused: boolean;
-	onRockBroken: () => void;
+	pace: FieldPace;
+	onRockBroken: (size: AsteroidSize) => void;
 	onRocksSwallowed: (swallowedCount: number) => void;
 };
 
 export function AsteroidField({
 	holeAnchorRef,
 	isPaused,
+	pace,
 	onRockBroken,
 	onRocksSwallowed,
 }: AsteroidFieldProps) {
@@ -37,6 +41,7 @@ export function AsteroidField({
 	const scene = useAsteroidFieldAnimation(canvasRef, {
 		fieldSize,
 		pixelSize: 3,
+		pace,
 		shouldAnimate,
 		onRocksSwallowed,
 	});

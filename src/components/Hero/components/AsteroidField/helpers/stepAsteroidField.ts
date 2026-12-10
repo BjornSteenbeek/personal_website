@@ -5,7 +5,8 @@ import type {
 import {
 	type AsteroidField,
 	addAsteroid,
-	asteroidsInField,
+	type FieldPace,
+	idlePace,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import {
 	isSwallowed,
@@ -21,8 +22,6 @@ export type AsteroidFieldStep = {
 	field: AsteroidField;
 	swallowedCount: number;
 };
-
-const secondsBetweenSpawns = 0.9;
 
 function wrapAxis(position: number, radius: number, length: number) {
 	const margin = radius * 2.5;
@@ -43,8 +42,12 @@ function wrapAroundField(asteroid: Asteroid, field: FieldSize): Asteroid {
 	};
 }
 
-function spawnWhenRoomLeft(field: AsteroidField, random: Random) {
-	const hasRoom = field.asteroids.length < asteroidsInField;
+function spawnWhenRoomLeft(
+	field: AsteroidField,
+	pace: FieldPace,
+	random: Random,
+) {
+	const hasRoom = field.asteroids.length < pace.asteroidCount;
 	if (!hasRoom || field.secondsUntilNextSpawn > 0) {
 		return field;
 	}
@@ -56,13 +59,14 @@ function spawnWhenRoomLeft(field: AsteroidField, random: Random) {
 	);
 	return {
 		...fieldWithNewAsteroid,
-		secondsUntilNextSpawn: secondsBetweenSpawns,
+		secondsUntilNextSpawn: pace.secondsBetweenSpawns,
 	};
 }
 
 export function stepAsteroidField(
 	field: AsteroidField,
 	seconds: number,
+	pace: FieldPace = idlePace,
 	random: Random = Math.random,
 ): AsteroidFieldStep {
 	const moved = field.asteroids.map((asteroid) =>
@@ -78,6 +82,7 @@ export function stepAsteroidField(
 			debris: driftDebris(field.debris, seconds),
 			secondsUntilNextSpawn: field.secondsUntilNextSpawn - seconds,
 		},
+		pace,
 		random,
 	);
 	return {

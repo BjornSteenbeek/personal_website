@@ -3,6 +3,7 @@
 import { useSlotRecipe, VStack } from "@chakra-ui/react";
 import { useRef } from "react";
 import { AsteroidField } from "@/components/Hero/components/AsteroidField/AsteroidField";
+import { idlePace } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import { AsteroidStatus } from "@/components/Hero/components/AsteroidStatus/AsteroidStatus";
 import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroText } from "@/components/Hero/components/HeroText";
@@ -34,6 +35,7 @@ export function Hero() {
 			<AsteroidField
 				holeAnchorRef={holeAnchorRef}
 				isPaused={isPaused}
+				pace={idlePace}
 				onRockBroken={counts.countBrokenRock}
 				onRocksSwallowed={counts.countSwallowedRocks}
 			/>

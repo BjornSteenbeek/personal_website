@@ -9,6 +9,7 @@ import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { AsteroidField } from "@/components/Hero/components/AsteroidField/AsteroidField";
+import { idlePace } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import {
 	fakeAnimationFrames,
 	fakeCanvasContext,
@@ -37,6 +38,7 @@ function renderAsteroidField(isPaused = false) {
 			<AsteroidField
 				holeAnchorRef={createRef()}
 				isPaused={isPaused}
+				pace={idlePace}
 				onRockBroken={onRockBroken}
 				onRocksSwallowed={onRocksSwallowed}
 			/>
@@ -86,7 +88,7 @@ describe("AsteroidField", () => {
 		expect(paintedFrames[1]).not.toEqual(paintedFrames[0]);
 	});
 
-	it("reports every broken rock", () => {
+	it("reports every broken rock with its size", () => {
 		vi.spyOn(Math, "random").mockReturnValue(0.1);
 		const { onRockBroken } = renderAsteroidField();
 
@@ -94,6 +96,7 @@ describe("AsteroidField", () => {
 		fireEvent.pointerDown(fieldCanvas(), rockPosition);
 
 		expect(onRockBroken).toHaveBeenCalledTimes(2);
+		expect(onRockBroken).toHaveBeenCalledWith("large");
 	});
 
 	it("leaves the field alone when the pointer misses every rock", () => {
