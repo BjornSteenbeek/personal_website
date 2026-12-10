@@ -18,6 +18,8 @@ import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { panelButtonRecipe } from "@/theme/recipes/panelButton";
+import { roundOverRecipe } from "@/theme/recipes/roundOver";
 import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
@@ -71,6 +73,7 @@ const eventHorizonConfig = defineConfig({
 			hudButton: hudButtonRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
+			panelButton: panelButtonRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
 		},
@@ -78,6 +81,7 @@ const eventHorizonConfig = defineConfig({
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
+			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
 		},
 	},

@@ -35,13 +35,14 @@ describe("Event Horizon component styles", () => {
 		"heroLink",
 		"iconButton",
 		"navLink",
+		"panelButton",
 		"siteFooter",
 		"siteHeader",
 	])("defines the %s recipe", (recipeName) => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
-	it.each(["hero", "homeSection", "scoreAttackHud"])(
+	it.each(["hero", "homeSection", "roundOver", "scoreAttackHud"])(
 		"defines the %s slot recipe",
 		(recipeName) => {
 			expect(system.getSlotRecipe(recipeName)).toBeDefined();

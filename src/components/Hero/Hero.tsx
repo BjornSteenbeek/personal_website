@@ -6,6 +6,7 @@ import { AsteroidField } from "@/components/Hero/components/AsteroidField/Astero
 import { AsteroidStatus } from "@/components/Hero/components/AsteroidStatus/AsteroidStatus";
 import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroText } from "@/components/Hero/components/HeroText";
+import { RoundOver } from "@/components/Hero/components/RoundOver/RoundOver";
 import { ScoreAttackHud } from "@/components/Hero/components/ScoreAttackHud/ScoreAttackHud";
 import { Starfield } from "@/components/Hero/components/Starfield";
 import { useHeroGame } from "@/components/Hero/hooks/useHeroGame";
@@ -42,6 +43,13 @@ export function Hero() {
 			<VStack position="relative" flex="1" alignItems="stretch" gap="0">
 				<HeroText />
 				{game.isPlaying && <ScoreAttackHud round={game.scoreAttack.round} />}
+				{game.scoreAttack.phase === "finished" && (
+					<RoundOver
+						score={game.scoreAttack.round.score}
+						onPlayAgain={game.scoreAttack.beginRound}
+						onBackToSite={game.scoreAttack.leaveResult}
+					/>
+				)}
 			</VStack>
 			<AsteroidStatus
 				rocksBroken={game.counts.rocksBroken}
