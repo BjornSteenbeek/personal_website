@@ -18,6 +18,7 @@ import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { shadowTokens } from "@/theme/shadows";
@@ -77,6 +78,7 @@ const eventHorizonConfig = defineConfig({
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
+			scoreAttackHud: scoreAttackHudRecipe,
 		},
 	},
 });

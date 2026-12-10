@@ -12,7 +12,15 @@ import {
 	fakeAnimationFrames,
 	fakeFieldSize,
 	fakeReducedMotionPreference,
+	switchPageVisibility,
 } from "@/components/Hero/helpers/fakeBrowser";
+
+const rockPosition = { clientX: 144, clientY: 86 };
+const framesPerSecond = 62.5;
+
+function framesFor(seconds: number) {
+	return 1 + Math.ceil(seconds * framesPerSecond);
+}
 
 function renderHero() {
 	render(
@@ -24,6 +32,24 @@ function renderHero() {
 
 function button(name: string) {
 	return screen.getByRole("button", { name });
+}
+
+function hud() {
+	return screen.getByRole("group", { name: "Score attack" });
+}
+
+function asteroidCanvas() {
+	const canvas = screen.getByTestId("asteroid-field").querySelector("canvas");
+	if (!canvas) {
+		throw new Error("The asteroid field has no canvas");
+	}
+	return canvas;
+}
+
+function breakRocks(count: number) {
+	for (let hit = 0; hit < count; hit++) {
+		fireEvent.pointerDown(asteroidCanvas(), rockPosition);
+	}
 }
 
 function asteroidStatus() {
@@ -113,5 +139,101 @@ describe("score attack round", () => {
 
 		expect(pendingFrameCount()).toBe(0);
 		expect(button("Resume asteroids")).toBeDefined();
+	});
+
+	describe("HUD", () => {
+		it("shows the score, the time left and how rocks score", () => {
+			renderHero();
+
+			expect(screen.queryByTestId("score-attack-hud")).toBeNull();
+
+			fireEvent.click(button("Start game"));
+
+			expect(hud().textContent).toContain("Score");
+			expect(hud().textContent).toContain("00000");
+			expect(hud().textContent).toContain("Time30s");
+			expect(hud().textContent).toContain(
+				"Large 20 · Medium 50 · Small 100. Quick hits build a combo.",
+			);
+			expect(hud().textContent).not.toContain("Combo");
+		});
+
+		it("scores a broken large rock as 20 points", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			breakRocks(1);
+
+			expect(hud().textContent).toContain("00020");
+		});
+
+		it("does not score rocks broken outside a round", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			renderHero();
+
+			breakRocks(2);
+			fireEvent.click(button("Start game"));
+
+			expect(hud().textContent).toContain("00000");
+		});
+
+		it("shows the combo from ×2 and drops it after 1.2 seconds without a hit", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			breakRocks(3);
+
+			expect(hud().textContent).not.toContain("Combo");
+
+			breakRocks(1);
+
+			expect(hud().textContent).toContain("Combo ×2");
+			expect(hud().textContent).toContain("00100");
+
+			act(() => runFrames(framesFor(1.25)));
+
+			expect(hud().textContent).not.toContain("Combo");
+		});
+
+		it("counts the time down", () => {
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(framesFor(2.1)));
+
+			expect(hud().textContent).toContain("Time28s");
+		});
+
+		it("stops the time while the tab is hidden and carries on when back", () => {
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(framesFor(2.1)));
+			act(() => switchPageVisibility("hidden"));
+			act(() => runFrames(framesFor(20)));
+
+			expect(hud().textContent).toContain("Time28s");
+
+			act(() => switchPageVisibility("visible"));
+			act(() => runFrames(framesFor(1)));
+
+			expect(hud().textContent).toContain("Time27s");
+		});
+
+		it("ends the round when the 30 seconds are up", () => {
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(framesFor(30.1)));
+
+			expect(screen.queryByTestId("score-attack-hud")).toBeNull();
+			expect(button("Start game")).toBeDefined();
+		});
 	});
 });
