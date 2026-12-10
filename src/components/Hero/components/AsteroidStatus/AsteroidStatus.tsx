@@ -20,7 +20,10 @@ function hintFor(isPaused: boolean, isPlaying: boolean) {
 	if (isPlaying) {
 		return "Break as many rocks as you can";
 	}
-	return isPaused ? "Resume" : "Click a rock to break it";
+	if (isPaused) {
+		return null;
+	}
+	return "Click a rock to break it";
 }
 
 export function AsteroidStatus({
@@ -33,6 +36,7 @@ export function AsteroidStatus({
 	onStopRound,
 }: AsteroidStatusProps) {
 	const styles = useSlotRecipe({ recipe: asteroidStatusRecipe })();
+	const hint = hintFor(isPaused, isPlaying);
 
 	return (
 		<HStack
@@ -58,7 +62,7 @@ export function AsteroidStatus({
 						{formatCount(rocksSwallowed)}
 					</Text>
 				</Text>
-				<Text css={styles.label}>{hintFor(isPaused, isPlaying)}</Text>
+				{hint && <Text css={styles.label}>{hint}</Text>}
 			</HStack>
 			<HStack flexWrap="wrap" gap="2">
 				<RoundButton

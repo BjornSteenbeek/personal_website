@@ -198,7 +198,7 @@ describe("Hero", () => {
 			expect(pendingFrameCount()).toBe(2);
 		});
 
-		it("asks to resume and ignores clicks on rocks while paused", () => {
+		it("drops the hint and ignores clicks on rocks while paused", () => {
 			fakeReducedMotionPreference(false);
 			vi.spyOn(Math, "random").mockReturnValue(0.1);
 			renderHero();
@@ -207,10 +207,13 @@ describe("Hero", () => {
 			fireEvent.pointerDown(asteroidCanvas(), { clientX: 144, clientY: 86 });
 
 			expect(asteroidStatus().textContent).toContain("Rocks broken 000");
-			expect(asteroidStatus().textContent).toContain("Resume");
+			expect(screen.queryByText("Resume")).toBeNull();
 			expect(asteroidStatus().textContent).not.toContain(
 				"Click a rock to break it",
 			);
+			expect(
+				screen.getByRole("button", { name: "Resume asteroids" }),
+			).toBeDefined();
 		});
 
 		it("starts paused for visitors who prefer reduced motion", () => {
