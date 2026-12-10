@@ -9,6 +9,7 @@ import {
 	VStack,
 } from "@chakra-ui/react";
 import { ArrowRightIcon } from "@/components/Hero/components/ArrowRightIcon";
+import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroLink } from "@/components/Hero/components/HeroLink";
 import { Starfield } from "@/components/Hero/components/Starfield";
 import { heroIntroduction } from "@/components/Hero/helpers/heroIntroduction";
@@ -29,6 +30,7 @@ export function Hero() {
 			css={styles.root}
 		>
 			<Starfield />
+			<HeroBlackHole />
 			<VStack
 				position="relative"
 				alignItems="flex-start"

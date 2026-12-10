@@ -1,5 +1,5 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { Hero } from "@/components/Hero/Hero";
 
@@ -14,7 +14,14 @@ function renderHero() {
 	});
 }
 
-afterEach(cleanup);
+beforeEach(() => {
+	vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+});
+
+afterEach(() => {
+	cleanup();
+	vi.restoreAllMocks();
+});
 
 describe("Hero", () => {
 	it("introduces Björn with the eyebrow, heading and intro text", () => {
@@ -57,5 +64,22 @@ describe("Hero", () => {
 
 		expect(starfield.getAttribute("aria-hidden")).toBe("true");
 		expect(starfield.children).toHaveLength(130);
+	});
+
+	it("places the black hole and its glow behind the content, hidden from screen readers", () => {
+		const hero = renderHero();
+
+		const blackHole = within(hero).getByTestId("hero-black-hole");
+		const glow = within(blackHole).getByTestId("hero-glow");
+		const content = within(hero).getByRole("heading", { level: 1 });
+
+		expect(
+			within(blackHole).getByTestId("black-hole").getAttribute("aria-hidden"),
+		).toBe("true");
+		expect(glow.getAttribute("aria-hidden")).toBe("true");
+		expect(
+			blackHole.compareDocumentPosition(content) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
 	});
 });
