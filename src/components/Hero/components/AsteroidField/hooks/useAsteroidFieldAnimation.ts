@@ -10,7 +10,6 @@ import {
 import {
 	createAsteroidField,
 	resizeAsteroidField,
-	stepAsteroidField,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import {
 	type AsteroidScene,
@@ -19,6 +18,7 @@ import {
 	paintNothing,
 } from "@/components/Hero/components/AsteroidField/helpers/createAsteroidPainter";
 import type { FieldSize } from "@/components/Hero/components/AsteroidField/helpers/placeAsteroid";
+import { stepAsteroidField } from "@/components/Hero/components/AsteroidField/helpers/stepAsteroidField";
 import { startAnimationLoop } from "@/components/Hero/helpers/startAnimationLoop";
 
 type AsteroidFieldAnimation = {

@@ -7,9 +7,9 @@ import {
 	type AsteroidField,
 	asteroidsInField,
 	createAsteroidField,
-	stepAsteroidField,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
 import { seededRandom } from "@/components/Hero/components/AsteroidField/helpers/seededRandom";
+import { stepAsteroidField } from "@/components/Hero/components/AsteroidField/helpers/stepAsteroidField";
 
 const fieldSize = { width: 1440, height: 860, holeCenter: { x: 1123, y: 447 } };
 

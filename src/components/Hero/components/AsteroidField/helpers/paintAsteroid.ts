@@ -1,16 +1,7 @@
 import type { Asteroid } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
-import {
-	type RockLight,
-	shineOnSurface,
-} from "@/components/Hero/components/AsteroidField/helpers/rockLight";
-import {
-	brightestRockShade,
-	coolRockShades,
-	hoveredRockOutline,
-	warmRockShades,
-} from "@/components/Hero/components/AsteroidField/helpers/rockPalette";
+import { rockColor } from "@/components/Hero/components/AsteroidField/helpers/rockColor";
+import type { RockLight } from "@/components/Hero/components/AsteroidField/helpers/rockLight";
 import type { RockTexture } from "@/components/Hero/components/AsteroidField/helpers/rockTexture";
-import { ditheredShade } from "@/components/Hero/helpers/pixelArt";
 
 export type PixelCanvas = {
 	pixels: Uint32Array;
@@ -25,42 +16,6 @@ export type RockToPaint = {
 	light: RockLight;
 	isHovered: boolean;
 };
-
-type Turn = { cosine: number; sine: number };
-
-const rockContrast = 1.04;
-
-function turnedNormal(texture: RockTexture, index: number, turn: Turn) {
-	const normalX = texture.normalX[index];
-	const normalY = texture.normalY[index];
-	return {
-		x: normalX * turn.cosine - normalY * turn.sine,
-		y: normalX * turn.sine + normalY * turn.cosine,
-		z: texture.normalZ[index],
-	};
-}
-
-function rockColor(
-	rock: RockToPaint,
-	index: number,
-	turn: Turn,
-	column: number,
-	row: number,
-) {
-	if (rock.isHovered && rock.texture.isEdge[index]) {
-		return hoveredRockOutline;
-	}
-	const normal = turnedNormal(rock.texture, index, turn);
-	const shine = shineOnSurface(rock.light, normal, rock.texture.albedo[index]);
-	const shade = ditheredShade(
-		shine.intensity * rockContrast,
-		brightestRockShade,
-		column,
-		row,
-	);
-	const shades = shine.isLitByDisk ? warmRockShades : coolRockShades;
-	return shades[shade];
-}
 
 export function paintAsteroid(canvas: PixelCanvas, rock: RockToPaint) {
 	const { asteroid, texture } = rock;
