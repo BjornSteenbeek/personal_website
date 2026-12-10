@@ -3,6 +3,8 @@
 import { useEffect, useEffectEvent } from "react";
 import { startAnimationLoop } from "@/components/Hero/helpers/startAnimationLoop";
 
+const longestTickInSeconds = 1;
+
 export function useRoundClock(
 	isRunning: boolean,
 	onTick: (secondsSinceLastTick: number) => void,
@@ -13,6 +15,6 @@ export function useRoundClock(
 		if (!isRunning) {
 			return;
 		}
-		return startAnimationLoop(tick);
+		return startAnimationLoop(tick, longestTickInSeconds);
 	}, [isRunning]);
 }

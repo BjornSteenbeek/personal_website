@@ -208,6 +208,16 @@ describe("score attack round", () => {
 			expect(hud().textContent).toContain("Time28s");
 		});
 
+		it("counts real seconds on a device that draws few frames", () => {
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(1 + 21, 100));
+
+			expect(hud().textContent).toContain("Time28s");
+		});
+
 		it("stops the time while the tab is hidden and carries on when back", () => {
 			const { runFrames } = fakeAnimationFrames();
 			renderHero();
