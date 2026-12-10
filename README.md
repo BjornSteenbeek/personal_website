@@ -134,7 +134,7 @@ Every pull request runs the `Pull request checks` GitHub Actions workflow (`.git
 
 After a merge to `main`, the `Release` workflow (`.github/workflows/release.yml`) runs the same checks. When they pass, it builds the production image from `dev/docker/Dockerfile` and pushes it to `ghcr.io/bjornsteenbeek/personal_website`, tagged `latest` and with the commit SHA. It then sends a `personal-website-released` `repository_dispatch` event to [personal_traefik_proxy](https://github.com/BjornSteenbeek/personal_traefik_proxy), which deploys the new image.
 
-The production container reads `DATABASE_URL`, applies the pending migrations and then starts the site on port 3000. It stops with an error when `DATABASE_URL` is missing or a migration fails.
+The production container reads `DATABASE_URL`, applies the pending migrations, runs the pending [seeders](#seeders) and then starts the site on port 3000. It stops with an error when `DATABASE_URL` is missing or a migration or seeder fails. Because each seeder runs only once, restarting the container or deploying a new image never inserts its data again.
 
 The production container also needs `LEADERBOARD_IP_HASH_SECRET`: a long random string (for example from `openssl rand -hex 32`). The leaderboard stores a keyed hash of each player's IP address made with this secret, never the IP address itself, to allow one saved score per IP address every 30 seconds. Without it, saving a score fails; the rest of the site keeps working. Keep the secret the same between deploys, or the 30-second limit starts over.
 
