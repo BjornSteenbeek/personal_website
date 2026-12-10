@@ -70,6 +70,7 @@ function project:update {
 	title "Run project updates"
 	docker:exec-app npm install
 	docker:exec-app npm run db:migrate
+	docker:exec-app npm run --silent db:seed
 }
 
 function task:stop { ## Stop the local project

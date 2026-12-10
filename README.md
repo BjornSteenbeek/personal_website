@@ -25,7 +25,7 @@ Node.js and npm run inside Docker, so everyone uses the same versions. You don't
    ./Taskfile init
    ```
 
-   This turns on the git hooks, builds and starts the containers, installs the npm packages and applies the database migrations.
+   This turns on the git hooks, builds and starts the containers, installs the npm packages, applies the database migrations and runs the pending seeders.
 
 3. Open [http://bjornsteenbeek.local](http://bjornsteenbeek.local). Code changes show up without restarting anything.
 
@@ -84,7 +84,7 @@ Common tasks:
 | --- | --- |
 | `./Taskfile alias <name>` | Also serve this worktree at `<name>.bjornsteenbeek.localhost`, for example `PW-18` |
 | `./Taskfile remove` | Remove the containers, network, database volume and image of this worktree |
-| `./Taskfile update` | Install the npm packages and apply the database migrations |
+| `./Taskfile update` | Install the npm packages, apply the database migrations and run the pending seeders |
 | `./Taskfile lint` | Fix what Biome can fix and check the TypeScript types |
 | `./Taskfile test` | Run the tests once with [Vitest](https://vitest.dev) |
 | `./Taskfile db:generate --name <name>` | Generate a migration from changes in `src/database/schema.ts` |
