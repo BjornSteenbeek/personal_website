@@ -35,6 +35,27 @@ describe("HomeSections", () => {
 		const section = screen.getByRole("region", { name: title });
 
 		expect(section.id).toBe(id);
-		expect(within(section).getByText("Content coming soon")).toBeDefined();
+	});
+
+	it.each(["Notes from the build", "Hi, I'm Björn Steenbeek"])(
+		"shows a placeholder in the %s section",
+		(title) => {
+			renderHomeSections();
+
+			const section = screen.getByRole("region", { name: title });
+
+			expect(within(section).getByText("Content coming soon")).toBeDefined();
+		},
+	);
+
+	it("shows the milestones instead of a placeholder in the timeline section", () => {
+		renderHomeSections();
+
+		const section = screen.getByRole("region", { name: "The road so far" });
+
+		expect(within(section).queryByText("Content coming soon")).toBeNull();
+		expect(
+			within(section).getByRole("list", { name: "Milestones" }),
+		).toBeDefined();
 	});
 });

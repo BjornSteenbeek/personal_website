@@ -53,6 +53,11 @@ export const semanticColorTokens = defineSemanticTokens.colors({
 		success: { value: successGreen },
 		info: { value: infoBlue },
 	},
+	tag: {
+		work: { value: infoBlue },
+		"game-dev": { value: "{colors.solar.400}" },
+		education: { value: successGreen },
+	},
 	solar: {
 		solid: { value: "{colors.solar.400}" },
 		contrast: { value: "{colors.void.950}" },

@@ -28,6 +28,10 @@ import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { textFieldRecipe } from "@/theme/recipes/textField";
+import { timelineCornerRecipe } from "@/theme/recipes/timelineCorner";
+import { timelineEntryRecipe } from "@/theme/recipes/timelineEntry";
+import { timelinePanelRecipe } from "@/theme/recipes/timelinePanel";
+import { timelineTagRecipe } from "@/theme/recipes/timelineTag";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -83,6 +87,9 @@ const eventHorizonConfig = defineConfig({
 			panelButton: panelButtonRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
+			timelineCorner: timelineCornerRecipe,
+			timelinePanel: timelinePanelRecipe,
+			timelineTag: timelineTagRecipe,
 		},
 		slotRecipes: {
 			asteroidStatus: asteroidStatusRecipe,
@@ -93,6 +100,7 @@ const eventHorizonConfig = defineConfig({
 			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
 			textField: textFieldRecipe,
+			timelineEntry: timelineEntryRecipe,
 		},
 	},
 });
