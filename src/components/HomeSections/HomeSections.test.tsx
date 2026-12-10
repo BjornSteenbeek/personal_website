@@ -1,7 +1,11 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { HomeSections } from "@/components/HomeSections/HomeSections";
+
+vi.mock("@/components/HomeSections/components/DevlogPosts/DevlogPosts", () => ({
+	DevlogPosts: () => <p>Latest devlog posts</p>,
+}));
 
 function renderHomeSections() {
 	render(
@@ -32,21 +36,21 @@ describe("HomeSections", () => {
 	])("titles the %s section %s", (id, title) => {
 		renderHomeSections();
 
-		const section = screen.getByRole("region", { name: title });
-
-		expect(section.id).toBe(id);
+		expect(screen.getByRole("region", { name: title }).id).toBe(id);
 	});
 
-	it.each(["Notes from the build", "Hi, I'm Björn Steenbeek"])(
-		"shows a placeholder in the %s section",
-		(title) => {
-			renderHomeSections();
+	it("shows the latest devlog posts in the devlog section", () => {
+		renderHomeSections();
 
-			const section = screen.getByRole("region", { name: title });
+		const devlogSection = screen.getByRole("region", {
+			name: "Notes from the build",
+		});
 
-			expect(within(section).getByText("Content coming soon")).toBeDefined();
-		},
-	);
+		expect(
+			within(devlogSection).getByText("Latest devlog posts"),
+		).toBeDefined();
+		expect(within(devlogSection).queryByText("Content coming soon")).toBeNull();
+	});
 
 	it("shows the milestones instead of a placeholder in the timeline section", () => {
 		renderHomeSections();
@@ -57,5 +61,15 @@ describe("HomeSections", () => {
 		expect(
 			within(section).getByRole("list", { name: "Milestones" }),
 		).toBeDefined();
+	});
+
+	it("keeps the placeholder in the about section", () => {
+		renderHomeSections();
+
+		const section = screen.getByRole("region", {
+			name: "Hi, I'm Björn Steenbeek",
+		});
+
+		expect(within(section).getByText("Content coming soon")).toBeDefined();
 	});
 });

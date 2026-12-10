@@ -89,13 +89,14 @@ Common tasks:
 | `./Taskfile test` | Run the tests once with [Vitest](https://vitest.dev) |
 | `./Taskfile db:generate --name <name>` | Generate a migration from changes in `src/database/schema.ts` |
 | `./Taskfile db:migrate` | Apply pending migrations to the local database |
+| `./Taskfile db:seed` | Fill the local database with example content, such as the three example devlog posts |
 | `./Taskfile dc <command>` | Run any Docker Compose command, for example `./Taskfile dc exec app npm install <package>` |
 
 Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They run in jsdom, so React hooks can be tested with `renderHook` from `@testing-library/react`.
 
 ## Database
 
-The database code lives in `src/database/`: the schema in `schema.ts`, the Drizzle client in `index.ts`. Migrations are generated into `drizzle/` with `./Taskfile db:generate` and committed together with the schema change.
+The database code lives in `src/database/`: the schema in `schema.ts`, the Drizzle client in `index.ts`. Migrations are generated into `drizzle/` with `./Taskfile db:generate` and committed together with the schema change. `seed.mts` adds example content for local development only; running it again leaves existing rows alone.
 
 ## Pre-commit hook
 

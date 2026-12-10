@@ -18,12 +18,12 @@ import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 
 export type HomeSectionProps = SectionIntroduction & {
 	id: string;
+	children?: ReactNode;
 };
 
 type HomeSectionWithContentProps = HomeSectionProps & {
 	layout?: HomeSectionLayout;
 	introductionExtras?: ReactNode;
-	children?: ReactNode;
 };
 
 export function HomeSection({

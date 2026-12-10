@@ -10,6 +10,10 @@ import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
+import { devlogCardRecipe } from "@/theme/recipes/devlogCard";
+import { devlogCoverRecipe } from "@/theme/recipes/devlogCover";
+import { devlogPostsRecipe } from "@/theme/recipes/devlogPosts";
+import { devlogTagRecipe } from "@/theme/recipes/devlogTag";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
@@ -74,6 +78,7 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			devlogTag: devlogTagRecipe,
 			asteroidField: asteroidFieldRecipe,
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
@@ -95,6 +100,9 @@ const eventHorizonConfig = defineConfig({
 		},
 		slotRecipes: {
 			asteroidStatus: asteroidStatusRecipe,
+			devlogCard: devlogCardRecipe,
+			devlogCover: devlogCoverRecipe,
+			devlogPosts: devlogPostsRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
 			leaderboardPanel: leaderboardPanelRecipe,

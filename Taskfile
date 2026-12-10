@@ -204,6 +204,12 @@ function task:db:migrate { ## Apply pending migrations to the local database
 	docker:exec-app npm run db:migrate
 }
 
+function task:db:seed { ## Fill the local database with example content, such as devlog posts
+	docker:assert-running
+	title "Seeding the local database"
+	docker:exec-app npm run --silent db:seed
+}
+
 # =========================================================
 # Development proxy
 # https://github.com/Enrise/DevelopmentProxy
