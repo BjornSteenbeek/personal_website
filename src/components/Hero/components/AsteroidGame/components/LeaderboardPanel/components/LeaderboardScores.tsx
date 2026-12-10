@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, chakra, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
+import { Box, List, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
 import { LeaderboardRow } from "@/components/Hero/components/AsteroidGame/components/LeaderboardPanel/components/LeaderboardRow";
 import type { TopScores } from "@/components/Hero/components/AsteroidGame/components/LeaderboardPanel/helpers/fetchTopScores";
 import { leaderboardPanelRecipe } from "@/theme/recipes/leaderboardPanel";
@@ -36,11 +36,11 @@ export function LeaderboardScores({ topScores }: LeaderboardScoresProps) {
 				<span>Name</span>
 				<span>Score</span>
 			</Box>
-			<chakra.ol aria-label="Top 10 scores" listStyle="none">
+			<List.Root as="ol" variant="plain" gap="0" aria-label="Top 10 scores">
 				{topScores.entries.map((entry, index) => (
 					<LeaderboardRow key={entry.id} entry={entry} rank={index + 1} />
 				))}
-			</chakra.ol>
+			</List.Root>
 		</VStack>
 	);
 }

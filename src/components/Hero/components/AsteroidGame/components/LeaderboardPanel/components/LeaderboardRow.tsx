@@ -1,6 +1,6 @@
 "use client";
 
-import { chakra, Text, useSlotRecipe } from "@chakra-ui/react";
+import { List, Text, useSlotRecipe } from "@chakra-ui/react";
 import type { LeaderboardEntry } from "@/helpers/leaderboard/leaderboardEntry";
 import { leaderboardPanelRecipe } from "@/theme/recipes/leaderboardPanel";
 import { leaderboardRowRecipe } from "@/theme/recipes/leaderboardRow";
@@ -19,7 +19,7 @@ export function LeaderboardRow({ entry, rank }: LeaderboardRowProps) {
 	});
 
 	return (
-		<chakra.li css={panel.row}>
+		<List.Item css={panel.row}>
 			<Text as="span" css={styles.rank}>
 				{String(rank).padStart(2, "0")}
 			</Text>
@@ -29,6 +29,6 @@ export function LeaderboardRow({ entry, rank }: LeaderboardRowProps) {
 			<Text as="span" css={styles.score}>
 				{entry.score.toLocaleString("en-US")}
 			</Text>
-		</chakra.li>
+		</List.Item>
 	);
 }
