@@ -74,6 +74,13 @@ export function fakeIntersectionObserver() {
 	};
 }
 
+export function fakeFieldSize(width: number, height: number) {
+	vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(width);
+	vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(
+		height,
+	);
+}
+
 export function switchPageVisibility(visibilityState: DocumentVisibilityState) {
 	vi.spyOn(document, "visibilityState", "get").mockReturnValue(visibilityState);
 	document.dispatchEvent(new Event("visibilitychange"));

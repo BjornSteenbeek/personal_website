@@ -6,6 +6,8 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
+import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
@@ -13,6 +15,7 @@ import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { heroLinkRecipe } from "@/theme/recipes/heroLink";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
+import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
@@ -58,17 +61,20 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			asteroidField: asteroidFieldRecipe,
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
 			footerLink: footerLinkRecipe,
 			headerBar: headerBarRecipe,
 			heroLink: heroLinkRecipe,
+			hudButton: hudButtonRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
 		},
 		slotRecipes: {
+			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
 		},

@@ -1,7 +1,19 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { Hero } from "@/components/Hero/Hero";
+import {
+	fakeAnimationFrames,
+	fakeFieldSize,
+	fakeReducedMotionPreference,
+} from "@/components/Hero/helpers/fakeBrowser";
 
 function renderHero() {
 	render(
@@ -21,7 +33,20 @@ beforeEach(() => {
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
 });
+
+function asteroidStatus() {
+	return screen.getByTestId("asteroid-status");
+}
+
+function asteroidCanvas() {
+	const canvas = screen.getByTestId("asteroid-field").querySelector("canvas");
+	if (!canvas) {
+		throw new Error("The asteroid field has no canvas");
+	}
+	return canvas;
+}
 
 describe("Hero", () => {
 	it("introduces Björn with the eyebrow, heading and intro text", () => {
@@ -81,5 +106,124 @@ describe("Hero", () => {
 			blackHole.compareDocumentPosition(content) &
 				Node.DOCUMENT_POSITION_FOLLOWING,
 		).toBeTruthy();
+	});
+
+	it("lets the asteroids drift in front of the black hole and behind the content", () => {
+		const hero = renderHero();
+
+		const blackHole = within(hero).getByTestId("hero-black-hole");
+		const asteroidField = within(hero).getByTestId("asteroid-field");
+		const content = within(hero).getByRole("heading", { level: 1 });
+
+		expect(
+			blackHole.compareDocumentPosition(asteroidField) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+		expect(
+			asteroidField.compareDocumentPosition(content) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+	});
+
+	describe("asteroid counters", () => {
+		beforeEach(() => {
+			fakeReducedMotionPreference(false);
+			fakeFieldSize(1440, 860);
+		});
+
+		it("starts both counters at 000 with the hint", () => {
+			renderHero();
+
+			expect(asteroidStatus().textContent).toContain("Rocks broken 000");
+			expect(asteroidStatus().textContent).toContain("Lost to the void 000");
+			expect(asteroidStatus().textContent).toContain(
+				"Click a rock to break it",
+			);
+		});
+
+		it("counts every rock broken", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			renderHero();
+
+			fireEvent.pointerDown(asteroidCanvas(), { clientX: 144, clientY: 86 });
+			fireEvent.pointerDown(asteroidCanvas(), { clientX: 144, clientY: 86 });
+
+			expect(asteroidStatus().textContent).toContain("Rocks broken 002");
+		});
+
+		it("counts every rock lost to the void", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0);
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			act(() => runFrames(1));
+
+			expect(asteroidStatus().textContent).toContain("Lost to the void 009");
+		});
+	});
+
+	describe("pause button", () => {
+		beforeEach(() => {
+			fakeFieldSize(1440, 860);
+		});
+
+		function pauseButton() {
+			return screen.getByRole("button", { name: /asteroids/ });
+		}
+
+		it("starts running for visitors who do not prefer reduced motion", () => {
+			fakeReducedMotionPreference(false);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			expect(pauseButton().textContent).toBe("Pause asteroids");
+			expect(pauseButton().getAttribute("aria-pressed")).toBe("false");
+			expect(pendingFrameCount()).toBe(2);
+		});
+
+		it("pauses both the asteroids and the black hole, and resumes them", () => {
+			fakeReducedMotionPreference(false);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(pauseButton());
+
+			expect(pauseButton().textContent).toBe("Resume asteroids");
+			expect(pauseButton().getAttribute("aria-pressed")).toBe("true");
+			expect(pendingFrameCount()).toBe(0);
+
+			fireEvent.click(pauseButton());
+
+			expect(pauseButton().textContent).toBe("Pause asteroids");
+			expect(pendingFrameCount()).toBe(2);
+		});
+
+		it("asks to resume and ignores clicks on rocks while paused", () => {
+			fakeReducedMotionPreference(false);
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			renderHero();
+
+			fireEvent.click(pauseButton());
+			fireEvent.pointerDown(asteroidCanvas(), { clientX: 144, clientY: 86 });
+
+			expect(asteroidStatus().textContent).toContain("Rocks broken 000");
+			expect(asteroidStatus().textContent).toContain("Resume");
+			expect(asteroidStatus().textContent).not.toContain(
+				"Click a rock to break it",
+			);
+		});
+
+		it("starts paused for visitors who prefer reduced motion", () => {
+			fakeReducedMotionPreference(true);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			expect(pauseButton().textContent).toBe("Resume asteroids");
+			expect(pendingFrameCount()).toBe(0);
+
+			fireEvent.click(pauseButton());
+
+			expect(pendingFrameCount()).toBe(2);
+		});
 	});
 });

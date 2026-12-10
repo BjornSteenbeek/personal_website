@@ -7,7 +7,7 @@ import {
 	type PaintBlackHole,
 	paintNothing,
 } from "@/components/Hero/components/BlackHole/helpers/createBlackHolePainter";
-import { startAnimationLoop } from "@/components/Hero/components/BlackHole/helpers/startAnimationLoop";
+import { startAnimationLoop } from "@/components/Hero/helpers/startAnimationLoop";
 
 type BlackHoleAnimation = {
 	width: number;

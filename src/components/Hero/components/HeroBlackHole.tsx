@@ -1,14 +1,21 @@
 "use client";
 
 import { Box, useSlotRecipe } from "@chakra-ui/react";
+import type { RefObject } from "react";
 import { BlackHole } from "@/components/Hero/components/BlackHole/BlackHole";
 import { heroRecipe } from "@/theme/recipes/hero";
 
-export function HeroBlackHole() {
+type HeroBlackHoleProps = {
+	anchorRef: RefObject<HTMLDivElement | null>;
+	isPaused: boolean;
+};
+
+export function HeroBlackHole({ anchorRef, isPaused }: HeroBlackHoleProps) {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
 
 	return (
 		<Box
+			ref={anchorRef}
 			data-testid="hero-black-hole"
 			position="absolute"
 			left={{ base: "50%", md: "78%" }}
@@ -23,7 +30,7 @@ export function HeroBlackHole() {
 				css={styles.glow}
 			/>
 			<Box position="absolute" transform="translate(-50%, -50%)">
-				<BlackHole />
+				<BlackHole isPaused={isPaused} />
 			</Box>
 		</Box>
 	);
