@@ -35,6 +35,8 @@ export const flareRamp = {
 	900: "#260704",
 } as const;
 
+export const deepSpace = "#050506";
+
 export const successGreen = "#3DD68C";
 export const infoBlue = "#5AB8FF";
 

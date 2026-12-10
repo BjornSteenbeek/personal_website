@@ -1,5 +1,6 @@
 import { defineSemanticTokens, defineTokens } from "@chakra-ui/react";
 import {
+	deepSpace,
 	flareRamp,
 	infoBlue,
 	solarRamp,
@@ -24,6 +25,7 @@ export const semanticColorTokens = defineSemanticTokens.colors({
 		canvas: { value: "{colors.void.950}" },
 		surface: { value: "{colors.void.900}" },
 		raised: { value: "{colors.void.850}" },
+		deep: { value: deepSpace },
 		header: { value: "{colors.flare.900}" },
 	},
 	border: {

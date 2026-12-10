@@ -6,6 +6,7 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { aboutMeRecipe } from "@/theme/recipes/aboutMe";
 import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
@@ -21,8 +22,12 @@ import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { leaderboardPanelRecipe } from "@/theme/recipes/leaderboardPanel";
 import { leaderboardRowRecipe } from "@/theme/recipes/leaderboardRow";
+import { loadoutCardRecipe } from "@/theme/recipes/loadoutCard";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { panelButtonRecipe } from "@/theme/recipes/panelButton";
+import { portraitRecipe } from "@/theme/recipes/portrait";
+import { portraitCornerRecipe } from "@/theme/recipes/portraitCorner";
+import { profileLinkRecipe } from "@/theme/recipes/profileLink";
 import { roundOverRecipe } from "@/theme/recipes/roundOver";
 import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
@@ -81,15 +86,20 @@ const eventHorizonConfig = defineConfig({
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
 			panelButton: panelButtonRecipe,
+			portraitCorner: portraitCornerRecipe,
+			profileLink: profileLinkRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
 		},
 		slotRecipes: {
+			aboutMe: aboutMeRecipe,
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
 			leaderboardPanel: leaderboardPanelRecipe,
 			leaderboardRow: leaderboardRowRecipe,
+			loadoutCard: loadoutCardRecipe,
+			portrait: portraitRecipe,
 			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
 			textField: textFieldRecipe,
