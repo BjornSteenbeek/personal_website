@@ -116,6 +116,8 @@ After a merge to `main`, the `Release` workflow (`.github/workflows/release.yml`
 
 The production container reads `DATABASE_URL`, applies the pending migrations and then starts the site on port 3000. It stops with an error when `DATABASE_URL` is missing or a migration fails.
 
+The production container also needs `LEADERBOARD_IP_HASH_SECRET`: a long random string (for example from `openssl rand -hex 32`). The leaderboard stores a keyed hash of each player's IP address made with this secret, never the IP address itself, to allow one saved score per IP address every 30 seconds. Without it, saving a score fails; the rest of the site keeps working. Keep the secret the same between deploys, or the 30-second limit starts over.
+
 The dispatch needs the repository secret `PROXY_DEPLOY_DISPATCH_TOKEN`: a fine-grained personal access token with access to only `personal_traefik_proxy` and the **Contents: Read and write** permission, which is what GitHub requires to send `repository_dispatch` events.
 
 ## Working with issues

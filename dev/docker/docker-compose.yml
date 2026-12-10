@@ -12,6 +12,7 @@ services:
       - "127.0.0.1:${APP_HOST_PORT:-3000}:3000"
     environment:
       DATABASE_URL: postgres://personal_site:personal_site@postgres:5432/personal_site
+      LEADERBOARD_IP_HASH_SECRET: local-development-only
     depends_on:
       postgres:
         condition: service_healthy
