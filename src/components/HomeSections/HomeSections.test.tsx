@@ -7,6 +7,13 @@ vi.mock("@/components/HomeSections/components/DevlogPosts/DevlogPosts", () => ({
 	DevlogPosts: () => <p>Latest devlog posts</p>,
 }));
 
+vi.mock(
+	"@/components/HomeSections/components/AboutMe/AboutMeWithCommitStats",
+	() => ({
+		AboutMeWithCommitStats: () => <p>About me with commit stats</p>,
+	}),
+);
+
 function renderHomeSections() {
 	render(
 		<ChakraProvider>
@@ -63,13 +70,16 @@ describe("HomeSections", () => {
 		).toBeDefined();
 	});
 
-	it("keeps the placeholder in the about section", () => {
+	it("shows the about me content instead of a placeholder", () => {
 		renderHomeSections();
 
 		const section = screen.getByRole("region", {
 			name: "Hi, I'm Björn Steenbeek",
 		});
 
-		expect(within(section).getByText("Content coming soon")).toBeDefined();
+		expect(
+			within(section).getByText("About me with commit stats"),
+		).toBeDefined();
+		expect(within(section).queryByText("Content coming soon")).toBeNull();
 	});
 });

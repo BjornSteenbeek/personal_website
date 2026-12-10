@@ -38,6 +38,8 @@ describe("Event Horizon component styles", () => {
 		"iconButton",
 		"navLink",
 		"panelButton",
+		"portraitCorner",
+		"profileLink",
 		"siteFooter",
 		"siteHeader",
 	])("defines the %s recipe", (recipeName) => {
@@ -45,10 +47,15 @@ describe("Event Horizon component styles", () => {
 	});
 
 	it.each([
+		"aboutMe",
+		"commitStat",
+		"currentlyCard",
 		"hero",
 		"homeSection",
 		"leaderboardPanel",
 		"leaderboardRow",
+		"loadoutCard",
+		"portrait",
 		"roundOver",
 		"scoreAttackHud",
 		"textField",

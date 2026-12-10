@@ -138,6 +138,17 @@ The production container reads `DATABASE_URL`, applies the pending migrations, r
 
 The production container also needs `LEADERBOARD_IP_HASH_SECRET`: a long random string (for example from `openssl rand -hex 32`). The leaderboard stores a keyed hash of each player's IP address made with this secret, never the IP address itself, to allow one saved score per IP address every 30 seconds. Without it, saving a score fails; the rest of the site keeps working. Keep the secret the same between deploys, or the 30-second limit starts over.
 
+The commit stats in the about section are read with a read-only token per account. Each token is optional: an account without a token is left out of the count, and without any token the stats show a dash. When a configured account can't be read, the stats show a dash too, instead of a total that is too low. The answers are cached for a day.
+
+- `GITHUB_PERSONAL_TOKEN`: a fine-grained personal access token of `BjornSteenbeek`, so private repositories such as `space_horror_game_3d` count too. Set **Resource owner** to `BjornSteenbeek` and **Repository access** to **All repositories**; only then does GitHub show the repository permissions. Under **Permissions**, choose **Add permissions** → **Contents** → **Read-only**.
+- `GITHUB_ENRISE_TOKEN`: the same kind of token for `bjornsteenbeekEnrise`, with the organisation that owns the work repositories as **Resource owner**. The organisation may have to approve the token, and a fine-grained token reaches only one organisation.
+- `GITLAB_COM_TOKEN`: a fine-grained personal access token of `bjornsteenbeek` on gitlab.com. Under **Add resource permissions**, open the **User** tab and give **Event** and **User** the **Read** permission. **Group and project access** isn't needed. A legacy token with the `read_api` scope works too, but can read more.
+- `GITLAB_ENRISE_TOKEN`: the same kind of token on gitlab.enrise.com. When that GitLab has no fine-grained tokens, use a legacy token with the `read_api` scope.
+
+GitLab counts the commits in your push events, and GitLab keeps events for about three years, so older GitLab work isn't counted.
+
+For local development, put the tokens in `.env.local`, which git ignores.
+
 The dispatch needs the repository secret `PROXY_DEPLOY_DISPATCH_TOKEN`: a fine-grained personal access token with access to only `personal_traefik_proxy` and the **Contents: Read and write** permission, which is what GitHub requires to send `repository_dispatch` events.
 
 ## Working with issues

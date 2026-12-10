@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import { AboutMeWithCommitStats } from "@/components/HomeSections/components/AboutMe/AboutMeWithCommitStats";
 import { DevlogPosts } from "@/components/HomeSections/components/DevlogPosts/DevlogPosts";
 import {
 	HomeSection,
@@ -14,6 +15,7 @@ const sectionComponents: Record<string, ComponentType<HomeSectionProps>> = {
 
 const sectionContents: Record<string, ReactNode> = {
 	devlog: <DevlogPosts />,
+	about: <AboutMeWithCommitStats />,
 };
 
 export function HomeSections() {
