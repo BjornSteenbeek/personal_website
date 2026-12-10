@@ -11,8 +11,7 @@ import {
 } from "@/components/Hero/components/AsteroidField/helpers/breakAsteroid";
 import type { AsteroidSceneControls } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidFieldAnimation";
 
-const fingerPadding = 14;
-const mousePadding = 4;
+const hitPadding = 4;
 const hoverPadding = 2;
 
 function pointOnCanvas(
@@ -67,9 +66,7 @@ export function useAsteroidPointer(
 		if (isPaused || !current || !point) {
 			return;
 		}
-		const padding =
-			event.pointerType === "touch" ? fingerPadding : mousePadding;
-		const target = findAsteroidAt(current.field, point, padding);
+		const target = findAsteroidAt(current.field, point, hitPadding);
 		if (!target) {
 			return;
 		}

@@ -99,6 +99,23 @@ describe("AsteroidField", () => {
 		expect(onRockBroken).toHaveBeenCalledWith("large");
 	});
 
+	it("gives a finger the same reach around a rock as a mouse", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.1);
+		const { onRockBroken } = renderAsteroidField();
+		const justOutOfReach = { clientX: 144 + 48, clientY: 86 };
+
+		fireEvent.pointerDown(fieldCanvas(), {
+			...justOutOfReach,
+			pointerType: "touch",
+		});
+		fireEvent.pointerDown(fieldCanvas(), {
+			...justOutOfReach,
+			pointerType: "mouse",
+		});
+
+		expect(onRockBroken).not.toHaveBeenCalled();
+	});
+
 	it("leaves the field alone when the pointer misses every rock", () => {
 		vi.spyOn(Math, "random").mockReturnValue(0.1);
 		const { paintedFrames, onRockBroken } = renderAsteroidField();
