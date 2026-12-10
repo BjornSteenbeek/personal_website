@@ -5,10 +5,7 @@ export const timelineTagRecipe = defineRecipe({
 	base: {
 		display: "inline-flex",
 		alignItems: "center",
-		height: "24px",
-		paddingX: "2.5",
 		borderRadius: "full",
-		fontSize: "12px",
 		fontWeight: "500",
 		whiteSpace: "nowrap",
 	},
@@ -18,5 +15,28 @@ export const timelineTagRecipe = defineRecipe({
 			gameDev: { bg: "tag.game-dev/12", color: "tag.game-dev" },
 			education: { bg: "tag.education/12", color: "tag.education" },
 		},
+		size: {
+			entry: {
+				height: "24px",
+				paddingX: "2.5",
+				fontSize: "12px",
+			},
+			legend: {
+				gap: "2",
+				height: "28px",
+				paddingX: "3",
+				fontSize: "13px",
+				_before: {
+					content: '""',
+					width: "7px",
+					height: "7px",
+					borderRadius: "full",
+					bg: "currentColor",
+				},
+			},
+		},
+	},
+	defaultVariants: {
+		size: "entry",
 	},
 });

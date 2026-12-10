@@ -40,12 +40,7 @@ describe("TimelinePanel", () => {
 			"A space horror game in 3D. Follow along in the devlog.",
 			"Game dev",
 		],
-		[
-			1,
-			"NOW",
-			"Building web applications with TypeScript and PHP.",
-			"Work",
-		],
+		[1, "NOW", "Building web applications with TypeScript and PHP.", "Work"],
 		[2, "2023", "Graduated in HBO-ICT at Windesheim.", "Education"],
 		[3, "2022", "Made a game together with other students.", "Education"],
 		[
@@ -54,13 +49,16 @@ describe("TimelinePanel", () => {
 			"Explored many different workplaces, and learned Unity by making small games such as Pong and Frogger and building game systems.",
 			"Work",
 		],
-	])("shows milestone %i with period %s, its text and tag %s", (index, period, text, tag) => {
-		const item = within(renderMilestoneItems()[index]);
+	])(
+		"shows milestone %i with period %s, its text and tag %s",
+		(index, period, text, tag) => {
+			const item = within(renderMilestoneItems()[index]);
 
-		expect(item.getByText(period)).toBeDefined();
-		expect(item.getByText(text)).toBeDefined();
-		expect(item.getByText(tag)).toBeDefined();
-	});
+			expect(item.getByText(period)).toBeDefined();
+			expect(item.getByText(text)).toBeDefined();
+			expect(item.getByText(tag)).toBeDefined();
+		},
+	);
 
 	it("connects the dots with a line that stops at the last milestone", () => {
 		const items = renderMilestoneItems();

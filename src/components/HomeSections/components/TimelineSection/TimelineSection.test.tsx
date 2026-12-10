@@ -33,4 +33,29 @@ describe("TimelineSection", () => {
 			within(section).getByRole("list", { name: "Milestones" }),
 		).toBeDefined();
 	});
+
+	it("shows a legend with the Work, Game dev and Education tags", () => {
+		renderTimelineSection();
+
+		const legend = screen.getByRole("list", { name: "Tags" });
+		const tags = within(legend)
+			.getAllByRole("listitem")
+			.map((tag) => tag.textContent);
+
+		expect(tags).toEqual(["Work", "Game dev", "Education"]);
+	});
+
+	it("links to the full timeline on LinkedIn in a new tab", () => {
+		renderTimelineSection();
+
+		const link = screen.getByRole("link", {
+			name: "Full timeline on LinkedIn (opens in a new tab)",
+		});
+
+		expect(link.getAttribute("href")).toBe(
+			"https://www.linkedin.com/in/bj%C3%B6rn-steenbeek/",
+		);
+		expect(link.getAttribute("target")).toBe("_blank");
+		expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+	});
 });

@@ -30,6 +30,7 @@ import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { textFieldRecipe } from "@/theme/recipes/textField";
 import { timelineCornerRecipe } from "@/theme/recipes/timelineCorner";
 import { timelineEntryRecipe } from "@/theme/recipes/timelineEntry";
+import { timelineLinkRecipe } from "@/theme/recipes/timelineLink";
 import { timelinePanelRecipe } from "@/theme/recipes/timelinePanel";
 import { timelineTagRecipe } from "@/theme/recipes/timelineTag";
 import { shadowTokens } from "@/theme/shadows";
@@ -88,6 +89,7 @@ const eventHorizonConfig = defineConfig({
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
 			timelineCorner: timelineCornerRecipe,
+			timelineLink: timelineLinkRecipe,
 			timelinePanel: timelinePanelRecipe,
 			timelineTag: timelineTagRecipe,
 		},
