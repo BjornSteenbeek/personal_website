@@ -30,9 +30,12 @@ export function fakeAnimationFrames() {
 		pendingFrames.delete(requestId);
 	});
 
-	function runFrames(frameCount: number) {
+	function runFrames(
+		frameCount: number,
+		millisecondsPerFrame = frameDurationInMilliseconds,
+	) {
 		for (let frame = 0; frame < frameCount; frame++) {
-			clock.now += frameDurationInMilliseconds;
+			clock.now += millisecondsPerFrame;
 			const callbacks = [...pendingFrames.values()];
 			pendingFrames.clear();
 			for (const callback of callbacks) {

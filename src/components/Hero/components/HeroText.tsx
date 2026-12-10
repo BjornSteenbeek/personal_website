@@ -1,13 +1,28 @@
 "use client";
 
-import { Heading, Stack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
+import {
+	Heading,
+	Stack,
+	Text,
+	useRecipe,
+	useSlotRecipe,
+	VStack,
+} from "@chakra-ui/react";
 import { ArrowRightIcon } from "@/components/Hero/components/ArrowRightIcon";
 import { HeroLink } from "@/components/Hero/components/HeroLink";
 import { heroIntroduction } from "@/components/Hero/helpers/heroIntroduction";
 import { heroRecipe } from "@/theme/recipes/hero";
+import { heroTextRecipe } from "@/theme/recipes/heroText";
 
-export function HeroText() {
+type HeroTextProps = {
+	isAway: boolean;
+};
+
+export function HeroText({ isAway }: HeroTextProps) {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
+	const placement = useRecipe({ recipe: heroTextRecipe })({
+		placement: isAway ? "away" : "shown",
+	});
 
 	return (
 		<VStack
@@ -19,6 +34,10 @@ export function HeroText() {
 			gap="22px"
 			maxWidth="600px"
 			paddingY="14"
+			data-testid="hero-text"
+			aria-hidden={isAway}
+			inert={isAway}
+			css={placement}
 		>
 			<Text css={styles.eyebrow}>
 				Fullstack developer by day · Game developer at night

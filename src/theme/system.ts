@@ -11,13 +11,18 @@ import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
+import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { heroLinkRecipe } from "@/theme/recipes/heroLink";
+import { heroTextRecipe } from "@/theme/recipes/heroText";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
+import { panelButtonRecipe } from "@/theme/recipes/panelButton";
+import { roundOverRecipe } from "@/theme/recipes/roundOver";
+import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { shadowTokens } from "@/theme/shadows";
@@ -65,11 +70,14 @@ const eventHorizonConfig = defineConfig({
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
 			footerLink: footerLinkRecipe,
+			gamePanel: gamePanelRecipe,
 			headerBar: headerBarRecipe,
 			heroLink: heroLinkRecipe,
+			heroText: heroTextRecipe,
 			hudButton: hudButtonRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,
+			panelButton: panelButtonRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
 		},
@@ -77,6 +85,8 @@ const eventHorizonConfig = defineConfig({
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
+			roundOver: roundOverRecipe,
+			scoreAttackHud: scoreAttackHudRecipe,
 		},
 	},
 });

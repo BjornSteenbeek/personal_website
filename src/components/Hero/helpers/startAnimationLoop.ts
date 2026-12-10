@@ -1,7 +1,8 @@
-const longestFrameStepInSeconds = 0.05;
+const smoothFrameStepInSeconds = 0.05;
 
 export function startAnimationLoop(
 	onFrame: (secondsSinceLastFrame: number) => void,
+	longestFrameStepInSeconds = smoothFrameStepInSeconds,
 ) {
 	const loop = {
 		frameRequest: 0,

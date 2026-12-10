@@ -19,7 +19,20 @@ export type AsteroidField = FieldSize & {
 	secondsUntilNextSpawn: number;
 };
 
-export const asteroidsInField = 9;
+export type FieldPace = {
+	asteroidCount: number;
+	secondsBetweenSpawns: number;
+};
+
+export const idlePace: FieldPace = {
+	asteroidCount: 9,
+	secondsBetweenSpawns: 0.9,
+};
+
+export const roundPace: FieldPace = {
+	asteroidCount: 14,
+	secondsBetweenSpawns: 0.35,
+};
 
 export function addAsteroid(
 	field: AsteroidField,
@@ -53,7 +66,7 @@ export function createAsteroidField(
 		nextAsteroidId: 1,
 		secondsUntilNextSpawn: 0,
 	};
-	return Array.from({ length: asteroidsInField }).reduce<AsteroidField>(
+	return Array.from({ length: idlePace.asteroidCount }).reduce<AsteroidField>(
 		(field) =>
 			addAsteroid(field, "large", () => placeInside(size, random), random),
 		emptyField,

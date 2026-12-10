@@ -31,17 +31,20 @@ describe("Event Horizon component styles", () => {
 		"blackHole",
 		"blackHoleMark",
 		"footerLink",
+		"gamePanel",
 		"headerBar",
 		"heroLink",
+		"heroText",
 		"iconButton",
 		"navLink",
+		"panelButton",
 		"siteFooter",
 		"siteHeader",
 	])("defines the %s recipe", (recipeName) => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
-	it.each(["hero", "homeSection"])(
+	it.each(["hero", "homeSection", "roundOver", "scoreAttackHud"])(
 		"defines the %s slot recipe",
 		(recipeName) => {
 			expect(system.getSlotRecipe(recipeName)).toBeDefined();

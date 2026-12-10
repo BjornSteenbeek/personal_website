@@ -1,6 +1,11 @@
 "use client";
 
 import { HStack, Text, useSlotRecipe } from "@chakra-ui/react";
+import { HudButton } from "@/components/Hero/components/AsteroidStatus/components/HudButton";
+import {
+	PlayIcon,
+	StopIcon,
+} from "@/components/Hero/components/AsteroidStatus/components/HudIcons";
 import { PauseButton } from "@/components/Hero/components/AsteroidStatus/components/PauseButton";
 import { formatCount } from "@/components/Hero/components/AsteroidStatus/helpers/formatCount";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
@@ -9,16 +14,33 @@ type AsteroidStatusProps = {
 	rocksBroken: number;
 	rocksSwallowed: number;
 	isPaused: boolean;
+	isPlaying: boolean;
 	onTogglePause: () => void;
+	onStartRound: () => void;
+	onStopRound: () => void;
 };
+
+function hintFor(isPaused: boolean, isPlaying: boolean) {
+	if (isPlaying) {
+		return "Break as many rocks as you can";
+	}
+	if (isPaused) {
+		return null;
+	}
+	return "Click a rock to break it";
+}
 
 export function AsteroidStatus({
 	rocksBroken,
 	rocksSwallowed,
 	isPaused,
+	isPlaying,
 	onTogglePause,
+	onStartRound,
+	onStopRound,
 }: AsteroidStatusProps) {
 	const styles = useSlotRecipe({ recipe: asteroidStatusRecipe })();
+	const hint = hintFor(isPaused, isPlaying);
 
 	return (
 		<HStack
@@ -44,11 +66,21 @@ export function AsteroidStatus({
 						{formatCount(rocksSwallowed)}
 					</Text>
 				</Text>
-				<Text css={styles.label}>
-					{isPaused ? "Resume" : "Click a rock to break it"}
-				</Text>
+				{hint && <Text css={styles.label}>{hint}</Text>}
 			</HStack>
-			<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
+			<HStack flexWrap="wrap" gap="2">
+				<HudButton
+					variant="solar"
+					pointerEvents="auto"
+					onClick={isPlaying ? onStopRound : onStartRound}
+				>
+					{isPlaying ? <StopIcon /> : <PlayIcon />}
+					{isPlaying ? "Stop round" : "Start game"}
+				</HudButton>
+				{!isPlaying && (
+					<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
+				)}
+			</HStack>
 		</HStack>
 	);
 }
