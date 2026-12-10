@@ -4,7 +4,6 @@ import type {
 } from "@/components/ui/BlackHole/helpers/blackHoleShape";
 
 const diskFadeOutTemperature = 0.18;
-const glowFadeStartShareOfEdgeDistance = 0.6;
 
 export function diskIntensity(
 	shape: BlackHoleShape,
@@ -54,17 +53,6 @@ export function haloIntensity(
 	return fade ** 1.5 * shimmer * (1 - (0.3 * offsetX) / distance);
 }
 
-function fadeTowardsEdge(shape: BlackHoleShape, point: PointOnBlackHole) {
-	const fadeLength =
-		shape.edgeDistance * (1 - glowFadeStartShareOfEdgeDistance);
-	const fade = (shape.edgeDistance - point.distance) / fadeLength;
-	return Math.min(1, Math.max(0, fade));
-}
-
 export function glowIntensity(shape: BlackHoleShape, point: PointOnBlackHole) {
-	const glow = Math.min(
-		0.24,
-		0.22 * (shape.shadowRadius / point.distance) ** 1.4,
-	);
-	return glow * fadeTowardsEdge(shape, point);
+	return Math.min(0.24, 0.22 * (shape.shadowRadius / point.distance) ** 1.4);
 }

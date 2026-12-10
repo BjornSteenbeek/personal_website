@@ -6,7 +6,6 @@ export type BlackHoleShape = {
 	outerDiskRadius: number;
 	photonRingWidth: number;
 	glowRadius: number;
-	edgeDistance: number;
 };
 
 export type PointOnBlackHole = {
@@ -32,7 +31,6 @@ export function measureBlackHole(
 		outerDiskRadius: shadowRadius * 4.6,
 		photonRingWidth: Math.max(2, shadowRadius * 0.07),
 		glowRadius: shadowRadius * 6.5,
-		edgeDistance: Math.min(width, height) / 2,
 	};
 }
 
