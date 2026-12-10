@@ -8,9 +8,9 @@ import {
 	useSlotRecipe,
 	VStack,
 } from "@chakra-ui/react";
-import { ArrowRightIcon } from "@/components/Hero/components/ArrowRightIcon";
 import { HeroLink } from "@/components/Hero/components/HeroLink";
 import { heroIntroduction } from "@/components/Hero/helpers/heroIntroduction";
+import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon/ArrowRightIcon";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { heroTextRecipe } from "@/theme/recipes/heroText";
 
