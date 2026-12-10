@@ -67,6 +67,9 @@ describe("Event Horizon semantic colour tokens", () => {
 		["status.danger", "{colors.flare.600}"],
 		["status.success", "#3DD68C"],
 		["status.info", "#5AB8FF"],
+		["tag.work", "#5AB8FF"],
+		["tag.game-dev", "{colors.solar.400}"],
+		["tag.education", "#3DD68C"],
 	])("%s points to %s", (path, reference) => {
 		expect(semanticReference(path)).toBe(reference);
 	});

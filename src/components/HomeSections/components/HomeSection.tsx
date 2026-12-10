@@ -1,13 +1,29 @@
 "use client";
 
-import { Box, Heading, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
+import {
+	Box,
+	Heading,
+	Stack,
+	Text,
+	useSlotRecipe,
+	VStack,
+} from "@chakra-ui/react";
 import type { ReactNode } from "react";
+import {
+	type HomeSectionLayout,
+	homeSectionLayouts,
+} from "@/components/HomeSections/helpers/homeSectionLayouts";
 import type { SectionIntroduction } from "@/components/HomeSections/helpers/sectionIntroductions";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 
-type HomeSectionProps = SectionIntroduction & {
+export type HomeSectionProps = SectionIntroduction & {
 	id: string;
 	children?: ReactNode;
+};
+
+type HomeSectionWithContentProps = HomeSectionProps & {
+	layout?: HomeSectionLayout;
+	introductionExtras?: ReactNode;
 };
 
 export function HomeSection({
@@ -15,15 +31,18 @@ export function HomeSection({
 	eyebrow,
 	title,
 	introduction,
+	layout = "stacked",
+	introductionExtras,
 	children,
-}: HomeSectionProps) {
+}: HomeSectionWithContentProps) {
 	const styles = useSlotRecipe({ recipe: homeSectionRecipe })();
+	const layoutProps = homeSectionLayouts[layout];
 	const titleId = `${id}-title`;
 
 	return (
 		<Box as="section" id={id} aria-labelledby={titleId} css={styles.root}>
-			<VStack alignItems="stretch" gap="10">
-				<VStack alignItems="flex-start" gap="3" maxWidth="620px">
+			<Stack {...layoutProps.body}>
+				<VStack alignItems="flex-start" gap="3" {...layoutProps.heading}>
 					<Text css={styles.eyebrow}>{eyebrow}</Text>
 					<Heading as="h2" id={titleId} css={styles.title}>
 						{title}
@@ -31,9 +50,12 @@ export function HomeSection({
 					{introduction && (
 						<Text css={styles.introduction}>{introduction}</Text>
 					)}
+					{introductionExtras}
 				</VStack>
-				{children ?? <Box css={styles.placeholder}>Content coming soon</Box>}
-			</VStack>
+				<Box {...layoutProps.content}>
+					{children ?? <Box css={styles.placeholder}>Content coming soon</Box>}
+				</Box>
+			</Stack>
 		</Box>
 	);
 }

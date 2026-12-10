@@ -52,14 +52,24 @@ describe("HomeSections", () => {
 		expect(within(devlogSection).queryByText("Content coming soon")).toBeNull();
 	});
 
-	it.each(["The road so far", "Hi, I'm Björn Steenbeek"])(
-		"keeps the placeholder in the %s section",
-		(title) => {
-			renderHomeSections();
+	it("shows the milestones instead of a placeholder in the timeline section", () => {
+		renderHomeSections();
 
-			const section = screen.getByRole("region", { name: title });
+		const section = screen.getByRole("region", { name: "The road so far" });
 
-			expect(within(section).getByText("Content coming soon")).toBeDefined();
-		},
-	);
+		expect(within(section).queryByText("Content coming soon")).toBeNull();
+		expect(
+			within(section).getByRole("list", { name: "Milestones" }),
+		).toBeDefined();
+	});
+
+	it("keeps the placeholder in the about section", () => {
+		renderHomeSections();
+
+		const section = screen.getByRole("region", {
+			name: "Hi, I'm Björn Steenbeek",
+		});
+
+		expect(within(section).getByText("Content coming soon")).toBeDefined();
+	});
 });
