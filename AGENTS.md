@@ -48,11 +48,11 @@ The website is a [Next.js](https://nextjs.org) app (App Router, TypeScript) with
 Always run commands through the Taskfile (`./Taskfile`). Node.js, npm and every check run inside the app container, never on the host, so everyone uses the same versions:
 
 - `./Taskfile start` / `./Taskfile stop`: start / stop the development environment at `http://bjornsteenbeek.local`
-- `./Taskfile update`: install the npm packages and apply the database migrations
+- `./Taskfile update`: install the npm packages, apply the database migrations and run the pending seeders
 - `./Taskfile lint`: fix with Biome and check the TypeScript types
 - `./Taskfile test`: run the tests once with Vitest
 - `./Taskfile db:generate --name <name>` / `./Taskfile db:migrate`: generate / apply Drizzle migrations
-- `./Taskfile db:seed`: fill the local database with example content
+- `./Taskfile db:examples`: fill the local database with example content
 - `./Taskfile dc exec app <command>`: run anything else in the app container, such as `npm install <package>`
 - `./Taskfile help`: list every task
 
