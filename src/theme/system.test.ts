@@ -31,6 +31,7 @@ describe("Event Horizon component styles", () => {
 		"blackHole",
 		"blackHoleMark",
 		"footerLink",
+		"gamePanel",
 		"headerBar",
 		"heroLink",
 		"heroText",

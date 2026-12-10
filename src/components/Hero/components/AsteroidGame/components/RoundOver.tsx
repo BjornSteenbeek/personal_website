@@ -2,6 +2,7 @@
 
 import { chakra, HStack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
 import { useEffect, useRef } from "react";
+import { GamePanel } from "@/components/Hero/components/AsteroidGame/components/GamePanel";
 import { formatScore } from "@/components/Hero/components/AsteroidGame/helpers/formatScore";
 import { panelButtonRecipe } from "@/theme/recipes/panelButton";
 import { roundOverRecipe } from "@/theme/recipes/roundOver";
@@ -36,18 +37,14 @@ export function RoundOver({
 	}, []);
 
 	return (
-		<VStack
+		<GamePanel
+			variant="alert"
 			role="dialog"
 			aria-labelledby="round-over-title"
-			position="absolute"
 			top="50%"
-			left="0"
 			transform="translateY(-50%)"
-			width="min(440px, 100%)"
 			pointerEvents="auto"
-			alignItems="stretch"
 			gap="18px"
-			css={styles.root}
 		>
 			<Text id="round-over-title" css={styles.title}>
 				Time's up
@@ -62,6 +59,6 @@ export function RoundOver({
 				</PanelButton>
 				<PanelButton onClick={onBackToSite}>Back to the site</PanelButton>
 			</HStack>
-		</VStack>
+		</GamePanel>
 	);
 }

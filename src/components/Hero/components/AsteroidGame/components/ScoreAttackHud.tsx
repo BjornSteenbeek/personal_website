@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, HStack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
+import { GamePanel } from "@/components/Hero/components/AsteroidGame/components/GamePanel";
 import { formatScore } from "@/components/Hero/components/AsteroidGame/helpers/formatScore";
 import {
 	comboMultiplier,
@@ -24,18 +25,14 @@ export function ScoreAttackHud({ round }: ScoreAttackHudProps) {
 	const timeLeftShare = (round.secondsLeft / roundLengthInSeconds) * 100;
 
 	return (
-		<VStack
+		<GamePanel
+			variant="hud"
 			role="group"
 			aria-label="Score attack"
 			data-testid="score-attack-hud"
-			position="absolute"
 			top={{ base: "auto", md: "7" }}
 			bottom={{ base: "4", md: "auto" }}
-			left="0"
-			width="min(340px, 100%)"
-			alignItems="stretch"
 			gap="3.5"
-			css={styles.root}
 		>
 			<HStack justifyContent="space-between" minHeight="26px">
 				<Text css={styles.label}>Score</Text>
@@ -54,6 +51,6 @@ export function ScoreAttackHud({ round }: ScoreAttackHudProps) {
 			<Text css={styles.hint}>
 				Large 20 · Medium 50 · Small 100. Quick hits build a combo.
 			</Text>
-		</VStack>
+		</GamePanel>
 	);
 }

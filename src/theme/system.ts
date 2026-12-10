@@ -11,6 +11,7 @@ import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
+import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { heroLinkRecipe } from "@/theme/recipes/heroLink";
@@ -69,6 +70,7 @@ const eventHorizonConfig = defineConfig({
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
 			footerLink: footerLinkRecipe,
+			gamePanel: gamePanelRecipe,
 			headerBar: headerBarRecipe,
 			heroLink: heroLinkRecipe,
 			heroText: heroTextRecipe,

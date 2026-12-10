@@ -3,7 +3,6 @@ import { defineSlotRecipe } from "@chakra-ui/react";
 export const scoreAttackHudRecipe = defineSlotRecipe({
 	className: "score-attack-hud",
 	slots: [
-		"root",
 		"label",
 		"combo",
 		"score",
@@ -13,14 +12,6 @@ export const scoreAttackHudRecipe = defineSlotRecipe({
 		"hint",
 	],
 	base: {
-		root: {
-			padding: "6",
-			borderRadius: "lg",
-			borderWidth: "1px",
-			borderColor: "void.700",
-			bg: "void.900/80",
-			backdropFilter: "blur(6px)",
-		},
 		label: {
 			textStyle: "label",
 			color: "text.muted",
