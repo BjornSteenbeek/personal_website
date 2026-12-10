@@ -8,7 +8,7 @@ import {
 	fakeIntersectionObserver,
 	fakeReducedMotionPreference,
 	switchPageVisibility,
-} from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
+} from "@/components/Hero/helpers/fakeBrowser";
 
 function renderAnimatedBlackHole() {
 	const { paintedFrames } = fakeCanvasContext();

@@ -6,7 +6,7 @@ import {
 	fakeAnimationFrames,
 	fakeCanvasContext,
 	fakeReducedMotionPreference,
-} from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
+} from "@/components/Hero/helpers/fakeBrowser";
 
 function renderBlackHole(isPaused: boolean) {
 	return render(

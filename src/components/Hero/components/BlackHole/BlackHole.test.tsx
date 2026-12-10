@@ -5,7 +5,7 @@ import {
 	BlackHole,
 	type BlackHoleProps,
 } from "@/components/Hero/components/BlackHole/BlackHole";
-import { fakeCanvasContext } from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
+import { fakeCanvasContext } from "@/components/Hero/helpers/fakeBrowser";
 
 function renderBlackHole(props: BlackHoleProps = {}) {
 	render(
