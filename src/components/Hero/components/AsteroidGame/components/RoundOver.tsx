@@ -3,6 +3,7 @@
 import { chakra, HStack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
 import { useEffect, useRef } from "react";
 import { GamePanel } from "@/components/Hero/components/AsteroidGame/components/GamePanel";
+import { SaveScore } from "@/components/Hero/components/AsteroidGame/components/SaveScore/SaveScore";
 import { formatScore } from "@/components/Hero/components/AsteroidGame/helpers/formatScore";
 import { panelButtonRecipe } from "@/theme/recipes/panelButton";
 import { roundOverRecipe } from "@/theme/recipes/roundOver";
@@ -53,6 +54,7 @@ export function RoundOver({
 				<Text css={styles.score}>{formatScore(score)}</Text>
 				<Text css={styles.verdict}>{verdictFor(score)}</Text>
 			</VStack>
+			{score > 0 && <SaveScore score={score} />}
 			<HStack flexWrap="wrap" gap="2" css={styles.actions}>
 				<PanelButton ref={playAgainRef} variant="solar" onClick={onPlayAgain}>
 					Play again

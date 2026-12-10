@@ -1,8 +1,8 @@
 import { and, asc, count, desc, eq, gt, lt, or, sql } from "drizzle-orm";
+import { leaderboardSize } from "../helpers/leaderboard/leaderboardSize";
 import { getDatabase } from "./index";
 import { leaderboard } from "./schema";
 
-export const leaderboardSize = 10;
 export const secondsBetweenSavesPerIp = 30;
 
 export type LeaderboardEntry = {

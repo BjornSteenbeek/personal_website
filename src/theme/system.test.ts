@@ -44,7 +44,7 @@ describe("Event Horizon component styles", () => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
-	it.each(["hero", "homeSection", "roundOver", "scoreAttackHud"])(
+	it.each(["hero", "homeSection", "roundOver", "scoreAttackHud", "textField"])(
 		"defines the %s slot recipe",
 		(recipeName) => {
 			expect(system.getSlotRecipe(recipeName)).toBeDefined();

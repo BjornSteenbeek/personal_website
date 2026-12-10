@@ -25,6 +25,7 @@ import { roundOverRecipe } from "@/theme/recipes/roundOver";
 import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
+import { textFieldRecipe } from "@/theme/recipes/textField";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -87,6 +88,7 @@ const eventHorizonConfig = defineConfig({
 			homeSection: homeSectionRecipe,
 			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
+			textField: textFieldRecipe,
 		},
 	},
 });

@@ -29,6 +29,16 @@ export const panelButtonRecipe = defineRecipe({
 				color: "text.primary",
 				_hover: { borderColor: "void.400" },
 			},
+			filled: {
+				height: "12",
+				paddingX: "5",
+				borderColor: "solar.400",
+				bg: "solar.400",
+				color: "void.950",
+				fontSize: "16px",
+				_hover: { bg: "solar.300", borderColor: "solar.300" },
+				_disabled: { opacity: "0.6", cursor: "progress" },
+			},
 		},
 	},
 	defaultVariants: {
