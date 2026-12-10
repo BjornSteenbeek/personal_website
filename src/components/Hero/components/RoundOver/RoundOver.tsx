@@ -44,6 +44,7 @@ export function RoundOver({
 			left="0"
 			transform="translateY(-50%)"
 			width="min(440px, 100%)"
+			pointerEvents="auto"
 			alignItems="stretch"
 			gap="18px"
 			css={styles.root}
