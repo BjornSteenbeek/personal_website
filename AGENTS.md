@@ -52,7 +52,7 @@ Always run commands through the Taskfile (`./Taskfile`). Node.js, npm and every 
 - `./Taskfile lint`: fix with Biome and check the TypeScript types
 - `./Taskfile test`: run the tests once with Vitest
 - `./Taskfile db:generate --name <name>` / `./Taskfile db:migrate`: generate / apply Drizzle migrations
-- `./Taskfile db:seed`: fill the local database with example content
+- `./Taskfile db:examples`: fill the local database with example content
 - `./Taskfile dc exec app <command>`: run anything else in the app container, such as `npm install <package>`
 - `./Taskfile help`: list every task
 
