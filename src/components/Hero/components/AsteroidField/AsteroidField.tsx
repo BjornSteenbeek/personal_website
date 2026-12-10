@@ -10,21 +10,30 @@ import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 
 const AsteroidCanvas = chakra("canvas", asteroidFieldRecipe);
 
+function aimOf(isPaused: boolean, isPointingAtRock: boolean) {
+	if (isPaused) {
+		return "paused";
+	}
+	return isPointingAtRock ? "rock" : "space";
+}
+
 type AsteroidFieldProps = {
 	holeAnchorRef: RefObject<HTMLElement | null>;
+	isPaused: boolean;
 	onRockBroken: () => void;
 	onRocksSwallowed: (swallowedCount: number) => void;
 };
 
 export function AsteroidField({
 	holeAnchorRef,
+	isPaused,
 	onRockBroken,
 	onRocksSwallowed,
 }: AsteroidFieldProps) {
 	const fieldRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const fieldSize = useFieldSize(fieldRef, holeAnchorRef);
-	const shouldAnimate = useShouldAnimate(fieldRef, false);
+	const shouldAnimate = useShouldAnimate(fieldRef, isPaused);
 	const scene = useAsteroidFieldAnimation(canvasRef, {
 		fieldSize,
 		pixelSize: 3,
@@ -34,7 +43,7 @@ export function AsteroidField({
 	const { isPointingAtRock, ...pointerHandlers } = useAsteroidPointer(
 		canvasRef,
 		scene,
-		onRockBroken,
+		{ isPaused, onRockBroken },
 	);
 
 	return (
@@ -48,7 +57,7 @@ export function AsteroidField({
 		>
 			<AsteroidCanvas
 				ref={canvasRef}
-				aim={isPointingAtRock ? "rock" : "space"}
+				aim={aimOf(isPaused, isPointingAtRock)}
 				position="absolute"
 				top="0"
 				left="0"

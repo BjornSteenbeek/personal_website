@@ -7,9 +7,10 @@ import { heroRecipe } from "@/theme/recipes/hero";
 
 type HeroBlackHoleProps = {
 	anchorRef: RefObject<HTMLDivElement | null>;
+	isPaused: boolean;
 };
 
-export function HeroBlackHole({ anchorRef }: HeroBlackHoleProps) {
+export function HeroBlackHole({ anchorRef, isPaused }: HeroBlackHoleProps) {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
 
 	return (
@@ -29,7 +30,7 @@ export function HeroBlackHole({ anchorRef }: HeroBlackHoleProps) {
 				css={styles.glow}
 			/>
 			<Box position="absolute" transform="translate(-50%, -50%)">
-				<BlackHole />
+				<BlackHole isPaused={isPaused} />
 			</Box>
 		</Box>
 	);

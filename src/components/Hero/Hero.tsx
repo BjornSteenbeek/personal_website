@@ -8,6 +8,7 @@ import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroText } from "@/components/Hero/components/HeroText";
 import { Starfield } from "@/components/Hero/components/Starfield";
 import { useAsteroidCounts } from "@/components/Hero/hooks/useAsteroidCounts";
+import { useHeroPause } from "@/components/Hero/hooks/useHeroPause";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { spaceKeptFreeForStickyHeader } from "@/theme/system";
 
@@ -15,6 +16,7 @@ export function Hero() {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
 	const holeAnchorRef = useRef<HTMLDivElement>(null);
 	const counts = useAsteroidCounts();
+	const { isPaused, togglePause } = useHeroPause();
 
 	return (
 		<VStack
@@ -28,9 +30,10 @@ export function Hero() {
 			css={styles.root}
 		>
 			<Starfield />
-			<HeroBlackHole anchorRef={holeAnchorRef} />
+			<HeroBlackHole anchorRef={holeAnchorRef} isPaused={isPaused} />
 			<AsteroidField
 				holeAnchorRef={holeAnchorRef}
+				isPaused={isPaused}
 				onRockBroken={counts.countBrokenRock}
 				onRocksSwallowed={counts.countSwallowedRocks}
 			/>
@@ -38,6 +41,8 @@ export function Hero() {
 			<AsteroidStatus
 				rocksBroken={counts.rocksBroken}
 				rocksSwallowed={counts.rocksSwallowed}
+				isPaused={isPaused}
+				onTogglePause={togglePause}
 			/>
 		</VStack>
 	);

@@ -1,6 +1,6 @@
 "use client";
 
-import { type PointerEvent, type RefObject, useState } from "react";
+import { type PointerEvent, type RefObject, useEffect, useState } from "react";
 import type { Point } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
 import {
 	breakAsteroid,
@@ -26,12 +26,28 @@ function pointOnCanvas(
 	};
 }
 
+type AsteroidPointerOptions = {
+	isPaused: boolean;
+	onRockBroken: () => void;
+};
+
 export function useAsteroidPointer(
 	canvasRef: RefObject<HTMLCanvasElement | null>,
 	scene: AsteroidSceneControls,
-	onRockBroken: () => void,
+	{ isPaused, onRockBroken }: AsteroidPointerOptions,
 ) {
 	const [isPointingAtRock, setIsPointingAtRock] = useState(false);
+
+	useEffect(() => {
+		if (!isPaused) {
+			return;
+		}
+		setIsPointingAtRock(false);
+		const current = scene.currentScene();
+		if (current?.hoveredAsteroidId) {
+			scene.showScene({ ...current, hoveredAsteroidId: null });
+		}
+	}, [isPaused, scene]);
 
 	function hover(asteroidId: number | null) {
 		setIsPointingAtRock(asteroidId !== null);
@@ -45,7 +61,7 @@ export function useAsteroidPointer(
 	function breakRockUnderPointer(event: PointerEvent) {
 		const current = scene.currentScene();
 		const point = pointOnCanvas(canvasRef.current, event);
-		if (!current || !point) {
+		if (isPaused || !current || !point) {
 			return;
 		}
 		const padding =
@@ -65,7 +81,7 @@ export function useAsteroidPointer(
 	function hoverRockUnderPointer(event: PointerEvent) {
 		const current = scene.currentScene();
 		const point = pointOnCanvas(canvasRef.current, event);
-		if (!current || !point) {
+		if (isPaused || !current || !point) {
 			return;
 		}
 		const target = findAsteroidAt(current.field, point, hoverPadding);

@@ -161,4 +161,69 @@ describe("Hero", () => {
 			expect(asteroidStatus().textContent).toContain("Lost to the void 009");
 		});
 	});
+
+	describe("pause button", () => {
+		beforeEach(() => {
+			fakeFieldSize(1440, 860);
+		});
+
+		function pauseButton() {
+			return screen.getByRole("button", { name: /asteroids/ });
+		}
+
+		it("starts running for visitors who do not prefer reduced motion", () => {
+			fakeReducedMotionPreference(false);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			expect(pauseButton().textContent).toBe("Pause asteroids");
+			expect(pauseButton().getAttribute("aria-pressed")).toBe("false");
+			expect(pendingFrameCount()).toBe(2);
+		});
+
+		it("pauses both the asteroids and the black hole, and resumes them", () => {
+			fakeReducedMotionPreference(false);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(pauseButton());
+
+			expect(pauseButton().textContent).toBe("Resume asteroids");
+			expect(pauseButton().getAttribute("aria-pressed")).toBe("true");
+			expect(pendingFrameCount()).toBe(0);
+
+			fireEvent.click(pauseButton());
+
+			expect(pauseButton().textContent).toBe("Pause asteroids");
+			expect(pendingFrameCount()).toBe(2);
+		});
+
+		it("asks to resume and ignores clicks on rocks while paused", () => {
+			fakeReducedMotionPreference(false);
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			renderHero();
+
+			fireEvent.click(pauseButton());
+			fireEvent.pointerDown(asteroidCanvas(), { clientX: 144, clientY: 86 });
+
+			expect(asteroidStatus().textContent).toContain("Rocks broken 000");
+			expect(asteroidStatus().textContent).toContain("Resume");
+			expect(asteroidStatus().textContent).not.toContain(
+				"Click a rock to break it",
+			);
+		});
+
+		it("starts paused for visitors who prefer reduced motion", () => {
+			fakeReducedMotionPreference(true);
+			const { pendingFrameCount } = fakeAnimationFrames();
+			renderHero();
+
+			expect(pauseButton().textContent).toBe("Resume asteroids");
+			expect(pendingFrameCount()).toBe(0);
+
+			fireEvent.click(pauseButton());
+
+			expect(pendingFrameCount()).toBe(2);
+		});
+	});
 });

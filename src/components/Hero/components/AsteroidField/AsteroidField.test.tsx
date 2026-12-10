@@ -14,7 +14,6 @@ import {
 	fakeCanvasContext,
 	fakeFieldSize,
 	fakeIntersectionObserver,
-	fakeReducedMotionPreference,
 	switchPageVisibility,
 } from "@/components/Hero/helpers/fakeBrowser";
 
@@ -28,7 +27,7 @@ function fieldCanvas() {
 	return canvas;
 }
 
-function renderAsteroidField() {
+function renderAsteroidField(isPaused = false) {
 	const { paintedFrames } = fakeCanvasContext();
 	const animationFrames = fakeAnimationFrames();
 	const onRockBroken = vi.fn();
@@ -37,6 +36,7 @@ function renderAsteroidField() {
 		<ChakraProvider>
 			<AsteroidField
 				holeAnchorRef={createRef()}
+				isPaused={isPaused}
 				onRockBroken={onRockBroken}
 				onRocksSwallowed={onRocksSwallowed}
 			/>
@@ -46,7 +46,6 @@ function renderAsteroidField() {
 }
 
 beforeEach(() => {
-	fakeReducedMotionPreference(false);
 	fakeFieldSize(1440, 860);
 });
 
@@ -128,6 +127,39 @@ describe("AsteroidField", () => {
 		fireEvent.pointerLeave(canvas);
 
 		expect(getComputedStyle(canvas).cursor).toBe("crosshair");
+	});
+
+	describe("while paused", () => {
+		it("holds the rocks still", () => {
+			const { paintedFrames, runFrames, pendingFrameCount } =
+				renderAsteroidField(true);
+
+			act(() => runFrames(5));
+
+			expect(paintedFrames).toHaveLength(1);
+			expect(pendingFrameCount()).toBe(0);
+		});
+
+		it("does not break rocks", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			const { paintedFrames, onRockBroken } = renderAsteroidField(true);
+
+			fireEvent.pointerDown(fieldCanvas(), rockPosition);
+
+			expect(onRockBroken).not.toHaveBeenCalled();
+			expect(paintedFrames).toHaveLength(1);
+		});
+
+		it("keeps the default cursor and no highlight over a rock", () => {
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			const { paintedFrames } = renderAsteroidField(true);
+			const canvas = fieldCanvas();
+
+			fireEvent.pointerMove(canvas, rockPosition);
+
+			expect(getComputedStyle(canvas).cursor).toBe("default");
+			expect(paintedFrames).toHaveLength(1);
+		});
 	});
 
 	it("stops animating while scrolled out of view and continues when back", () => {

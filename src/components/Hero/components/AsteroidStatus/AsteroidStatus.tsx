@@ -1,17 +1,22 @@
 "use client";
 
 import { HStack, Text, useSlotRecipe } from "@chakra-ui/react";
+import { PauseButton } from "@/components/Hero/components/AsteroidStatus/components/PauseButton";
 import { formatCount } from "@/components/Hero/components/AsteroidStatus/helpers/formatCount";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 
 type AsteroidStatusProps = {
 	rocksBroken: number;
 	rocksSwallowed: number;
+	isPaused: boolean;
+	onTogglePause: () => void;
 };
 
 export function AsteroidStatus({
 	rocksBroken,
 	rocksSwallowed,
+	isPaused,
+	onTogglePause,
 }: AsteroidStatusProps) {
 	const styles = useSlotRecipe({ recipe: asteroidStatusRecipe })();
 
@@ -39,8 +44,11 @@ export function AsteroidStatus({
 						{formatCount(rocksSwallowed)}
 					</Text>
 				</Text>
-				<Text css={styles.label}>Click a rock to break it</Text>
+				<Text css={styles.label}>
+					{isPaused ? "Resume" : "Click a rock to break it"}
+				</Text>
 			</HStack>
+			<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
 		</HStack>
 	);
 }

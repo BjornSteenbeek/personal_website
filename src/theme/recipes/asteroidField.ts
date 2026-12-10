@@ -10,6 +10,7 @@ export const asteroidFieldRecipe = defineRecipe({
 		aim: {
 			space: { cursor: "crosshair" },
 			rock: { cursor: "pointer" },
+			paused: { cursor: "default" },
 		},
 	},
 	defaultVariants: {
