@@ -16,8 +16,8 @@ export type BlackHoleProps = {
 };
 
 export function BlackHole({
-	width = 440,
-	height = 300,
+	width = 572,
+	height = 572,
 	pixelSize = 3,
 	isPaused = false,
 }: BlackHoleProps) {

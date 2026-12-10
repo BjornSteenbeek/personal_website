@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/BlackHole/helpers/holePalette";
 import { renderBlackHoleFrame } from "@/components/ui/BlackHole/helpers/renderBlackHoleFrame";
 
-const frame = planBlackHoleFrame(440, 300, 1);
-const shape = measureBlackHole(440, 300);
+const frame = planBlackHoleFrame(572, 572, 1);
+const shape = measureBlackHole(572, 572);
+const middleColumn = Math.floor(shape.centerX);
+const middleRow = Math.floor(shape.centerY);
 
 function renderAt(time: number) {
 	const pixels = new Uint32Array(frame.columns * frame.rows);
@@ -41,13 +43,36 @@ describe("ditheredShade", () => {
 	});
 });
 
+describe("measureBlackHole", () => {
+	it("keeps the shadow of the Hero design at its size", () => {
+		expect(shape.shadowRadius).toBe(44);
+	});
+
+	it("fits the whole glow inside the frame", () => {
+		const wideShape = measureBlackHole(800, 300);
+
+		expect(wideShape.glowRadius).toBe(150);
+	});
+});
+
 describe("blackHolePixel", () => {
 	it("draws the shadow in the middle", () => {
-		expect(blackHolePixel(shape, frame, 219, 149, 0)).toBe(shadowPixel);
+		expect(blackHolePixel(shape, frame, middleColumn, middleRow, 0)).toBe(
+			shadowPixel,
+		);
 	});
 
 	it("draws the photon ring just outside the shadow", () => {
-		const ringPixel = blackHolePixel(shape, frame, 219, 103, 0);
+		const rowJustAboveShadow = Math.floor(
+			shape.centerY - shape.shadowRadius - 1,
+		);
+		const ringPixel = blackHolePixel(
+			shape,
+			frame,
+			middleColumn,
+			rowJustAboveShadow,
+			0,
+		);
 
 		expect(ringPixel).not.toBe(transparentPixel);
 		expect(ringPixel).not.toBe(shadowPixel);
@@ -66,10 +91,23 @@ describe("renderBlackHoleFrame", () => {
 		const pixels = renderAt(0);
 
 		for (const column of [leftColumn, rightColumn]) {
-			const pixel = pixels[150 * frame.columns + column];
+			const pixel = pixels[middleRow * frame.columns + column];
 			expect(pixel).not.toBe(transparentPixel);
 			expect(pixel).not.toBe(shadowPixel);
 		}
+	});
+
+	it("spreads the dithered glow far beyond the disk", () => {
+		const pixels = renderAt(0);
+		const glowRow = Math.floor(shape.centerY - shape.glowRadius * 0.8);
+		const glowRowPixels = pixels.slice(
+			glowRow * frame.columns,
+			(glowRow + 1) * frame.columns,
+		);
+
+		expect(glowRowPixels.some((pixel) => pixel !== transparentPixel)).toBe(
+			true,
+		);
 	});
 
 	it("turns the disk over time", () => {

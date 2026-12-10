@@ -36,14 +36,14 @@ describe("BlackHole", () => {
 		expect(context.putImageData).toHaveBeenCalled();
 	});
 
-	it("uses the design's size by default", () => {
+	it("uses the Hero design's size by default", () => {
 		fakeCanvasContext();
 
 		const { canvas } = renderBlackHole();
 
-		expect([canvas.width, canvas.height]).toEqual([147, 100]);
-		expect(canvas.style.width).toBe("441px");
-		expect(canvas.style.height).toBe("300px");
+		expect([canvas.width, canvas.height]).toEqual([191, 191]);
+		expect(canvas.style.width).toBe("573px");
+		expect(canvas.style.height).toBe("573px");
 	});
 
 	it("draws one canvas pixel per pixel size", () => {
