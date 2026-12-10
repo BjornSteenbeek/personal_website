@@ -51,7 +51,7 @@ RUN npm run build
 # ==================================
 # Production stage
 # The image the release pipeline pushes to GHCR. It holds only the
-# standalone output, the static files and what the startup migrations
+# standalone output, the static files, the public folder and what the startup migrations
 # and seeders need, and runs as the non-root node user.
 # ==================================
 
@@ -63,6 +63,7 @@ ENV HOSTNAME=0.0.0.0
 
 COPY --from=builder --chown=node:node /var/www/.next/standalone ./
 COPY --from=builder --chown=node:node /var/www/.next/static ./.next/static
+COPY --from=builder --chown=node:node /var/www/public ./public
 COPY --from=dependencies --chown=node:node /var/www/node_modules/drizzle-orm ./node_modules/drizzle-orm
 COPY --from=dependencies --chown=node:node /var/www/node_modules/postgres ./node_modules/postgres
 COPY --chown=node:node drizzle ./drizzle
