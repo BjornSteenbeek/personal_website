@@ -9,9 +9,9 @@ import {
 	scoreHit,
 	startRound,
 	tickRound,
-} from "@/components/Hero/helpers/scoreAttackRound";
-import { useEscapeKey } from "@/components/Hero/hooks/useEscapeKey";
-import { useRoundClock } from "@/components/Hero/hooks/useRoundClock";
+} from "@/components/Hero/components/AsteroidGame/helpers/scoreAttackRound";
+import { useEscapeKey } from "@/components/Hero/components/AsteroidGame/hooks/useEscapeKey";
+import { useRoundClock } from "@/components/Hero/components/AsteroidGame/hooks/useRoundClock";
 
 export type RoundPhase = "idle" | "playing" | "finished";
 
@@ -26,6 +26,8 @@ function looksTheSame(shown: ScoreAttackRound, next: ScoreAttackRound) {
 		tenthsLeft(shown) === tenthsLeft(next)
 	);
 }
+
+export type ScoreAttack = ReturnType<typeof useScoreAttack>;
 
 export function useScoreAttack(isHeroVisible: boolean) {
 	const [phase, setPhase] = useState<RoundPhase>("idle");

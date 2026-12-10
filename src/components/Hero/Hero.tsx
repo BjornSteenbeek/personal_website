@@ -3,11 +3,10 @@
 import { useSlotRecipe, VStack } from "@chakra-ui/react";
 import { useRef } from "react";
 import { AsteroidField } from "@/components/Hero/components/AsteroidField/AsteroidField";
+import { AsteroidGame } from "@/components/Hero/components/AsteroidGame/AsteroidGame";
 import { AsteroidStatus } from "@/components/Hero/components/AsteroidStatus/AsteroidStatus";
 import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroText } from "@/components/Hero/components/HeroText";
-import { RoundOver } from "@/components/Hero/components/RoundOver/RoundOver";
-import { ScoreAttackHud } from "@/components/Hero/components/ScoreAttackHud/ScoreAttackHud";
 import { Starfield } from "@/components/Hero/components/Starfield";
 import { useHeroGame } from "@/components/Hero/hooks/useHeroGame";
 import { heroRecipe } from "@/theme/recipes/hero";
@@ -48,14 +47,7 @@ export function Hero() {
 				pointerEvents="none"
 			>
 				<HeroText isAway={game.scoreAttack.phase !== "idle"} />
-				{game.isPlaying && <ScoreAttackHud round={game.scoreAttack.round} />}
-				{game.scoreAttack.phase === "finished" && (
-					<RoundOver
-						score={game.scoreAttack.round.score}
-						onPlayAgain={game.scoreAttack.beginRound}
-						onBackToSite={game.scoreAttack.leaveResult}
-					/>
-				)}
+				<AsteroidGame scoreAttack={game.scoreAttack} />
 			</VStack>
 			<AsteroidStatus
 				rocksBroken={game.counts.rocksBroken}

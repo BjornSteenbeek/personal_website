@@ -1,12 +1,12 @@
 "use client";
 
 import { Box, HStack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
-import { formatScore } from "@/components/Hero/helpers/formatScore";
+import { formatScore } from "@/components/Hero/components/AsteroidGame/helpers/formatScore";
 import {
 	comboMultiplier,
 	roundLengthInSeconds,
 	type ScoreAttackRound,
-} from "@/components/Hero/helpers/scoreAttackRound";
+} from "@/components/Hero/components/AsteroidGame/helpers/scoreAttackRound";
 import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 
 const runningOutFromSeconds = 10;

@@ -6,9 +6,9 @@ import {
 	idlePace,
 	roundPace,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroidField";
+import { useScoreAttack } from "@/components/Hero/components/AsteroidGame/hooks/useScoreAttack";
 import { useAsteroidCounts } from "@/components/Hero/hooks/useAsteroidCounts";
 import { useHeroPause } from "@/components/Hero/hooks/useHeroPause";
-import { useScoreAttack } from "@/components/Hero/hooks/useScoreAttack";
 import { useShouldAnimate } from "@/components/Hero/hooks/useShouldAnimate";
 
 export function useHeroGame(heroRef: RefObject<HTMLElement | null>) {

@@ -6,7 +6,7 @@ import {
 	scoreHit,
 	startRound,
 	tickRound,
-} from "@/components/Hero/helpers/scoreAttackRound";
+} from "@/components/Hero/components/AsteroidGame/helpers/scoreAttackRound";
 
 function hitInQuickSuccession(hitCount: number, round = startRound()) {
 	return Array.from({ length: hitCount }).reduce<ScoreAttackRound>(

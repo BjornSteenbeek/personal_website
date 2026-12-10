@@ -2,7 +2,7 @@
 
 import { chakra, HStack, Text, useSlotRecipe, VStack } from "@chakra-ui/react";
 import { useEffect, useRef } from "react";
-import { formatScore } from "@/components/Hero/helpers/formatScore";
+import { formatScore } from "@/components/Hero/components/AsteroidGame/helpers/formatScore";
 import { panelButtonRecipe } from "@/theme/recipes/panelButton";
 import { roundOverRecipe } from "@/theme/recipes/roundOver";
 
