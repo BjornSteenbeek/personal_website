@@ -51,8 +51,8 @@ RUN npm run build
 # ==================================
 # Production stage
 # The image the release pipeline pushes to GHCR. It holds only the
-# standalone output, the static files and what the startup migration
-# needs, and runs as the non-root node user.
+# standalone output, the static files and what the startup migrations
+# and seeders need, and runs as the non-root node user.
 # ==================================
 
 FROM base AS production
@@ -66,12 +66,14 @@ COPY --from=builder --chown=node:node /var/www/.next/static ./.next/static
 COPY --from=dependencies --chown=node:node /var/www/node_modules/drizzle-orm ./node_modules/drizzle-orm
 COPY --from=dependencies --chown=node:node /var/www/node_modules/postgres ./node_modules/postgres
 COPY --chown=node:node drizzle ./drizzle
-COPY --chown=node:node src/database/migrate.mts src/database/readDatabaseUrl.ts ./database/
+COPY --chown=node:node src/database/migrate.mts src/database/seed.mts src/database/readDatabaseUrl.ts ./database/
+COPY --chown=node:node src/database/seeding/runPendingSeeders.ts src/database/seeding/loadSeeders.ts src/database/seeding/listSeederFileNames.ts src/database/seeding/postgresSeederRecords.ts ./database/seeding/
+COPY --chown=node:node src/database/seeders ./database/seeders
 
 USER node
 
 EXPOSE 3000
 
-# Apply the pending migrations first; when they fail, the container
-# stops instead of serving the site.
-CMD ["sh", "-c", "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON database/migrate.mts && exec node server.js"]
+# Apply the pending migrations first, then run the pending seeders; when
+# either fails, the container stops instead of serving the site.
+CMD ["sh", "-c", "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON database/migrate.mts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON database/seed.mts && exec node server.js"]
