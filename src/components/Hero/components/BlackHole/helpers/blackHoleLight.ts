@@ -1,7 +1,7 @@
 import type {
 	BlackHoleShape,
 	PointOnBlackHole,
-} from "@/components/ui/BlackHole/helpers/blackHoleShape";
+} from "@/components/Hero/components/BlackHole/helpers/blackHoleShape";
 
 const diskFadeOutTemperature = 0.18;
 

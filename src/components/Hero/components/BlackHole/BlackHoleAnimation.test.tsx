@@ -1,12 +1,12 @@
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
-import { BlackHole } from "@/components/ui/BlackHole/BlackHole";
+import { BlackHole } from "@/components/Hero/components/BlackHole/BlackHole";
 import {
 	fakeAnimationFrames,
 	fakeCanvasContext,
 	fakeReducedMotionPreference,
-} from "@/components/ui/BlackHole/helpers/fakeBrowser";
+} from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
 
 function renderBlackHole(isPaused: boolean) {
 	return render(

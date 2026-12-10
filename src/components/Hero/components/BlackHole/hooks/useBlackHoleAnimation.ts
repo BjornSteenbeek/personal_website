@@ -1,13 +1,13 @@
 "use client";
 
 import { type RefObject, useEffect, useRef } from "react";
-import { planBlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
+import { planBlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/blackHoleFrame";
 import {
 	createBlackHolePainter,
 	type PaintBlackHole,
 	paintNothing,
-} from "@/components/ui/BlackHole/helpers/createBlackHolePainter";
-import { startAnimationLoop } from "@/components/ui/BlackHole/helpers/startAnimationLoop";
+} from "@/components/Hero/components/BlackHole/helpers/createBlackHolePainter";
+import { startAnimationLoop } from "@/components/Hero/components/BlackHole/helpers/startAnimationLoop";
 
 type BlackHoleAnimation = {
 	width: number;

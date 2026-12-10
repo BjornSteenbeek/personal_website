@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { planBlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
-import { blackHolePixel } from "@/components/ui/BlackHole/helpers/blackHolePixel";
-import { measureBlackHole } from "@/components/ui/BlackHole/helpers/blackHoleShape";
+import { planBlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/blackHoleFrame";
+import { blackHolePixel } from "@/components/Hero/components/BlackHole/helpers/blackHolePixel";
+import { measureBlackHole } from "@/components/Hero/components/BlackHole/helpers/blackHoleShape";
 import {
 	ditheredShade,
 	shadowPixel,
 	transparentPixel,
-} from "@/components/ui/BlackHole/helpers/holePalette";
-import { renderBlackHoleFrame } from "@/components/ui/BlackHole/helpers/renderBlackHoleFrame";
+} from "@/components/Hero/components/BlackHole/helpers/holePalette";
+import { renderBlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/renderBlackHoleFrame";
 
 const frame = planBlackHoleFrame(572, 572, 1);
 const shape = measureBlackHole(572, 572);

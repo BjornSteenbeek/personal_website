@@ -2,8 +2,8 @@
 
 import { Box, chakra } from "@chakra-ui/react";
 import { useRef } from "react";
-import { useBlackHoleAnimation } from "@/components/ui/BlackHole/hooks/useBlackHoleAnimation";
-import { useShouldAnimateBlackHole } from "@/components/ui/BlackHole/hooks/useShouldAnimateBlackHole";
+import { useBlackHoleAnimation } from "@/components/Hero/components/BlackHole/hooks/useBlackHoleAnimation";
+import { useShouldAnimateBlackHole } from "@/components/Hero/components/BlackHole/hooks/useShouldAnimateBlackHole";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 
 const BlackHoleCanvas = chakra("canvas", blackHoleRecipe);

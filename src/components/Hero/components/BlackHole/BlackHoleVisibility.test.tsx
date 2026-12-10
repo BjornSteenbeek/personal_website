@@ -1,14 +1,14 @@
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
-import { BlackHole } from "@/components/ui/BlackHole/BlackHole";
+import { BlackHole } from "@/components/Hero/components/BlackHole/BlackHole";
 import {
 	fakeAnimationFrames,
 	fakeCanvasContext,
 	fakeIntersectionObserver,
 	fakeReducedMotionPreference,
 	switchPageVisibility,
-} from "@/components/ui/BlackHole/helpers/fakeBrowser";
+} from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
 
 function renderAnimatedBlackHole() {
 	const { paintedFrames } = fakeCanvasContext();

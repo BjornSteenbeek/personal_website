@@ -4,8 +4,8 @@ import { ChakraProvider } from "@/components/ChakraProvider";
 import {
 	BlackHole,
 	type BlackHoleProps,
-} from "@/components/ui/BlackHole/BlackHole";
-import { fakeCanvasContext } from "@/components/ui/BlackHole/helpers/fakeBrowser";
+} from "@/components/Hero/components/BlackHole/BlackHole";
+import { fakeCanvasContext } from "@/components/Hero/components/BlackHole/helpers/fakeBrowser";
 
 function renderBlackHole(props: BlackHoleProps = {}) {
 	render(

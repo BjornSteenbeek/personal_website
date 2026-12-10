@@ -1,9 +1,9 @@
 "use client";
 
 import type { RefObject } from "react";
-import { useIsOnScreen } from "@/components/ui/BlackHole/hooks/useIsOnScreen";
-import { useIsPageVisible } from "@/components/ui/BlackHole/hooks/useIsPageVisible";
-import { usePrefersReducedMotion } from "@/components/ui/BlackHole/hooks/usePrefersReducedMotion";
+import { useIsOnScreen } from "@/components/Hero/components/BlackHole/hooks/useIsOnScreen";
+import { useIsPageVisible } from "@/components/Hero/components/BlackHole/hooks/useIsPageVisible";
+import { usePrefersReducedMotion } from "@/components/Hero/components/BlackHole/hooks/usePrefersReducedMotion";
 
 export function useShouldAnimateBlackHole(
 	blackHoleRef: RefObject<HTMLElement | null>,

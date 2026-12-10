@@ -1,20 +1,20 @@
-import type { BlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
+import type { BlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/blackHoleFrame";
 import {
 	diskIntensity,
 	glowIntensity,
 	haloIntensity,
-} from "@/components/ui/BlackHole/helpers/blackHoleLight";
+} from "@/components/Hero/components/BlackHole/helpers/blackHoleLight";
 import {
 	type BlackHoleShape,
 	isOnDisk,
 	locatePoint,
 	type PointOnBlackHole,
-} from "@/components/ui/BlackHole/helpers/blackHoleShape";
+} from "@/components/Hero/components/BlackHole/helpers/blackHoleShape";
 import {
 	ditheredPixel,
 	shadowPixel,
 	transparentPixel,
-} from "@/components/ui/BlackHole/helpers/holePalette";
+} from "@/components/Hero/components/BlackHole/helpers/holePalette";
 
 const photonRingIntensity = 0.97;
 const frontDiskBrightening = 1.05;

@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, useSlotRecipe } from "@chakra-ui/react";
-import { BlackHole } from "@/components/ui/BlackHole/BlackHole";
+import { BlackHole } from "@/components/Hero/components/BlackHole/BlackHole";
 import { heroRecipe } from "@/theme/recipes/hero";
 
 export function HeroBlackHole() {

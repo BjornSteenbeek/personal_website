@@ -1,6 +1,6 @@
-import type { BlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
-import { blackHolePixel } from "@/components/ui/BlackHole/helpers/blackHolePixel";
-import { measureBlackHole } from "@/components/ui/BlackHole/helpers/blackHoleShape";
+import type { BlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/blackHoleFrame";
+import { blackHolePixel } from "@/components/Hero/components/BlackHole/helpers/blackHolePixel";
+import { measureBlackHole } from "@/components/Hero/components/BlackHole/helpers/blackHoleShape";
 
 export function renderBlackHoleFrame(
 	pixels: Uint32Array,

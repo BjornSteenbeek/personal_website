@@ -1,5 +1,5 @@
-import type { BlackHoleFrame } from "@/components/ui/BlackHole/helpers/blackHoleFrame";
-import { renderBlackHoleFrame } from "@/components/ui/BlackHole/helpers/renderBlackHoleFrame";
+import type { BlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/blackHoleFrame";
+import { renderBlackHoleFrame } from "@/components/Hero/components/BlackHole/helpers/renderBlackHoleFrame";
 
 export type PaintBlackHole = (time: number) => void;
 
