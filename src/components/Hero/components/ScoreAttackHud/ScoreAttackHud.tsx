@@ -29,7 +29,8 @@ export function ScoreAttackHud({ round }: ScoreAttackHudProps) {
 			aria-label="Score attack"
 			data-testid="score-attack-hud"
 			position="absolute"
-			top="7"
+			top={{ base: "auto", md: "7" }}
+			bottom={{ base: "4", md: "auto" }}
 			left="0"
 			width="min(340px, 100%)"
 			alignItems="stretch"
