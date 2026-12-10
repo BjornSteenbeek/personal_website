@@ -48,6 +48,8 @@ describe("Event Horizon component styles", () => {
 
 	it.each([
 		"aboutMe",
+		"commitStat",
+		"currentlyCard",
 		"hero",
 		"homeSection",
 		"leaderboardPanel",

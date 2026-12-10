@@ -6,7 +6,7 @@ import { HomeSections } from "@/components/HomeSections/HomeSections";
 function renderHomeSections() {
 	render(
 		<ChakraProvider>
-			<HomeSections />
+			<HomeSections commitStats={null} />
 		</ChakraProvider>,
 	);
 	return screen.getAllByRole("region");

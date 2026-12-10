@@ -1,6 +1,7 @@
 import { defineSemanticTokens, defineTokens } from "@chakra-ui/react";
 import {
 	deepSpace,
+	emberBorder,
 	flareRamp,
 	infoBlue,
 	solarRamp,
@@ -33,6 +34,7 @@ export const semanticColorTokens = defineSemanticTokens.colors({
 		subtle: { value: "{colors.void.800}" },
 		strong: { value: "{colors.void.700}" },
 		header: { value: "{colors.flare.800}" },
+		ember: { value: emberBorder },
 	},
 	text: {
 		primary: { value: "{colors.void.50}" },

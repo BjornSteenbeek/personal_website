@@ -2,13 +2,23 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { AboutMe } from "@/components/HomeSections/components/AboutMe/AboutMe";
+import type { CommitStats } from "@/helpers/github/commitStats";
 
-function renderAboutMe() {
+function renderAboutMe(
+	commitStats: CommitStats | null = { total: 1234, averagePerDay: 0.46 },
+) {
 	render(
 		<ChakraProvider>
-			<AboutMe />
+			<AboutMe commitStats={commitStats} />
 		</ChakraProvider>,
 	);
+}
+
+function commitNumbers() {
+	const commits = screen.getByRole("list", { name: "Commits" });
+	return within(commits)
+		.getAllByRole("listitem")
+		.map((stat) => stat.textContent);
 }
 
 afterEach(cleanup);
@@ -75,5 +85,34 @@ describe("AboutMe", () => {
 
 		expect(screen.queryByRole("link", { name: /email/i })).toBeNull();
 		expect(screen.getAllByRole("link")).toHaveLength(2);
+	});
+
+	it("shows what Björn is currently working on", () => {
+		renderAboutMe();
+
+		const currently = screen.getByRole("complementary", { name: "Currently" });
+
+		expect(within(currently).getByText("Working on")).toBeDefined();
+		expect(
+			within(currently).getByText("A space horror game in 3D"),
+		).toBeDefined();
+		expect(
+			within(currently).getByText(
+				"Made in Godot. Progress shows up in the devlog.",
+			),
+		).toBeDefined();
+	});
+
+	it("shows the commit total and the average per day", () => {
+		renderAboutMe();
+
+		expect(commitNumbers()).toEqual(["1,234total", "0.5per day on average"]);
+	});
+
+	it("shows a dash for both commit numbers when the stats are missing", () => {
+		renderAboutMe(null);
+
+		expect(commitNumbers()).toEqual(["—total", "—per day on average"]);
+		expect(screen.getByRole("list", { name: "Loadout" })).toBeDefined();
 	});
 });

@@ -55,6 +55,7 @@ describe("Event Horizon semantic colour tokens", () => {
 		["border.subtle", "{colors.void.800}"],
 		["border.strong", "{colors.void.700}"],
 		["border.header", "{colors.flare.800}"],
+		["border.ember", "#3A0E06"],
 		["text.primary", "{colors.void.50}"],
 		["text.secondary", "{colors.void.300}"],
 		["text.muted", "{colors.void.400}"],

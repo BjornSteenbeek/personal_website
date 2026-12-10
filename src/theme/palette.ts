@@ -36,6 +36,7 @@ export const flareRamp = {
 } as const;
 
 export const deepSpace = "#050506";
+export const emberBorder = "#3A0E06";
 
 export const successGreen = "#3DD68C";
 export const infoBlue = "#5AB8FF";

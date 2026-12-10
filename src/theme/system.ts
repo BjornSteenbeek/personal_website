@@ -11,6 +11,8 @@ import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
+import { commitStatRecipe } from "@/theme/recipes/commitStat";
+import { currentlyCardRecipe } from "@/theme/recipes/currentlyCard";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
@@ -93,6 +95,8 @@ const eventHorizonConfig = defineConfig({
 		},
 		slotRecipes: {
 			aboutMe: aboutMeRecipe,
+			commitStat: commitStatRecipe,
+			currentlyCard: currentlyCardRecipe,
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
