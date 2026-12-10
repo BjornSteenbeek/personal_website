@@ -6,7 +6,7 @@ import { Introduction } from "@/components/HomeSections/components/AboutMe/compo
 import { Loadout } from "@/components/HomeSections/components/AboutMe/components/Loadout";
 import { Portrait } from "@/components/HomeSections/components/AboutMe/components/Portrait";
 import { ProfileLinks } from "@/components/HomeSections/components/AboutMe/components/ProfileLinks";
-import type { CommitStats } from "@/helpers/github/commitStats";
+import type { CommitStats } from "@/helpers/commitStats/commitStats";
 
 type AboutMeProps = {
 	commitStats: CommitStats | null;

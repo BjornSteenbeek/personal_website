@@ -2,9 +2,9 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { AboutMeWithCommitStats } from "@/components/HomeSections/components/AboutMe/AboutMeWithCommitStats";
-import { fetchCommitStats } from "@/helpers/github/fetchCommitStats";
+import { fetchCommitStats } from "@/helpers/commitStats/fetchCommitStats";
 
-vi.mock("@/helpers/github/fetchCommitStats", () => ({
+vi.mock("@/helpers/commitStats/fetchCommitStats", () => ({
 	fetchCommitStats: vi.fn(),
 }));
 

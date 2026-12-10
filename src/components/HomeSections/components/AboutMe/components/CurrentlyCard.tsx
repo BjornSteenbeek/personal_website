@@ -8,7 +8,7 @@ import {
 } from "@chakra-ui/react";
 import { CommitStat } from "@/components/HomeSections/components/AboutMe/components/CommitStat";
 import { formatCommitStats } from "@/components/HomeSections/components/AboutMe/helpers/formatCommitStats";
-import type { CommitStats } from "@/helpers/github/commitStats";
+import type { CommitStats } from "@/helpers/commitStats/commitStats";
 import { currentlyCardRecipe } from "@/theme/recipes/currentlyCard";
 
 type CurrentlyCardProps = {

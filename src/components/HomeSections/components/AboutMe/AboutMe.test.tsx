@@ -2,7 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { AboutMe } from "@/components/HomeSections/components/AboutMe/AboutMe";
-import type { CommitStats } from "@/helpers/github/commitStats";
+import type { CommitStats } from "@/helpers/commitStats/commitStats";
 
 function renderAboutMe(
 	commitStats: CommitStats | null = { total: 1234, averagePerDay: 0.46 },

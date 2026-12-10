@@ -1,4 +1,4 @@
-import type { CommitStats } from "@/helpers/github/commitStats";
+import type { CommitStats } from "@/helpers/commitStats/commitStats";
 
 const missingNumber = "—";
 
