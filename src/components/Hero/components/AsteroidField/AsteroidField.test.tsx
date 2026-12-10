@@ -1,4 +1,10 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+} from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChakraProvider } from "@/components/ChakraProvider";
@@ -11,6 +17,16 @@ import {
 	fakeReducedMotionPreference,
 	switchPageVisibility,
 } from "@/components/Hero/helpers/fakeBrowser";
+
+const rockPosition = { clientX: 144, clientY: 86 };
+
+function fieldCanvas() {
+	const canvas = screen.getByTestId("asteroid-field").querySelector("canvas");
+	if (!canvas) {
+		throw new Error("The asteroid field has no canvas");
+	}
+	return canvas;
+}
 
 function renderAsteroidField() {
 	const { paintedFrames } = fakeCanvasContext();
@@ -52,6 +68,40 @@ describe("AsteroidField", () => {
 
 		expect(paintedFrames).toHaveLength(4);
 		expect(paintedFrames[3]).not.toEqual(paintedFrames[0]);
+	});
+
+	it("breaks the rock under the pointer into debris", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.1);
+		const { paintedFrames } = renderAsteroidField();
+		const canvas = fieldCanvas();
+
+		fireEvent.pointerDown(canvas, rockPosition);
+
+		expect(paintedFrames).toHaveLength(2);
+		expect(paintedFrames[1]).not.toEqual(paintedFrames[0]);
+	});
+
+	it("leaves the field alone when the pointer misses every rock", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.1);
+		const { paintedFrames } = renderAsteroidField();
+
+		fireEvent.pointerDown(fieldCanvas(), { clientX: 1300, clientY: 800 });
+
+		expect(paintedFrames).toHaveLength(1);
+	});
+
+	it("shows a pointer cursor while hovering a rock", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.1);
+		renderAsteroidField();
+		const canvas = fieldCanvas();
+
+		fireEvent.pointerMove(canvas, rockPosition);
+
+		expect(getComputedStyle(canvas).cursor).toBe("pointer");
+
+		fireEvent.pointerLeave(canvas);
+
+		expect(getComputedStyle(canvas).cursor).toBe("crosshair");
 	});
 
 	it("stops animating while scrolled out of view and continues when back", () => {

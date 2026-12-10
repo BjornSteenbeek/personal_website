@@ -5,6 +5,14 @@ export const asteroidFieldRecipe = defineRecipe({
 	base: {
 		imageRendering: "pixelated",
 		touchAction: "manipulation",
-		cursor: "crosshair",
+	},
+	variants: {
+		aim: {
+			space: { cursor: "crosshair" },
+			rock: { cursor: "pointer" },
+		},
+	},
+	defaultVariants: {
+		aim: "space",
 	},
 });

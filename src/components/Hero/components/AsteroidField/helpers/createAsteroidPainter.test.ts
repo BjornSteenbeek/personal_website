@@ -21,6 +21,7 @@ function fieldWithOneRockAt(x: number, y: number): AsteroidField {
 				seededRandom(1),
 			),
 		],
+		debris: [],
 		nextAsteroidId: 2,
 		secondsUntilNextSpawn: 1,
 	};
@@ -55,7 +56,7 @@ describe("createAsteroidPainter", () => {
 			pixelSize,
 		);
 
-		paint(fieldWithOneRockAt(80, 75));
+		paint({ field: fieldWithOneRockAt(80, 75), hoveredAsteroidId: null });
 		const [frame] = paintedFrames;
 
 		expect(pixelAt(frame, 80, 75)).not.toBe(0);
@@ -70,6 +71,8 @@ describe("createAsteroidPainter", () => {
 			pixelSize,
 		);
 
-		expect(() => paint(fieldWithOneRockAt(80, 75))).not.toThrow();
+		expect(() =>
+			paint({ field: fieldWithOneRockAt(80, 75), hoveredAsteroidId: null }),
+		).not.toThrow();
 	});
 });

@@ -37,6 +37,7 @@ export function Hero() {
 			<AsteroidField holeAnchorRef={holeAnchorRef} />
 			<VStack
 				position="relative"
+				pointerEvents="none"
 				alignItems="flex-start"
 				gap="22px"
 				maxWidth="600px"
@@ -56,6 +57,7 @@ export function Hero() {
 					alignSelf={{ base: "stretch", sm: "flex-start" }}
 					gap="3"
 					paddingTop="2"
+					pointerEvents="auto"
 				>
 					<HeroLink href="#devlog" variant="primary">
 						Read the devlog

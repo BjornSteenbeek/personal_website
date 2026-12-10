@@ -30,6 +30,7 @@ function fieldWith(
 	return {
 		...fieldSize,
 		asteroids,
+		debris: [],
 		nextAsteroidId: asteroids.length + 1,
 		secondsUntilNextSpawn,
 	};

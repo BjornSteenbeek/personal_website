@@ -3,6 +3,7 @@
 import { Box, chakra } from "@chakra-ui/react";
 import { type RefObject, useRef } from "react";
 import { useAsteroidFieldAnimation } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidFieldAnimation";
+import { useAsteroidPointer } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidPointer";
 import { useFieldSize } from "@/components/Hero/components/AsteroidField/hooks/useFieldSize";
 import { useShouldAnimate } from "@/components/Hero/hooks/useShouldAnimate";
 import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
@@ -18,11 +19,15 @@ export function AsteroidField({ holeAnchorRef }: AsteroidFieldProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const fieldSize = useFieldSize(fieldRef, holeAnchorRef);
 	const shouldAnimate = useShouldAnimate(fieldRef, false);
-	useAsteroidFieldAnimation(canvasRef, {
+	const scene = useAsteroidFieldAnimation(canvasRef, {
 		fieldSize,
 		pixelSize: 3,
 		shouldAnimate,
 	});
+	const { isPointingAtRock, ...pointerHandlers } = useAsteroidPointer(
+		canvasRef,
+		scene,
+	);
 
 	return (
 		<Box
@@ -33,7 +38,14 @@ export function AsteroidField({ holeAnchorRef }: AsteroidFieldProps) {
 			inset="0"
 			overflow="hidden"
 		>
-			<AsteroidCanvas ref={canvasRef} position="absolute" top="0" left="0" />
+			<AsteroidCanvas
+				ref={canvasRef}
+				aim={isPointingAtRock ? "rock" : "space"}
+				position="absolute"
+				top="0"
+				left="0"
+				{...pointerHandlers}
+			/>
 		</Box>
 	);
 }

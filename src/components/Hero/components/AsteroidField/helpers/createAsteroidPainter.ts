@@ -4,13 +4,19 @@ import {
 	type PixelCanvas,
 	paintAsteroid,
 } from "@/components/Hero/components/AsteroidField/helpers/paintAsteroid";
+import { paintDebris } from "@/components/Hero/components/AsteroidField/helpers/paintDebris";
 import { lightRock } from "@/components/Hero/components/AsteroidField/helpers/rockLight";
 import {
 	bakeRockTexture,
 	type RockTexture,
 } from "@/components/Hero/components/AsteroidField/helpers/rockTexture";
 
-export type PaintAsteroidField = (field: AsteroidField) => void;
+export type AsteroidScene = {
+	field: AsteroidField;
+	hoveredAsteroidId: number | null;
+};
+
+export type PaintAsteroidScene = (scene: AsteroidScene) => void;
 
 export function paintNothing() {}
 
@@ -41,7 +47,7 @@ export function createAsteroidPainter(
 	canvas: HTMLCanvasElement,
 	field: { width: number; height: number },
 	pixelSize: number,
-): PaintAsteroidField {
+): PaintAsteroidScene {
 	const columns = Math.ceil(field.width / pixelSize);
 	const rows = Math.ceil(field.height / pixelSize);
 	canvas.width = columns;
@@ -62,7 +68,7 @@ export function createAsteroidPainter(
 	};
 	const textures = textureCache(pixelSize);
 
-	return (asteroidField) => {
+	return ({ field: asteroidField, hoveredAsteroidId }) => {
 		pixelCanvas.pixels.fill(0);
 		textures.forgetAllBut(asteroidField.asteroids);
 		for (const asteroid of asteroidField.asteroids) {
@@ -74,7 +80,11 @@ export function createAsteroidPainter(
 					asteroidField.holeCenter,
 					asteroidField.width,
 				),
+				isHovered: asteroid.id === hoveredAsteroidId,
 			});
+		}
+		for (const piece of asteroidField.debris) {
+			paintDebris(pixelCanvas, piece);
 		}
 		context.putImageData(image, 0, 0);
 	};

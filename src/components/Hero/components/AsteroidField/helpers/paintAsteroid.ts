@@ -6,6 +6,7 @@ import {
 import {
 	brightestRockShade,
 	coolRockShades,
+	hoveredRockOutline,
 	warmRockShades,
 } from "@/components/Hero/components/AsteroidField/helpers/rockPalette";
 import type { RockTexture } from "@/components/Hero/components/AsteroidField/helpers/rockTexture";
@@ -22,6 +23,7 @@ export type RockToPaint = {
 	asteroid: Asteroid;
 	texture: RockTexture;
 	light: RockLight;
+	isHovered: boolean;
 };
 
 type Turn = { cosine: number; sine: number };
@@ -45,6 +47,9 @@ function rockColor(
 	column: number,
 	row: number,
 ) {
+	if (rock.isHovered && rock.texture.isEdge[index]) {
+		return hoveredRockOutline;
+	}
 	const normal = turnedNormal(rock.texture, index, turn);
 	const shine = shineOnSurface(rock.light, normal, rock.texture.albedo[index]);
 	const shade = ditheredShade(

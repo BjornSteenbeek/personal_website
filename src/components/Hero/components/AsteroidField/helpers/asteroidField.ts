@@ -11,6 +11,10 @@ import {
 	pullTowardsHole,
 } from "@/components/Hero/components/AsteroidField/helpers/blackHoleGravity";
 import {
+	type Debris,
+	driftDebris,
+} from "@/components/Hero/components/AsteroidField/helpers/debris";
+import {
 	type FieldSize,
 	placeAtEdge,
 	placeInside,
@@ -18,6 +22,7 @@ import {
 
 export type AsteroidField = FieldSize & {
 	asteroids: Asteroid[];
+	debris: Debris[];
 	nextAsteroidId: number;
 	secondsUntilNextSpawn: number;
 };
@@ -58,6 +63,7 @@ export function createAsteroidField(
 	const emptyField: AsteroidField = {
 		...size,
 		asteroids: [],
+		debris: [],
 		nextAsteroidId: 1,
 		secondsUntilNextSpawn: 0,
 	};
@@ -126,6 +132,7 @@ export function stepAsteroidField(
 		{
 			...field,
 			asteroids: remaining,
+			debris: driftDebris(field.debris, seconds),
 			secondsUntilNextSpawn: field.secondsUntilNextSpawn - seconds,
 		},
 		random,

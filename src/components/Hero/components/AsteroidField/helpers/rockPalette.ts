@@ -1,5 +1,5 @@
 import { toImageDataPixel } from "@/components/Hero/helpers/pixelArt";
-import { solarRamp } from "@/theme/palette";
+import { flareRamp, solarRamp } from "@/theme/palette";
 
 export const coolRockShades = [
 	"#111115",
@@ -22,3 +22,10 @@ export const warmRockShades = [
 export const brightestRockShade = coolRockShades.length - 1;
 
 export const hoveredRockOutline = toImageDataPixel(solarRamp[400]);
+
+export const debrisShades = [
+	flareRamp[700],
+	flareRamp[400],
+	solarRamp[400],
+	solarRamp[100],
+].map(toImageDataPixel);
