@@ -13,6 +13,10 @@ import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { commitStatRecipe } from "@/theme/recipes/commitStat";
 import { currentlyCardRecipe } from "@/theme/recipes/currentlyCard";
+import { devlogCardRecipe } from "@/theme/recipes/devlogCard";
+import { devlogCoverRecipe } from "@/theme/recipes/devlogCover";
+import { devlogPostsRecipe } from "@/theme/recipes/devlogPosts";
+import { devlogTagRecipe } from "@/theme/recipes/devlogTag";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
@@ -35,6 +39,11 @@ import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
 import { textFieldRecipe } from "@/theme/recipes/textField";
+import { timelineCornerRecipe } from "@/theme/recipes/timelineCorner";
+import { timelineEntryRecipe } from "@/theme/recipes/timelineEntry";
+import { timelineLinkRecipe } from "@/theme/recipes/timelineLink";
+import { timelinePanelRecipe } from "@/theme/recipes/timelinePanel";
+import { timelineTagRecipe } from "@/theme/recipes/timelineTag";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -76,6 +85,7 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			devlogTag: devlogTagRecipe,
 			asteroidField: asteroidFieldRecipe,
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
@@ -92,12 +102,19 @@ const eventHorizonConfig = defineConfig({
 			profileLink: profileLinkRecipe,
 			siteFooter: siteFooterRecipe,
 			siteHeader: siteHeaderRecipe,
+			timelineCorner: timelineCornerRecipe,
+			timelineLink: timelineLinkRecipe,
+			timelinePanel: timelinePanelRecipe,
+			timelineTag: timelineTagRecipe,
 		},
 		slotRecipes: {
 			aboutMe: aboutMeRecipe,
+			asteroidStatus: asteroidStatusRecipe,
 			commitStat: commitStatRecipe,
 			currentlyCard: currentlyCardRecipe,
-			asteroidStatus: asteroidStatusRecipe,
+			devlogCard: devlogCardRecipe,
+			devlogCover: devlogCoverRecipe,
+			devlogPosts: devlogPostsRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
 			leaderboardPanel: leaderboardPanelRecipe,
@@ -107,6 +124,7 @@ const eventHorizonConfig = defineConfig({
 			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
 			textField: textFieldRecipe,
+			timelineEntry: timelineEntryRecipe,
 		},
 	},
 });

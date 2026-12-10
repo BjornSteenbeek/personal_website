@@ -11,4 +11,7 @@ export const shadowTokens = defineTokens.shadows({
 	roundOver: {
 		value: "0 0 40px rgba(142, 27, 6, 0.35)",
 	},
+	timelineGlow: {
+		value: "0 0 12px rgba(232, 163, 23, 0.7)",
+	},
 });
