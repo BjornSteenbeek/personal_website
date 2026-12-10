@@ -12,9 +12,15 @@ const AsteroidCanvas = chakra("canvas", asteroidFieldRecipe);
 
 type AsteroidFieldProps = {
 	holeAnchorRef: RefObject<HTMLElement | null>;
+	onRockBroken: () => void;
+	onRocksSwallowed: (swallowedCount: number) => void;
 };
 
-export function AsteroidField({ holeAnchorRef }: AsteroidFieldProps) {
+export function AsteroidField({
+	holeAnchorRef,
+	onRockBroken,
+	onRocksSwallowed,
+}: AsteroidFieldProps) {
 	const fieldRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const fieldSize = useFieldSize(fieldRef, holeAnchorRef);
@@ -23,10 +29,12 @@ export function AsteroidField({ holeAnchorRef }: AsteroidFieldProps) {
 		fieldSize,
 		pixelSize: 3,
 		shouldAnimate,
+		onRocksSwallowed,
 	});
 	const { isPointingAtRock, ...pointerHandlers } = useAsteroidPointer(
 		canvasRef,
 		scene,
+		onRockBroken,
 	);
 
 	return (

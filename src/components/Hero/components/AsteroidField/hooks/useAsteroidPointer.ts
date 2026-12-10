@@ -29,6 +29,7 @@ function pointOnCanvas(
 export function useAsteroidPointer(
 	canvasRef: RefObject<HTMLCanvasElement | null>,
 	scene: AsteroidSceneControls,
+	onRockBroken: () => void,
 ) {
 	const [isPointingAtRock, setIsPointingAtRock] = useState(false);
 
@@ -58,6 +59,7 @@ export function useAsteroidPointer(
 			hoveredAsteroidId: null,
 		});
 		setIsPointingAtRock(false);
+		onRockBroken();
 	}
 
 	function hoverRockUnderPointer(event: PointerEvent) {

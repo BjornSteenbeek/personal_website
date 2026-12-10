@@ -31,12 +31,18 @@ function fieldCanvas() {
 function renderAsteroidField() {
 	const { paintedFrames } = fakeCanvasContext();
 	const animationFrames = fakeAnimationFrames();
+	const onRockBroken = vi.fn();
+	const onRocksSwallowed = vi.fn();
 	render(
 		<ChakraProvider>
-			<AsteroidField holeAnchorRef={createRef()} />
+			<AsteroidField
+				holeAnchorRef={createRef()}
+				onRockBroken={onRockBroken}
+				onRocksSwallowed={onRocksSwallowed}
+			/>
 		</ChakraProvider>,
 	);
-	return { paintedFrames, ...animationFrames };
+	return { paintedFrames, onRockBroken, onRocksSwallowed, ...animationFrames };
 }
 
 beforeEach(() => {
@@ -81,13 +87,33 @@ describe("AsteroidField", () => {
 		expect(paintedFrames[1]).not.toEqual(paintedFrames[0]);
 	});
 
+	it("reports every broken rock", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.1);
+		const { onRockBroken } = renderAsteroidField();
+
+		fireEvent.pointerDown(fieldCanvas(), rockPosition);
+		fireEvent.pointerDown(fieldCanvas(), rockPosition);
+
+		expect(onRockBroken).toHaveBeenCalledTimes(2);
+	});
+
 	it("leaves the field alone when the pointer misses every rock", () => {
 		vi.spyOn(Math, "random").mockReturnValue(0.1);
-		const { paintedFrames } = renderAsteroidField();
+		const { paintedFrames, onRockBroken } = renderAsteroidField();
 
 		fireEvent.pointerDown(fieldCanvas(), { clientX: 1300, clientY: 800 });
 
 		expect(paintedFrames).toHaveLength(1);
+		expect(onRockBroken).not.toHaveBeenCalled();
+	});
+
+	it("reports the rocks the black hole swallows", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.5);
+		const { onRocksSwallowed, runFrames } = renderAsteroidField();
+
+		act(() => runFrames(1));
+
+		expect(onRocksSwallowed).toHaveBeenCalledWith(9);
 	});
 
 	it("shows a pointer cursor while hovering a rock", () => {

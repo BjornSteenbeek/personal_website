@@ -7,6 +7,7 @@ import {
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
 import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
+import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
@@ -71,6 +72,7 @@ const eventHorizonConfig = defineConfig({
 			siteHeader: siteHeaderRecipe,
 		},
 		slotRecipes: {
+			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
 		},

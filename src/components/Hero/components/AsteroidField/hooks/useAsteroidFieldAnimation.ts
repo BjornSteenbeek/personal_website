@@ -1,6 +1,12 @@
 "use client";
 
-import { type RefObject, useEffect, useMemo, useRef } from "react";
+import {
+	type RefObject,
+	useEffect,
+	useEffectEvent,
+	useMemo,
+	useRef,
+} from "react";
 import {
 	createAsteroidField,
 	resizeAsteroidField,
@@ -19,6 +25,7 @@ type AsteroidFieldAnimation = {
 	fieldSize: FieldSize | null;
 	pixelSize: number;
 	shouldAnimate: boolean;
+	onRocksSwallowed: (swallowedCount: number) => void;
 };
 
 export type AsteroidSceneControls = {
@@ -35,7 +42,12 @@ function sceneForSize(scene: AsteroidScene | null, fieldSize: FieldSize) {
 
 export function useAsteroidFieldAnimation(
 	canvasRef: RefObject<HTMLCanvasElement | null>,
-	{ fieldSize, pixelSize, shouldAnimate }: AsteroidFieldAnimation,
+	{
+		fieldSize,
+		pixelSize,
+		shouldAnimate,
+		onRocksSwallowed,
+	}: AsteroidFieldAnimation,
 ): AsteroidSceneControls {
 	const sceneRef = useRef<AsteroidScene | null>(null);
 	const paintRef = useRef<PaintAsteroidScene>(paintNothing);
@@ -62,6 +74,12 @@ export function useAsteroidFieldAnimation(
 		controls.showScene(sceneForSize(sceneRef.current, fieldSize));
 	}, [canvasRef, controls, fieldSize, pixelSize]);
 
+	const reportSwallowedRocks = useEffectEvent((swallowedCount: number) => {
+		if (swallowedCount > 0) {
+			onRocksSwallowed(swallowedCount);
+		}
+	});
+
 	useEffect(() => {
 		if (!shouldAnimate) {
 			return;
@@ -73,6 +91,7 @@ export function useAsteroidFieldAnimation(
 			}
 			const step = stepAsteroidField(scene.field, secondsSinceLastFrame);
 			controls.showScene({ ...scene, field: step.field });
+			reportSwallowedRocks(step.swallowedCount);
 		});
 	}, [controls, shouldAnimate]);
 
