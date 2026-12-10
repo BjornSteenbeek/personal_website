@@ -4,7 +4,7 @@ import { type StackProps, useRecipe, VStack } from "@chakra-ui/react";
 import { gamePanelRecipe } from "@/theme/recipes/gamePanel";
 
 type GamePanelProps = StackProps & {
-	variant: "hud" | "alert";
+	variant: "hud" | "board" | "alert";
 };
 
 export function GamePanel({ variant, ...stackProps }: GamePanelProps) {

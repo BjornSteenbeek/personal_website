@@ -20,6 +20,13 @@ export const iconButtonRecipe = defineRecipe({
 				bg: "transparent",
 				color: "text.primary",
 			},
+			ghost: {
+				boxSize: "11",
+				borderColor: "transparent",
+				bg: "transparent",
+				color: "text.secondary",
+				_hover: { color: "text.primary" },
+			},
 			hud: {
 				boxSize: "11",
 				borderColor: "solar.500",

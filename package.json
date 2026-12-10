@@ -18,9 +18,11 @@
 		"@emotion/react": "^11.14.0",
 		"drizzle-orm": "^0.45.4",
 		"next": "16.5.0",
+		"obscenity": "^0.4.6",
 		"postgres": "^4.2.0",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"react-hook-form": "^7.93.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",

@@ -19,12 +19,15 @@ import { heroTextRecipe } from "@/theme/recipes/heroText";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
+import { leaderboardPanelRecipe } from "@/theme/recipes/leaderboardPanel";
+import { leaderboardRowRecipe } from "@/theme/recipes/leaderboardRow";
 import { navLinkRecipe } from "@/theme/recipes/navLink";
 import { panelButtonRecipe } from "@/theme/recipes/panelButton";
 import { roundOverRecipe } from "@/theme/recipes/roundOver";
 import { scoreAttackHudRecipe } from "@/theme/recipes/scoreAttackHud";
 import { siteFooterRecipe } from "@/theme/recipes/siteFooter";
 import { siteHeaderRecipe } from "@/theme/recipes/siteHeader";
+import { textFieldRecipe } from "@/theme/recipes/textField";
 import { shadowTokens } from "@/theme/shadows";
 import { spacingTokens } from "@/theme/spacing";
 import { textStyles } from "@/theme/typography";
@@ -85,8 +88,11 @@ const eventHorizonConfig = defineConfig({
 			asteroidStatus: asteroidStatusRecipe,
 			hero: heroRecipe,
 			homeSection: homeSectionRecipe,
+			leaderboardPanel: leaderboardPanelRecipe,
+			leaderboardRow: leaderboardRowRecipe,
 			roundOver: roundOverRecipe,
 			scoreAttackHud: scoreAttackHudRecipe,
+			textField: textFieldRecipe,
 		},
 	},
 });

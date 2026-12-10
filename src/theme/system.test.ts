@@ -44,12 +44,17 @@ describe("Event Horizon component styles", () => {
 		expect(system.getRecipe(recipeName)).toBeDefined();
 	});
 
-	it.each(["hero", "homeSection", "roundOver", "scoreAttackHud"])(
-		"defines the %s slot recipe",
-		(recipeName) => {
-			expect(system.getSlotRecipe(recipeName)).toBeDefined();
-		},
-	);
+	it.each([
+		"hero",
+		"homeSection",
+		"leaderboardPanel",
+		"leaderboardRow",
+		"roundOver",
+		"scoreAttackHud",
+		"textField",
+	])("defines the %s slot recipe", (recipeName) => {
+		expect(system.getSlotRecipe(recipeName)).toBeDefined();
+	});
 
 	it("defines the page gutter", () => {
 		expect(system.token("spacing.page-gutter")).toBe("clamp(20px, 5vw, 80px)");

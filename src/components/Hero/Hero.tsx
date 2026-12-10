@@ -46,16 +46,23 @@ export function Hero() {
 				gap="0"
 				pointerEvents="none"
 			>
-				<HeroText isAway={game.scoreAttack.phase !== "idle"} />
-				<AsteroidGame scoreAttack={game.scoreAttack} />
+				<HeroText isAway={game.isAwayFromHeroText} />
+				<AsteroidGame
+					scoreAttack={game.scoreAttack}
+					isLeaderboardOpen={game.isLeaderboardOpen}
+					onCloseLeaderboard={game.closeLeaderboard}
+					onStartRound={game.startRound}
+				/>
 			</VStack>
 			<AsteroidStatus
 				rocksBroken={game.counts.rocksBroken}
 				rocksSwallowed={game.counts.rocksSwallowed}
 				isPaused={game.isPaused}
 				isPlaying={game.isPlaying}
+				isLeaderboardOpen={game.isLeaderboardOpen}
 				onTogglePause={game.togglePause}
-				onStartRound={game.scoreAttack.beginRound}
+				onToggleLeaderboard={game.toggleLeaderboard}
+				onStartRound={game.startRound}
 				onStopRound={game.scoreAttack.stopRound}
 			/>
 		</VStack>
