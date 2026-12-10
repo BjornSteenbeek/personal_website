@@ -6,6 +6,7 @@ import {
 	PlayIcon,
 	StopIcon,
 } from "@/components/Hero/components/AsteroidStatus/components/HudIcons";
+import { LeaderboardButton } from "@/components/Hero/components/AsteroidStatus/components/LeaderboardButton";
 import { PauseButton } from "@/components/Hero/components/AsteroidStatus/components/PauseButton";
 import { formatCount } from "@/components/Hero/components/AsteroidStatus/helpers/formatCount";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
@@ -15,7 +16,9 @@ type AsteroidStatusProps = {
 	rocksSwallowed: number;
 	isPaused: boolean;
 	isPlaying: boolean;
+	isLeaderboardOpen: boolean;
 	onTogglePause: () => void;
+	onToggleLeaderboard: () => void;
 	onStartRound: () => void;
 	onStopRound: () => void;
 };
@@ -35,7 +38,9 @@ export function AsteroidStatus({
 	rocksSwallowed,
 	isPaused,
 	isPlaying,
+	isLeaderboardOpen,
 	onTogglePause,
+	onToggleLeaderboard,
 	onStartRound,
 	onStopRound,
 }: AsteroidStatusProps) {
@@ -69,6 +74,11 @@ export function AsteroidStatus({
 				{hint && <Text css={styles.label}>{hint}</Text>}
 			</HStack>
 			<HStack flexWrap="wrap" gap="2">
+				<LeaderboardButton
+					isOpen={isLeaderboardOpen}
+					isDisabled={isPlaying}
+					onToggle={onToggleLeaderboard}
+				/>
 				<HudButton
 					variant="solar"
 					pointerEvents="auto"

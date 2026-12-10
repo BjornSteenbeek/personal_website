@@ -17,6 +17,10 @@ export const hudButtonRecipe = defineRecipe({
 		cursor: "pointer",
 		focusVisibleRing: "outside",
 		focusRingOffset: "3px",
+		_disabled: {
+			opacity: "0.45",
+			cursor: "not-allowed",
+		},
 	},
 	variants: {
 		variant: {

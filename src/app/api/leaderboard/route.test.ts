@@ -16,8 +16,8 @@ afterEach(() => {
 describe("GET /api/leaderboard", () => {
 	it("returns the top scores", async () => {
 		const entries = [
-			{ name: "Nova", score: 4_200 },
-			{ name: "Orbit", score: 1_240 },
+			{ id: 7, name: "Nova", score: 4_200 },
+			{ id: 3, name: "Orbit", score: 1_240 },
 		];
 		readTopScoresMock.mockResolvedValue(entries);
 

@@ -1,16 +1,12 @@
 import { and, asc, count, desc, eq, gt, lt, or, sql } from "drizzle-orm";
+import type { LeaderboardEntry } from "../helpers/leaderboard/leaderboardEntry";
 import { leaderboardSize } from "../helpers/leaderboard/leaderboardSize";
 import { getDatabase } from "./index";
 import { leaderboard } from "./schema";
 
 export const secondsBetweenSavesPerIp = 30;
 
-export type LeaderboardEntry = {
-	name: string;
-	score: number;
-};
-
-export type NewLeaderboardScore = LeaderboardEntry & {
+export type NewLeaderboardScore = Omit<LeaderboardEntry, "id"> & {
 	ipHash: string;
 };
 
@@ -24,7 +20,11 @@ type Transaction = Parameters<
 
 export async function readTopScores(): Promise<LeaderboardEntry[]> {
 	return getDatabase()
-		.select({ name: leaderboard.name, score: leaderboard.score })
+		.select({
+			id: leaderboard.id,
+			name: leaderboard.name,
+			score: leaderboard.score,
+		})
 		.from(leaderboard)
 		.orderBy(desc(leaderboard.score), asc(leaderboard.id))
 		.limit(leaderboardSize);

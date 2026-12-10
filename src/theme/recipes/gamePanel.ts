@@ -15,6 +15,12 @@ export const gamePanelRecipe = defineRecipe({
 				bg: "void.900/80",
 				backdropFilter: "blur(6px)",
 			},
+			board: {
+				width: "min(460px, 100%)",
+				padding: "7",
+				borderColor: "void.700",
+				bg: "void.900/94",
+			},
 			alert: {
 				width: "min(440px, 100%)",
 				padding: "7",
