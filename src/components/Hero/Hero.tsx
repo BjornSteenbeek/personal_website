@@ -8,7 +8,9 @@ import {
 	useSlotRecipe,
 	VStack,
 } from "@chakra-ui/react";
+import { useRef } from "react";
 import { ArrowRightIcon } from "@/components/Hero/components/ArrowRightIcon";
+import { AsteroidField } from "@/components/Hero/components/AsteroidField/AsteroidField";
 import { HeroBlackHole } from "@/components/Hero/components/HeroBlackHole";
 import { HeroLink } from "@/components/Hero/components/HeroLink";
 import { Starfield } from "@/components/Hero/components/Starfield";
@@ -17,6 +19,7 @@ import { heroRecipe } from "@/theme/recipes/hero";
 
 export function Hero() {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
+	const holeAnchorRef = useRef<HTMLDivElement>(null);
 
 	return (
 		<Box
@@ -30,7 +33,8 @@ export function Hero() {
 			css={styles.root}
 		>
 			<Starfield />
-			<HeroBlackHole />
+			<HeroBlackHole anchorRef={holeAnchorRef} />
+			<AsteroidField holeAnchorRef={holeAnchorRef} />
 			<VStack
 				position="relative"
 				alignItems="flex-start"

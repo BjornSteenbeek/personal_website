@@ -1,0 +1,39 @@
+"use client";
+
+import { Box, chakra } from "@chakra-ui/react";
+import { type RefObject, useRef } from "react";
+import { useAsteroidFieldAnimation } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidFieldAnimation";
+import { useFieldSize } from "@/components/Hero/components/AsteroidField/hooks/useFieldSize";
+import { useShouldAnimate } from "@/components/Hero/hooks/useShouldAnimate";
+import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
+
+const AsteroidCanvas = chakra("canvas", asteroidFieldRecipe);
+
+type AsteroidFieldProps = {
+	holeAnchorRef: RefObject<HTMLElement | null>;
+};
+
+export function AsteroidField({ holeAnchorRef }: AsteroidFieldProps) {
+	const fieldRef = useRef<HTMLDivElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const fieldSize = useFieldSize(fieldRef, holeAnchorRef);
+	const shouldAnimate = useShouldAnimate(fieldRef, false);
+	useAsteroidFieldAnimation(canvasRef, {
+		fieldSize,
+		pixelSize: 3,
+		shouldAnimate,
+	});
+
+	return (
+		<Box
+			ref={fieldRef}
+			data-testid="asteroid-field"
+			aria-hidden="true"
+			position="absolute"
+			inset="0"
+			overflow="hidden"
+		>
+			<AsteroidCanvas ref={canvasRef} position="absolute" top="0" left="0" />
+		</Box>
+	);
+}

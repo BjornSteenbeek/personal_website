@@ -1,14 +1,20 @@
 "use client";
 
 import { Box, useSlotRecipe } from "@chakra-ui/react";
+import type { RefObject } from "react";
 import { BlackHole } from "@/components/Hero/components/BlackHole/BlackHole";
 import { heroRecipe } from "@/theme/recipes/hero";
 
-export function HeroBlackHole() {
+type HeroBlackHoleProps = {
+	anchorRef: RefObject<HTMLDivElement | null>;
+};
+
+export function HeroBlackHole({ anchorRef }: HeroBlackHoleProps) {
 	const styles = useSlotRecipe({ recipe: heroRecipe })();
 
 	return (
 		<Box
+			ref={anchorRef}
 			data-testid="hero-black-hole"
 			position="absolute"
 			left={{ base: "50%", md: "78%" }}

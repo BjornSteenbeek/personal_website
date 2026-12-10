@@ -82,4 +82,21 @@ describe("Hero", () => {
 				Node.DOCUMENT_POSITION_FOLLOWING,
 		).toBeTruthy();
 	});
+
+	it("lets the asteroids drift in front of the black hole and behind the content", () => {
+		const hero = renderHero();
+
+		const blackHole = within(hero).getByTestId("hero-black-hole");
+		const asteroidField = within(hero).getByTestId("asteroid-field");
+		const content = within(hero).getByRole("heading", { level: 1 });
+
+		expect(
+			blackHole.compareDocumentPosition(asteroidField) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+		expect(
+			asteroidField.compareDocumentPosition(content) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+	});
 });

@@ -6,6 +6,7 @@ import {
 } from "@chakra-ui/react";
 import { colorTokens, semanticColorTokens } from "@/theme/colors";
 import { radiusTokens } from "@/theme/radii";
+import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 import { blackHoleRecipe } from "@/theme/recipes/blackHole";
 import { blackHoleMarkRecipe } from "@/theme/recipes/blackHoleMark";
 import { footerLinkRecipe } from "@/theme/recipes/footerLink";
@@ -58,6 +59,7 @@ const eventHorizonConfig = defineConfig({
 		},
 		textStyles,
 		recipes: {
+			asteroidField: asteroidFieldRecipe,
 			blackHole: blackHoleRecipe,
 			blackHoleMark: blackHoleMarkRecipe,
 			footerLink: footerLinkRecipe,
