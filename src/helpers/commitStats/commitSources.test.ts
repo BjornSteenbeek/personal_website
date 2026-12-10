@@ -15,6 +15,12 @@ describe("configuredCommitSources", () => {
 		).toEqual(["GitHub BjornSteenbeek", "GitHub bjornsteenbeekEnrise"]);
 	});
 
+	it("counts both GitLabs when both have a token", () => {
+		expect(
+			sourceNames({ GITLAB_COM_TOKEN: "com", GITLAB_ENRISE_TOKEN: "enrise" }),
+		).toEqual(["gitlab.com", "gitlab.enrise.com"]);
+	});
+
 	it("leaves out a source without a token", () => {
 		expect(
 			sourceNames({

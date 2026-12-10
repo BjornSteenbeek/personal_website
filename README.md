@@ -123,6 +123,10 @@ The commit stats in the about section are read with a read-only token per accoun
 
 - `GITHUB_PERSONAL_TOKEN`: a fine-grained personal access token of `BjornSteenbeek` with access to all repositories and the read-only **Contents** permission, so private repositories such as `space_horror_game_3d` count too.
 - `GITHUB_ENRISE_TOKEN`: the same kind of token for `bjornsteenbeekEnrise`. When the organisation uses single sign-on, authorise the token for it.
+- `GITLAB_COM_TOKEN`: a personal access token of `bjornsteenbeek` on gitlab.com with the `read_api` scope.
+- `GITLAB_ENRISE_TOKEN`: the same kind of token on gitlab.enrise.com.
+
+GitLab counts the commits in your push events, and GitLab keeps events for about three years, so older GitLab work isn't counted.
 
 For local development, put the tokens in `.env.local`, which git ignores.
 

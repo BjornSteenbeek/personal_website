@@ -1,5 +1,6 @@
 import type { CommitCount } from "@/helpers/commitStats/commitStats";
 import { fetchGithubCommitCount } from "@/helpers/commitStats/githubCommitCount";
+import { fetchGitlabCommitCount } from "@/helpers/commitStats/gitlabCommitCount";
 
 export type CommitSource = {
 	name: string;
@@ -24,6 +25,18 @@ const commitSourceSetups: readonly CommitSourceSetup[] = [
 		name: "GitHub bjornsteenbeekEnrise",
 		tokenVariable: "GITHUB_ENRISE_TOKEN",
 		countCommits: fetchGithubCommitCount,
+	},
+	{
+		name: "gitlab.com",
+		tokenVariable: "GITLAB_COM_TOKEN",
+		countCommits: (token) =>
+			fetchGitlabCommitCount("https://gitlab.com", token),
+	},
+	{
+		name: "gitlab.enrise.com",
+		tokenVariable: "GITLAB_ENRISE_TOKEN",
+		countCommits: (token) =>
+			fetchGitlabCommitCount("https://gitlab.enrise.com", token),
 	},
 ];
 
