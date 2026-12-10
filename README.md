@@ -89,6 +89,7 @@ Common tasks:
 | `./Taskfile test` | Run the tests once with [Vitest](https://vitest.dev) |
 | `./Taskfile db:generate --name <name>` | Generate a migration from changes in `src/database/schema.ts` |
 | `./Taskfile db:migrate` | Apply pending migrations to the local database |
+| `./Taskfile db:seed` | Run the seeders that have not run on the local database yet |
 | `./Taskfile db:examples` | Fill the local database with example content, such as the three example devlog posts |
 | `./Taskfile dc <command>` | Run any Docker Compose command, for example `./Taskfile dc exec app npm install <package>` |
 
@@ -97,6 +98,24 @@ Tests live next to the code they test as `*.test.ts` or `*.test.tsx` files. They
 ## Database
 
 The database code lives in `src/database/`: the schema in `schema.ts`, the Drizzle client in `index.ts`. Migrations are generated into `drizzle/` with `./Taskfile db:generate` and committed together with the schema change. `seedExamples.mts` adds example content for local development only; running it again leaves existing rows alone.
+
+### Seeders
+
+Seeders fill the database with the data the site needs. They work like migrations: each one runs exactly once per database, in file-name order, right after the migrations.
+
+To add one, create a file in `src/database/seeders/` whose name starts with the next number, for example `0001_add_devlog_posts.ts`. It exports a `seed` function that gets a [postgres](https://github.com/porsager/postgres) transaction:
+
+```ts
+import type { TransactionSql } from "postgres";
+
+export async function seed(transaction: TransactionSql) {
+	await transaction`insert into devlog_posts ${transaction(posts)}`;
+}
+```
+
+The seeder runs in one transaction together with its row in the `seeders` table (its name and run time), which the runner creates on the first run. A seeder that is in that table is skipped, so its data is never inserted twice. When a seeder fails, its changes are rolled back, it is not recorded and it runs again next time. Seeders run with plain Node.js, so import other files with a relative path and the `.ts` extension, not with `@/`.
+
+Never rename or change a seeder that already ran somewhere; add a new one instead.
 
 ## Pre-commit hook
 

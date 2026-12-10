@@ -204,6 +204,12 @@ function task:db:migrate { ## Apply pending migrations to the local database
 	docker:exec-app npm run db:migrate
 }
 
+function task:db:seed { ## Run the seeders that have not run on the local database yet
+	docker:assert-running
+	title "Running pending database seeders"
+	docker:exec-app npm run --silent db:seed
+}
+
 function task:db:examples { ## Fill the local database with example content, such as devlog posts
 	docker:assert-running
 	title "Adding example content to the local database"
