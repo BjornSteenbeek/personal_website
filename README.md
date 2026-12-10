@@ -121,10 +121,10 @@ The production container also needs `LEADERBOARD_IP_HASH_SECRET`: a long random 
 
 The commit stats in the about section are read with a read-only token per account. Each token is optional: an account without a token is left out of the count, and without any token the stats show a dash. When a configured account can't be read, the stats show a dash too, instead of a total that is too low. The answers are cached for a day.
 
-- `GITHUB_PERSONAL_TOKEN`: a fine-grained personal access token of `BjornSteenbeek` with access to all repositories and the read-only **Contents** permission, so private repositories such as `space_horror_game_3d` count too.
-- `GITHUB_ENRISE_TOKEN`: the same kind of token for `bjornsteenbeekEnrise`. When the organisation uses single sign-on, authorise the token for it.
-- `GITLAB_COM_TOKEN`: a personal access token of `bjornsteenbeek` on gitlab.com with the `read_api` scope.
-- `GITLAB_ENRISE_TOKEN`: the same kind of token on gitlab.enrise.com.
+- `GITHUB_PERSONAL_TOKEN`: a fine-grained personal access token of `BjornSteenbeek`, so private repositories such as `space_horror_game_3d` count too. Set **Resource owner** to `BjornSteenbeek` and **Repository access** to **All repositories**; only then does GitHub show the repository permissions. Under **Permissions**, choose **Add permissions** → **Contents** → **Read-only**.
+- `GITHUB_ENRISE_TOKEN`: the same kind of token for `bjornsteenbeekEnrise`, with the organisation that owns the work repositories as **Resource owner**. The organisation may have to approve the token, and a fine-grained token reaches only one organisation.
+- `GITLAB_COM_TOKEN`: a fine-grained personal access token of `bjornsteenbeek` on gitlab.com. Under **Add resource permissions**, open the **User** tab and give **Event** and **User** the **Read** permission. **Group and project access** isn't needed. A legacy token with the `read_api` scope works too, but can read more.
+- `GITLAB_ENRISE_TOKEN`: the same kind of token on gitlab.enrise.com. When that GitLab has no fine-grained tokens, use a legacy token with the `read_api` scope.
 
 GitLab counts the commits in your push events, and GitLab keeps events for about three years, so older GitLab work isn't counted.
 
