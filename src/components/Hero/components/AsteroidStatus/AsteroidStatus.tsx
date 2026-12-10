@@ -1,8 +1,12 @@
 "use client";
 
 import { HStack, Text, useSlotRecipe } from "@chakra-ui/react";
+import { HudButton } from "@/components/Hero/components/AsteroidStatus/components/HudButton";
+import {
+	PlayIcon,
+	StopIcon,
+} from "@/components/Hero/components/AsteroidStatus/components/HudIcons";
 import { PauseButton } from "@/components/Hero/components/AsteroidStatus/components/PauseButton";
-import { RoundButton } from "@/components/Hero/components/AsteroidStatus/components/RoundButton";
 import { formatCount } from "@/components/Hero/components/AsteroidStatus/helpers/formatCount";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 
@@ -65,11 +69,14 @@ export function AsteroidStatus({
 				{hint && <Text css={styles.label}>{hint}</Text>}
 			</HStack>
 			<HStack flexWrap="wrap" gap="2">
-				<RoundButton
-					isPlaying={isPlaying}
-					onStartRound={onStartRound}
-					onStopRound={onStopRound}
-				/>
+				<HudButton
+					variant="solar"
+					pointerEvents="auto"
+					onClick={isPlaying ? onStopRound : onStartRound}
+				>
+					{isPlaying ? <StopIcon /> : <PlayIcon />}
+					{isPlaying ? "Stop round" : "Start game"}
+				</HudButton>
 				{!isPlaying && (
 					<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
 				)}
