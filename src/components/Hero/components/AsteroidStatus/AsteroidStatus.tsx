@@ -2,6 +2,7 @@
 
 import { HStack, Text, useSlotRecipe } from "@chakra-ui/react";
 import { PauseButton } from "@/components/Hero/components/AsteroidStatus/components/PauseButton";
+import { RoundButton } from "@/components/Hero/components/AsteroidStatus/components/RoundButton";
 import { formatCount } from "@/components/Hero/components/AsteroidStatus/helpers/formatCount";
 import { asteroidStatusRecipe } from "@/theme/recipes/asteroidStatus";
 
@@ -9,14 +10,27 @@ type AsteroidStatusProps = {
 	rocksBroken: number;
 	rocksSwallowed: number;
 	isPaused: boolean;
+	isPlaying: boolean;
 	onTogglePause: () => void;
+	onStartRound: () => void;
+	onStopRound: () => void;
 };
+
+function hintFor(isPaused: boolean, isPlaying: boolean) {
+	if (isPlaying) {
+		return "Break as many rocks as you can";
+	}
+	return isPaused ? "Resume" : "Click a rock to break it";
+}
 
 export function AsteroidStatus({
 	rocksBroken,
 	rocksSwallowed,
 	isPaused,
+	isPlaying,
 	onTogglePause,
+	onStartRound,
+	onStopRound,
 }: AsteroidStatusProps) {
 	const styles = useSlotRecipe({ recipe: asteroidStatusRecipe })();
 
@@ -44,11 +58,18 @@ export function AsteroidStatus({
 						{formatCount(rocksSwallowed)}
 					</Text>
 				</Text>
-				<Text css={styles.label}>
-					{isPaused ? "Resume" : "Click a rock to break it"}
-				</Text>
+				<Text css={styles.label}>{hintFor(isPaused, isPlaying)}</Text>
 			</HStack>
-			<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
+			<HStack flexWrap="wrap" gap="2">
+				<RoundButton
+					isPlaying={isPlaying}
+					onStartRound={onStartRound}
+					onStopRound={onStopRound}
+				/>
+				{!isPlaying && (
+					<PauseButton isPaused={isPaused} onTogglePause={onTogglePause} />
+				)}
+			</HStack>
 		</HStack>
 	);
 }
