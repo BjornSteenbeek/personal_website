@@ -14,6 +14,7 @@ import { footerLinkRecipe } from "@/theme/recipes/footerLink";
 import { headerBarRecipe } from "@/theme/recipes/headerBar";
 import { heroRecipe } from "@/theme/recipes/hero";
 import { heroLinkRecipe } from "@/theme/recipes/heroLink";
+import { heroTextRecipe } from "@/theme/recipes/heroText";
 import { homeSectionRecipe } from "@/theme/recipes/homeSection";
 import { hudButtonRecipe } from "@/theme/recipes/hudButton";
 import { iconButtonRecipe } from "@/theme/recipes/iconButton";
@@ -70,6 +71,7 @@ const eventHorizonConfig = defineConfig({
 			footerLink: footerLinkRecipe,
 			headerBar: headerBarRecipe,
 			heroLink: heroLinkRecipe,
+			heroText: heroTextRecipe,
 			hudButton: hudButtonRecipe,
 			iconButton: iconButtonRecipe,
 			navLink: navLinkRecipe,

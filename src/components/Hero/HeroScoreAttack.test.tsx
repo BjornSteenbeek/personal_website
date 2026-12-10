@@ -299,4 +299,49 @@ describe("score attack round", () => {
 			expect(pendingFrameCount()).toBe(2);
 		});
 	});
+
+	describe("hero text", () => {
+		function heroText() {
+			return screen.getByTestId("hero-text");
+		}
+
+		function isOutOfReach() {
+			return (
+				heroText().getAttribute("aria-hidden") === "true" &&
+				heroText().hasAttribute("inert")
+			);
+		}
+
+		it("is in reach before a round", () => {
+			renderHero();
+
+			expect(isOutOfReach()).toBe(false);
+		});
+
+		it("moves out of reach during a round and comes back when it is stopped", () => {
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+
+			expect(isOutOfReach()).toBe(true);
+
+			fireEvent.click(button("Stop round"));
+
+			expect(isOutOfReach()).toBe(false);
+		});
+
+		it("stays out of reach on the Time's up screen until Back to the site", () => {
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(framesFor(30.1)));
+
+			expect(isOutOfReach()).toBe(true);
+
+			fireEvent.click(button("Back to the site"));
+
+			expect(isOutOfReach()).toBe(false);
+		});
+	});
 });

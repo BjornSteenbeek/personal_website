@@ -33,6 +33,7 @@ describe("Event Horizon component styles", () => {
 		"footerLink",
 		"headerBar",
 		"heroLink",
+		"heroText",
 		"iconButton",
 		"navLink",
 		"panelButton",

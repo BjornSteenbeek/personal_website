@@ -41,7 +41,7 @@ export function Hero() {
 				onRocksSwallowed={game.counts.countSwallowedRocks}
 			/>
 			<VStack position="relative" flex="1" alignItems="stretch" gap="0">
-				<HeroText />
+				<HeroText isAway={game.scoreAttack.phase !== "idle"} />
 				{game.isPlaying && <ScoreAttackHud round={game.scoreAttack.round} />}
 				{game.scoreAttack.phase === "finished" && (
 					<RoundOver
