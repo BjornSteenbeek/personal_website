@@ -6,8 +6,7 @@ import {
 	timestamp,
 	varchar,
 } from "drizzle-orm/pg-core";
-
-export const maxLeaderboardNameLength = 12;
+import { maxLeaderboardNameLength } from "../helpers/leaderboard/leaderboardNameCharacters";
 
 const hexSha256Length = 64;
 
