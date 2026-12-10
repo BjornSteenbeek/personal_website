@@ -1,4 +1,4 @@
-import { readTopScores } from "@/database/leaderboardScores";
+import { readTopScores } from "@/actions/helpers/leaderboardScores";
 
 const unavailableStatus = 503;
 

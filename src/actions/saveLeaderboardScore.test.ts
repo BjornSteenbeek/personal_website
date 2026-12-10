@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { storeScore } from "@/actions/helpers/leaderboardScores";
 import { saveLeaderboardScore } from "@/actions/saveLeaderboardScore";
-import { storeScore } from "@/database/leaderboardScores";
 import { hashIpAddress } from "@/helpers/leaderboard/hashIpAddress";
 
 vi.mock("next/headers", () => ({
 	headers: async () => new Headers({ "x-forwarded-for": "203.0.113.7" }),
 }));
 
-vi.mock("@/database/leaderboardScores", () => ({
+vi.mock("@/actions/helpers/leaderboardScores", () => ({
 	storeScore: vi.fn(),
 }));
 

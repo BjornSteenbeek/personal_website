@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { storeScore } from "@/database/leaderboardScores";
+import { storeScore } from "@/actions/helpers/leaderboardScores";
 import {
 	checkLeaderboardName,
 	type LeaderboardNameCheck,

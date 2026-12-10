@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readTopScores } from "@/actions/helpers/leaderboardScores";
 import { GET } from "@/app/api/leaderboard/route";
-import { readTopScores } from "@/database/leaderboardScores";
 
-vi.mock("@/database/leaderboardScores", () => ({
+vi.mock("@/actions/helpers/leaderboardScores", () => ({
 	readTopScores: vi.fn(),
 }));
 
