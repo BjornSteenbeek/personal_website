@@ -4,6 +4,7 @@ import {
 	type PixelCanvas,
 	paintAsteroid,
 } from "@/components/Hero/components/AsteroidField/helpers/paintAsteroid";
+import { paintBonusShip } from "@/components/Hero/components/AsteroidField/helpers/paintBonusShip";
 import { paintDebris } from "@/components/Hero/components/AsteroidField/helpers/paintDebris";
 import { lightRock } from "@/components/Hero/components/AsteroidField/helpers/rockLight";
 import {
@@ -82,6 +83,9 @@ export function createAsteroidPainter(
 				),
 				isHovered: asteroid.id === hoveredAsteroidId,
 			});
+		}
+		if (asteroidField.bonusShip) {
+			paintBonusShip(pixelCanvas, asteroidField.bonusShip);
 		}
 		for (const piece of asteroidField.debris) {
 			paintDebris(pixelCanvas, piece);

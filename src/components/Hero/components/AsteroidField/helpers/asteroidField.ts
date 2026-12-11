@@ -6,6 +6,7 @@ import {
 	pickAsteroidRadius,
 	type Random,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
+import type { BonusShip } from "@/components/Hero/components/AsteroidField/helpers/bonusShip";
 import type { Debris } from "@/components/Hero/components/AsteroidField/helpers/debris";
 import {
 	type FieldSize,
@@ -17,21 +18,26 @@ export type AsteroidField = FieldSize & {
 	debris: Debris[];
 	nextAsteroidId: number;
 	secondsUntilNextSpawn: number;
+	bonusShip: BonusShip | null;
+	secondsUntilBonusShip: number | null;
 };
 
 export type FieldPace = {
 	asteroidCount: number;
 	secondsBetweenSpawns: number;
+	hasBonusShips: boolean;
 };
 
 export const idlePace: FieldPace = {
 	asteroidCount: 9,
 	secondsBetweenSpawns: 0.9,
+	hasBonusShips: false,
 };
 
 export const roundPace: FieldPace = {
 	asteroidCount: 14,
 	secondsBetweenSpawns: 0.35,
+	hasBonusShips: true,
 };
 
 export function addAsteroid(
@@ -65,6 +71,8 @@ export function createAsteroidField(
 		debris: [],
 		nextAsteroidId: 1,
 		secondsUntilNextSpawn: 0,
+		bonusShip: null,
+		secondsUntilBonusShip: null,
 	};
 	return Array.from({ length: idlePace.asteroidCount }).reduce<AsteroidField>(
 		(field) =>

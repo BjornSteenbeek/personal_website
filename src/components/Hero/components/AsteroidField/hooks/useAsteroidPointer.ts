@@ -6,9 +6,11 @@ import type {
 	Point,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
 import {
-	breakAsteroid,
-	findAsteroidAt,
-} from "@/components/Hero/components/AsteroidField/helpers/breakAsteroid";
+	findTargetAt,
+	hitTarget,
+	hoveredAsteroidIdOf,
+	type PointerTarget,
+} from "@/components/Hero/components/AsteroidField/helpers/pointerTarget";
 import type { AsteroidSceneControls } from "@/components/Hero/components/AsteroidField/hooks/useAsteroidFieldAnimation";
 
 const hitPadding = 4;
@@ -31,67 +33,76 @@ function pointOnCanvas(
 type AsteroidPointerOptions = {
 	isPaused: boolean;
 	onRockBroken: (size: AsteroidSize) => void;
+	onBonusShipDestroyed: () => void;
 };
 
 export function useAsteroidPointer(
 	canvasRef: RefObject<HTMLCanvasElement | null>,
 	scene: AsteroidSceneControls,
-	{ isPaused, onRockBroken }: AsteroidPointerOptions,
+	{ isPaused, onRockBroken, onBonusShipDestroyed }: AsteroidPointerOptions,
 ) {
-	const [isPointingAtRock, setIsPointingAtRock] = useState(false);
+	const [isPointingAtTarget, setIsPointingAtTarget] = useState(false);
 
 	useEffect(() => {
 		if (!isPaused) {
 			return;
 		}
-		setIsPointingAtRock(false);
+		setIsPointingAtTarget(false);
 		const current = scene.currentScene();
 		if (current?.hoveredAsteroidId) {
 			scene.showScene({ ...current, hoveredAsteroidId: null });
 		}
 	}, [isPaused, scene]);
 
-	function hover(asteroidId: number | null) {
-		setIsPointingAtRock(asteroidId !== null);
+	function hover(target: PointerTarget | null) {
+		setIsPointingAtTarget(target !== null);
 		const current = scene.currentScene();
-		if (!current || current.hoveredAsteroidId === asteroidId) {
+		const hoveredAsteroidId = hoveredAsteroidIdOf(target);
+		if (!current || current.hoveredAsteroidId === hoveredAsteroidId) {
 			return;
 		}
-		scene.showScene({ ...current, hoveredAsteroidId: asteroidId });
+		scene.showScene({ ...current, hoveredAsteroidId });
 	}
 
-	function breakRockUnderPointer(event: PointerEvent) {
+	function reportHit(target: PointerTarget) {
+		if (target.kind === "bonusShip") {
+			onBonusShipDestroyed();
+			return;
+		}
+		onRockBroken(target.asteroid.size);
+	}
+
+	function hitTargetUnderPointer(event: PointerEvent) {
 		const current = scene.currentScene();
 		const point = pointOnCanvas(canvasRef.current, event);
 		if (isPaused || !current || !point) {
 			return;
 		}
-		const target = findAsteroidAt(current.field, point, hitPadding);
+		const target = findTargetAt(current.field, point, hitPadding);
 		if (!target) {
 			return;
 		}
 		scene.showScene({
-			field: breakAsteroid(current.field, target),
+			field: hitTarget(current.field, target),
 			hoveredAsteroidId: null,
 		});
-		setIsPointingAtRock(false);
-		onRockBroken(target.size);
+		setIsPointingAtTarget(false);
+		reportHit(target);
 	}
 
-	function hoverRockUnderPointer(event: PointerEvent) {
+	function hoverTargetUnderPointer(event: PointerEvent) {
 		const current = scene.currentScene();
 		const point = pointOnCanvas(canvasRef.current, event);
 		if (isPaused || !current || !point) {
 			return;
 		}
-		const target = findAsteroidAt(current.field, point, hoverPadding);
-		hover(target?.id ?? null);
+		hover(findTargetAt(current.field, point, hoverPadding));
 	}
 
 	return {
-		isPointingAtRock,
-		onPointerDown: breakRockUnderPointer,
-		onPointerMove: hoverRockUnderPointer,
+		isPointingAtTarget,
+		onPointerDown: hitTargetUnderPointer,
+		onPointerMove: hoverTargetUnderPointer,
 		onPointerLeave: () => hover(null),
 	};
 }

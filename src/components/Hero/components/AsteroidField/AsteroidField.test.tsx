@@ -40,6 +40,7 @@ function renderAsteroidField(isPaused = false) {
 				isPaused={isPaused}
 				pace={idlePace}
 				onRockBroken={onRockBroken}
+				onBonusShipDestroyed={vi.fn()}
 				onRocksSwallowed={onRocksSwallowed}
 			/>
 		</ChakraProvider>,

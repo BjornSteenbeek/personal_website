@@ -13,6 +13,8 @@ const comboWindowInSeconds = 1.2;
 const hitsPerMultiplierStep = 3;
 const highestMultiplier = 4;
 
+const bonusShipPoints = 500;
+
 const pointsPerRock: Record<AsteroidSize, number> = {
 	large: 20,
 	medium: 50,
@@ -65,6 +67,10 @@ export function scoreHit(
 		...roundWithHit,
 		score: round.score + pointsPerRock[size] * comboMultiplier(roundWithHit),
 	};
+}
+
+export function scoreBonusShip(round: ScoreAttackRound): ScoreAttackRound {
+	return { ...round, score: round.score + bonusShipPoints };
 }
 
 export function isRoundOver(round: ScoreAttackRound) {

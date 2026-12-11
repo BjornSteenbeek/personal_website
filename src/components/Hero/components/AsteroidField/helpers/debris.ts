@@ -1,5 +1,4 @@
 import type {
-	Asteroid,
 	Motion,
 	Random,
 } from "@/components/Hero/components/AsteroidField/helpers/asteroid";
@@ -10,21 +9,25 @@ const piecesPerBurst = 16;
 const dragPerFrame = 0.97;
 const fadePerSecond = 1.4;
 
-function flyingPiece(asteroid: Asteroid, random: Random): Debris {
+function flyingPiece(burstingObject: Motion, random: Random): Debris {
 	const angle = random() * Math.PI * 2;
 	const speed = 60 + random() * 170;
 	return {
-		x: asteroid.x,
-		y: asteroid.y,
-		velocityX: Math.cos(angle) * speed + asteroid.velocityX,
-		velocityY: Math.sin(angle) * speed + asteroid.velocityY,
+		x: burstingObject.x,
+		y: burstingObject.y,
+		velocityX: Math.cos(angle) * speed + burstingObject.velocityX,
+		velocityY: Math.sin(angle) * speed + burstingObject.velocityY,
 		life: 0.7 + random() * 0.3,
 	};
 }
 
-export function burstIntoDebris(asteroid: Asteroid, random: Random) {
-	return Array.from({ length: piecesPerBurst }, () =>
-		flyingPiece(asteroid, random),
+export function burstIntoDebris(
+	burstingObject: Motion,
+	random: Random,
+	pieceCount = piecesPerBurst,
+) {
+	return Array.from({ length: pieceCount }, () =>
+		flyingPiece(burstingObject, random),
 	);
 }
 
