@@ -12,11 +12,11 @@ import { asteroidFieldRecipe } from "@/theme/recipes/asteroidField";
 
 const AsteroidCanvas = chakra("canvas", asteroidFieldRecipe);
 
-function aimOf(isPaused: boolean, isPointingAtRock: boolean) {
+function aimOf(isPaused: boolean, isPointingAtTarget: boolean) {
 	if (isPaused) {
 		return "paused";
 	}
-	return isPointingAtRock ? "rock" : "space";
+	return isPointingAtTarget ? "target" : "space";
 }
 
 type AsteroidFieldProps = {
@@ -24,6 +24,7 @@ type AsteroidFieldProps = {
 	isPaused: boolean;
 	pace: FieldPace;
 	onRockBroken: (size: AsteroidSize) => void;
+	onBonusShipDestroyed: () => void;
 	onRocksSwallowed: (swallowedCount: number) => void;
 };
 
@@ -32,6 +33,7 @@ export function AsteroidField({
 	isPaused,
 	pace,
 	onRockBroken,
+	onBonusShipDestroyed,
 	onRocksSwallowed,
 }: AsteroidFieldProps) {
 	const fieldRef = useRef<HTMLDivElement>(null);
@@ -45,10 +47,10 @@ export function AsteroidField({
 		shouldAnimate,
 		onRocksSwallowed,
 	});
-	const { isPointingAtRock, ...pointerHandlers } = useAsteroidPointer(
+	const { isPointingAtTarget, ...pointerHandlers } = useAsteroidPointer(
 		canvasRef,
 		scene,
-		{ isPaused, onRockBroken },
+		{ isPaused, onRockBroken, onBonusShipDestroyed },
 	);
 
 	return (
@@ -62,7 +64,7 @@ export function AsteroidField({
 		>
 			<AsteroidCanvas
 				ref={canvasRef}
-				aim={aimOf(isPaused, isPointingAtRock)}
+				aim={aimOf(isPaused, isPointingAtTarget)}
 				position="absolute"
 				top="0"
 				left="0"

@@ -37,6 +37,7 @@ export function Hero() {
 				isPaused={game.isPaused}
 				pace={game.pace}
 				onRockBroken={game.breakRock}
+				onBonusShipDestroyed={game.scoreAttack.scoreBonusShip}
 				onRocksSwallowed={game.counts.countSwallowedRocks}
 			/>
 			<VStack
