@@ -192,6 +192,19 @@ describe("score attack round", () => {
 			expect(hud().textContent).toContain("00500");
 		});
 
+		it("sends no bonus ship when the visitor prefers reduced motion", () => {
+			fakeReducedMotionPreference(true);
+			vi.spyOn(Math, "random").mockReturnValue(0.1);
+			const { runFrames } = fakeAnimationFrames();
+			renderHero();
+
+			fireEvent.click(button("Start game"));
+			act(() => runFrames(framesUntilBonusShipIsInView));
+			fireEvent.pointerDown(asteroidCanvas(), bonusShipPosition);
+
+			expect(hud().textContent).not.toContain("00500");
+		});
+
 		it("shows the combo from ×2 and drops it after 1.2 seconds without a hit", () => {
 			vi.spyOn(Math, "random").mockReturnValue(0.1);
 			const { runFrames } = fakeAnimationFrames();
