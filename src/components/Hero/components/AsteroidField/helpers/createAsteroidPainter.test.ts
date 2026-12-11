@@ -65,6 +65,25 @@ describe("createAsteroidPainter", () => {
 		expect(pixelAt(frame, 250, 20)).toBe(0);
 	});
 
+	it("paints a flying bonus ship where it is", () => {
+		const { paintedFrames } = fakeCanvasContext();
+		const paint = createAsteroidPainter(
+			document.createElement("canvas"),
+			{ width: 300, height: 150 },
+			pixelSize,
+		);
+		const bonusShip = { x: 200, y: 40, velocityX: -450, velocityY: 0 };
+
+		paint({
+			field: { ...fieldWithOneRockAt(80, 75), bonusShip },
+			hoveredAsteroidId: null,
+		});
+		const [frame] = paintedFrames;
+
+		expect(pixelAt(frame, 200, 40)).not.toBe(0);
+		expect(pixelAt(frame, 250, 120)).toBe(0);
+	});
+
 	it("paints nothing without a canvas context", () => {
 		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
 		const paint = createAsteroidPainter(

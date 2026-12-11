@@ -7,7 +7,7 @@ import type { FieldSize } from "@/components/Hero/components/AsteroidField/helpe
 
 export type BonusShip = Motion;
 
-export const bonusShipHalfWidth = 21;
+const bonusShipHalfWidth = 21;
 
 const slowestSpeed = 420;
 const speedSpread = 120;
