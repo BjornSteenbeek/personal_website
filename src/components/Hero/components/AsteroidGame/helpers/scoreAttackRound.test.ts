@@ -3,6 +3,7 @@ import {
 	comboMultiplier,
 	isRoundOver,
 	type ScoreAttackRound,
+	scoreBonusShip,
 	scoreHit,
 	startRound,
 	tickRound,
@@ -64,6 +65,19 @@ describe("score attack round", () => {
 		const round = hitInQuickSuccession(6);
 
 		expect(comboMultiplier(tickRound(round, 1.2))).toBe(1);
+	});
+
+	it("scores a destroyed bonus ship as 500 points", () => {
+		expect(scoreBonusShip(startRound()).score).toBe(500);
+	});
+
+	it("gives a bonus ship 500 points whatever the combo", () => {
+		const round = hitInQuickSuccession(10);
+
+		const afterShip = scoreBonusShip(round);
+
+		expect(afterShip.score - round.score).toBe(500);
+		expect(comboMultiplier(afterShip)).toBe(comboMultiplier(round));
 	});
 
 	it("counts the time down and never below zero", () => {

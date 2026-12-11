@@ -6,6 +6,7 @@ import {
 	comboMultiplier,
 	isRoundOver,
 	type ScoreAttackRound,
+	scoreBonusShip,
 	scoreHit,
 	startRound,
 	tickRound,
@@ -69,6 +70,11 @@ export function useScoreAttack(isHeroVisible: boolean) {
 		scoreRock: (size: AsteroidSize) => {
 			if (isPlaying) {
 				showRound(scoreHit(roundRef.current, size));
+			}
+		},
+		scoreBonusShip: () => {
+			if (isPlaying) {
+				showRound(scoreBonusShip(roundRef.current));
 			}
 		},
 	};
