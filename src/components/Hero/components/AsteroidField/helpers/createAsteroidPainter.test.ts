@@ -24,6 +24,8 @@ function fieldWithOneRockAt(x: number, y: number): AsteroidField {
 		debris: [],
 		nextAsteroidId: 2,
 		secondsUntilNextSpawn: 1,
+		bonusShip: null,
+		secondsUntilBonusShip: null,
 	};
 }
 

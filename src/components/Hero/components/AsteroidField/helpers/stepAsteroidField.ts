@@ -17,6 +17,7 @@ import {
 	type FieldSize,
 	placeAtEdge,
 } from "@/components/Hero/components/AsteroidField/helpers/placeAsteroid";
+import { stepBonusShip } from "@/components/Hero/components/AsteroidField/helpers/stepBonusShip";
 
 export type AsteroidFieldStep = {
 	field: AsteroidField;
@@ -76,12 +77,17 @@ export function stepAsteroidField(
 		.filter((asteroid) => !isSwallowed(asteroid, field.holeCenter))
 		.map((asteroid) => wrapAroundField(asteroid, field));
 	const steppedField = spawnWhenRoomLeft(
-		{
-			...field,
-			asteroids: remaining,
-			debris: driftDebris(field.debris, seconds),
-			secondsUntilNextSpawn: field.secondsUntilNextSpawn - seconds,
-		},
+		stepBonusShip(
+			{
+				...field,
+				asteroids: remaining,
+				debris: driftDebris(field.debris, seconds),
+				secondsUntilNextSpawn: field.secondsUntilNextSpawn - seconds,
+			},
+			seconds,
+			pace,
+			random,
+		),
 		pace,
 		random,
 	);

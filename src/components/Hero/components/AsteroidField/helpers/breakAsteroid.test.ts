@@ -31,6 +31,8 @@ function fieldWith(asteroids: Asteroid[]): AsteroidField {
 		debris: [],
 		nextAsteroidId: 10,
 		secondsUntilNextSpawn: 1,
+		bonusShip: null,
+		secondsUntilBonusShip: null,
 	};
 }
 

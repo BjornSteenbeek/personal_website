@@ -34,6 +34,8 @@ function fieldWith(
 		debris: [],
 		nextAsteroidId: asteroids.length + 1,
 		secondsUntilNextSpawn,
+		bonusShip: null,
+		secondsUntilBonusShip: null,
 	};
 }
 
